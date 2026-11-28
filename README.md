@@ -38,8 +38,8 @@ Croquis PM propone que **el croquis sea un tablero vivo**:
 2. **Dibujar la estructura.** Botón **Zonas** → *Estructura* (los nodos se abren junto al botón): clic en las esquinas. Los lados **A–D** se ponen solos; el botón **A abajo** orienta el mapa como en la pizarra.
 3. **Marcar el fuego.** *Zonas → Área fuego* (achurada), *Colapso*, *Foco*. Si hay riesgo de colapso, *Zonas → ZRM* marca la zona de resguardo de material mayor.
    En la vista **Estructura** (`Tab`) se agregan *Humo*, *Muro con riesgo* y *Víctima* (cantidad; al marcarla rescatada queda como un punto verde chico).
-   El botón **Equipos** abre en nodos *Agua*, *RIT*, *Ventiladores*, *Escalas*, *ByR* (búsqueda y rescate) y *Remoción*.
-   *Agua* (línea de ataque): del carro al pitón; **la punta de la línea es el pitón** (chorro, monitor o espuma) y lleva el diámetro (38, 45, 52 o 70 mm). En Territorio se ve solo el recorrido, sin rótulo.
+   El botón **Equipos** abre en nodos *Pitones*, *RIT*, *Ventiladores*, *Escalas*, *ByR* (búsqueda y rescate) y *Remoción*.
+   *Pitones* (línea de ataque, también en la barra de Territorio, sin piso): del carro al pitón; **la punta de la línea es el pitón** (chorro, monitor o espuma) y lleva el diámetro (38, 45, 52 o 70 mm). En Territorio se ve solo el recorrido, sin rótulo.
    *Pisos*: en el panel de la estructura se indican pisos y subterráneos; aparece la columna de pisos junto al edificio (ver 3.4).
 4. **Cargar el despacho.** Elegir la salida (despacho inicial, 1ª a 6ª alarma, o *Sin alarma* para carros que salen solos al incidente), pegar los códigos (`B-21 BX-22 Q-7 RX-6…`) y pulsar *Agregar*. Quedan en **Por ubicar**.
 5. **Ubicar los carros al llegar.** Arrastrarlos al mapa: queda registrada la hora de llegada. Clic en la pieza para asignar estado, función, lado y nota.
@@ -122,7 +122,7 @@ La copia de terreno por QR, el respaldo `.json` y la imagen exportada incluyen l
 | Humo | `U` | Estructura | Marcador de nube gris donde hay humo, con nota y piso (como el foco). Al marcarlo *ventilado* queda como un ícono chico de viento |
 | Equipos → Ventiladores | `W` | Estructura | Ventilador que **inyecta aire** (azul) o **extrae humo** (gris), con flecha hacia donde va el aire (al ponerlo apunta solo hacia el edificio o hacia afuera), o **exutorio abierto** (salida de humo arriba de la caja de escala). Lleva piso |
 | Zonas → Muro con riesgo | `M` | Estructura | Franja amarilla y negra sobre el muro con riesgo de colapso |
-| Equipos → Agua (línea de ataque) | `L` | ambas (el botón está en Estructura) | Del carro al pitón. La punta es el pitón: flecha llena (chorro), doble (monitor) o hueca (espuma). Diámetro de 38, 45, 52 o 70 mm y color a elegir |
+| Pitones (en Territorio) / Equipos → Pitones (en Estructura) | `L` | ambas | Del carro al pitón. La punta es el pitón: flecha llena (chorro), doble (monitor) o hueca (espuma). Diámetro de 38, 45, 52 o 70 mm y color a elegir |
 | Foco | `1` | ambas | Llama en el punto de origen. Al marcarlo *extinto* queda como un ícono chico de mecha recién apagada |
 | Víctima | `X` | Estructura | Víctima confirmada con cantidad; al marcarla *rescatada* queda como un punto verde chico |
 | MAYDAY | `5` | Estructura | Pastilla roja de MAYDAY en el lugar del bombero. Al marcarlo *resuelto* (bombero fuera) queda como una pastilla verde chica `✓ MAYDAY`, sin pulso |

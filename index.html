@@ -620,6 +620,7 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
       <button data-mode="mk:victima" data-sc="estr" title="Víctima confirmada (X)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="6" r="2.6"/><path d="M12 9.5v6M8 12h8M9 21l3-5.5 3 5.5"/></svg>Víctima</button>
       <button data-mode="mk:mayday" data-sc="estr" title="Marcar ubicación de un MAYDAY (5)"><svg class="i" viewBox="0 0 24 24"><rect x="2" y="8" width="20" height="9" rx="4.5"/><path d="M7 12.5h10"/></svg>Mayday</button>
       <button class="grp" id="btnInst" data-sc="terr" title="Instalaciones: Puesto de Comando, Zona de espera, ACV, PAP, PAS"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="5" width="9" height="6" rx="1"/><circle cx="17" cy="8" r="3.5"/><circle cx="12" cy="17.5" r="3.5"/></svg>Instalaciones <span class="chev">▸</span></button>
+      <button data-mode="line:ataque" data-sc="terr" title="Pitones: línea del carro al pitón, la punta es el pitón (L)"><svg class="i" viewBox="0 0 24 24"><path d="M4 20c3-7 7-11 14-13"/><path d="M13 5l5.5 2-3 5"/></svg>Pitones</button>
       <button data-mode="line:abast" data-sc="terr" title="Línea de abastecimiento: grifo → Z → PAP/PAS → bomba (B)"><svg class="i" viewBox="0 0 24 24"><path d="M3 18c4 0 4-6 9-6s5-6 9-6" stroke-width="3"/><path d="M17 3.5l4 2.5-3.5 3"/></svg>Abastec.</button>
       <button data-mode="line:corte" data-sc="terr" title="Calle cortada (Q)"><svg class="i" viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="1"/><path d="M7 9l-3 6M12 9l-3 6M17 9l-3 6M21 10l-2 5"/><path d="M6 15v5M18 15v5"/></svg>Calle cortada</button>
     </nav>
@@ -1379,7 +1380,7 @@ function renderTrenes(){const el=$('#trenes');if(!el)return;$$('#viewbar [data-a
   const fuera=state.units.filter(u=>u.pos&&u.status!=='retirado'&&!inT.has(u.id)).sort((a,b)=>a.code.localeCompare(b.code,'es',{numeric:true}));
   const chip=u=>{const t=typeOf(u.code);return `<span class="tc" style="--c:${t.color};--fg:${fg(t.color)}">${esc(u.code)}</span>`;};
   let h=`<div class="th"><b>Trenes de abastecimiento</b><button class="x" data-tr="off" title="Cerrar la vista de trenes">✕</button></div>`;
-  if(!T.list.length)h+=`<div class="te">Sin mangueras. Dibuja <i>Abastec.</i> desde el grifo y <i>Agua</i> desde el carro: al tocar un carro, grifo o la punta de otra manguera, quedan conectados.</div>`;
+  if(!T.list.length)h+=`<div class="te">Sin mangueras. Dibuja <i>Abastec.</i> desde el grifo y <i>Pitones</i> desde el carro: al tocar un carro, grifo o la punta de otra manguera, quedan conectados.</div>`;
   for(const c of T.list){const sm=trenSummary(c);
     h+=`<div class="tr${trenFocus===c.n?' on':''}${trenFocus!=null&&trenFocus!==c.n?' off':''}" data-tr="${c.n}" style="--tc:${c.color}"><div class="tt"><span class="sw"></span>Tren ${c.n}<span class="ts">${esc(sm.src)}</span></div>
       <div class="tu">${c.units.length?c.units.map(chip).join(''):'<i>sin carros conectados</i>'}</div>
@@ -1457,7 +1458,7 @@ const EI={
   'mk:escala':`<svg viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="6" fill="#ced4da"/>${EQ_SVG.escala}</svg>`,
   'mk:byr':`<svg viewBox="0 0 32 32" fill="none">${EQ_SVG.byr}</svg>`,
   'mk:remocion':`<svg viewBox="0 0 32 32" fill="none">${EQ_SVG.remocion}</svg>`};
-const EQN=[['line:ataque','Agua','Agua: línea con pitón (L)'],['mk:rit','RIT','Equipo de intervención rápida (6)'],['mk:vent','Ventiladores','Ventilador o exutorio (W)'],
+const EQN=[['line:ataque','Pitones','Pitones: línea del carro al pitón (L)'],['mk:rit','RIT','Equipo de intervención rápida (6)'],['mk:vent','Ventiladores','Ventilador o exutorio (W)'],
   ['mk:escala','Escalas','Escala (de mano o del material mayor) apoyada en la estructura'],['mk:byr','ByR','Búsqueda y rescate'],['mk:remocion','Remoción','Remoción de escombros y desarme (gancho)']];
 const EQ_MODES=EQN.map(x=>x[0]);
 RADIAL.equipos={btn:'#btnEquipos',icons:EI,items:EQN};
@@ -1799,7 +1800,7 @@ const HINTS={
   'line:corte':'<b>Calle cortada:</b> clic de un lado a otro de la calle (o a lo largo del tramo cortado) · doble clic para terminar',
   'mk:piton':'Clic donde está el <b>pitón</b> (después eliges tipo y dirección)',
   'mk:victima':'Clic donde está la <b>víctima</b>',
-  'line:ataque':'<b>Línea de ataque:</b> clic en el carro o en la punta de otra línea (divisor) y luego en cada quiebre · doble clic donde está el <b>pitón</b> (la punta)',
+  'line:ataque':'<b>Pitones:</b> clic en el carro o en la punta de otra línea (divisor) y luego en cada quiebre · doble clic donde está el <b>pitón</b> (la punta)',
   'line:trazo':'<b>Trazo:</b> clic en cada punto · doble clic para terminar',
   'mk:fuego':'Clic en el mapa para ubicar el <b>foco del fuego</b> (o arrastra el botón al mapa)',
   'mk:humo':'Clic donde hay <b>humo</b> (o arrastra el botón al mapa)',
@@ -2947,7 +2948,7 @@ function openHelp(){
     <tr><td><kbd>V</kbd> / <kbd>Esc</kbd></td><td>Mover / cancelar</td><td><kbd>E</kbd></td><td>Estructura</td></tr>
     <tr><td><kbd>F</kbd></td><td>Área con fuego</td><td><kbd>C</kbd></td><td>Zona de colapso</td></tr>
     <tr><td><kbd>Tab</kbd></td><td>Cambiar vista Territorio / Estructura</td><td><kbd>U</kbd></td><td>Zona con humo</td></tr>
-    <tr><td><kbd>L</kbd></td><td>Línea con flecha</td><td><kbd>K</kbd></td><td>Trazo discontinuo</td></tr>
+    <tr><td><kbd>L</kbd></td><td>Pitones (línea del carro al pitón)</td><td><kbd>K</kbd></td><td>Trazo discontinuo</td></tr>
     <tr><td><kbd>B</kbd></td><td>Línea de abastecimiento</td><td><kbd>Q</kbd></td><td>Calle cortada</td></tr>
     <tr><td><kbd>X</kbd></td><td>Víctima confirmada</td><td><kbd>W</kbd></td><td>Ventilación</td></tr>
     <tr><td><kbd>M</kbd></td><td>Muro con riesgo de colapso</td><td><kbd>R</kbd></td><td>ZRM (resguardo de material mayor)</td></tr>
