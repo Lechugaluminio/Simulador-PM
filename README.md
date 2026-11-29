@@ -197,7 +197,7 @@ Sirve para manejar trenes independientes cuando los grifos no dan caudal (como e
 
 Clic en un grifo (de Aguas Andinas o ya marcado) y se abren alrededor de él, como nodos, cuatro botones grandes: **grifo con manguera** para marcarlo en uso (si ya está en uso pasa a **grifo con flecha**, que lo desconecta), **gota tachada** para marcarlo sin agua (gris con una raya roja; otro clic lo quita), **monito de Street View** para ver la esquina, y una **✕** pequeña para cerrar. También se cierra con Esc o con un clic en cualquier otra parte.
 
-El control *Atenuar* oscurece el mapa para que las piezas resalten.
+Las **opciones de mapa** están en el menú ⋯ (arriba a la derecha): satélite o calles, nombres de calles, grifos y *Atenuar*, que oscurece el mapa para que las piezas resalten.
 
 #### Viento
 
