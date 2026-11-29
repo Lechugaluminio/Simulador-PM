@@ -376,7 +376,7 @@ body.trenes .tw.tren .tok{box-shadow:0 0 0 1.5px #000,0 0 0 5.5px var(--tc),0 0 
 body.trenes .tw.notren{opacity:.5}
 body.trenes .mw.tren>:first-child{box-shadow:0 0 0 4px var(--tc),0 0 0 5.5px #000}
 body.trenes .mw.tren .m-div .dn{border-color:var(--tc)}
-#trenes{position:absolute;left:96px;bottom:64px;z-index:6;width:300px;max-height:calc(100% - 150px);overflow:auto;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;display:none}
+#trenes{position:absolute;left:96px;bottom:64px;z-index:6;min-width:300px;width:max-content;max-width:calc(100% - 120px);max-height:calc(100% - 150px);overflow:auto;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;display:none}
 #trenes.open{display:block}
 #trenes .th{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 #trenes .th .x{border:0;background:transparent;font-size:16px;padding:2px 6px;border-radius:6px}
@@ -387,6 +387,20 @@ body.trenes .mw.tren .m-div .dn{border-color:var(--tc)}
 #trenes .tt .sw{background:var(--tc)}#trenes .ts{margin-left:auto;font-weight:600;font-size:12px;color:var(--muted)}
 #trenes .tu{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 #trenes .tc{font-family:var(--fc);font-weight:800;font-size:13px;padding:2px 6px;border-radius:4px;background:var(--c);color:var(--fg);border:1.5px solid #000}
+#trenes .tree{position:relative;margin:8px 0 2px}
+#trenes .tree svg{position:absolute;left:0;top:0;overflow:visible}
+#trenes .tree .mmt{font:800 10px var(--fb,Arial);fill:var(--muted)}
+#trenes .tn{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
+#trenes .tn.tc{width:58px;text-align:center;box-sizing:border-box;padding:3px 0;cursor:pointer;overflow:visible}
+#trenes .tg{position:absolute;right:-7px;top:-9px;font:900 9.5px/1 var(--fb,Arial);padding:2px 3px;border-radius:4px;background:#ffd60a;color:#111;border:1.5px solid #111}
+#trenes .tm2 .dv{display:block;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #111;box-sizing:border-box;box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 0 8px #111}
+#trenes .tm2 .pz{display:block;width:26px;height:16px;border-radius:4px;background:#0b84d8;color:#fff;font:900 13px/16px Arial;text-align:center;border:1.5px solid #000;margin-left:-5px}
+#trenes .tm2 .pp{display:block;font:900 10px/1 var(--fb,Arial);padding:3px 4px;border-radius:50%;background:#ffd60a;color:#111;border:1.5px solid #111;margin-left:-8px}
+#trenes .tn .nl{position:absolute;left:50%;top:100%;transform:translateX(-50%);margin-top:2px;font:800 9.5px/1 var(--fb,Arial);color:var(--ink);background:var(--panel);padding:1px 3px;border-radius:3px;white-space:nowrap}
+#trenes .tn .nl:empty{display:none}
+#trenes .tp .nl{left:auto;right:100%;top:50%;transform:translateY(-50%);margin:0 2px 0 0;color:var(--muted)}
+#trenes .tp svg{display:block;width:26px;height:13px}
+#trenes .tfree{width:10px;height:10px;border-radius:50%;border:2px dashed var(--muted)}
 #trenes .tm{font-size:12px;color:var(--muted);margin-top:4px}
 #trenes .tf{margin-top:8px;padding:6px 8px;border-radius:8px;background:var(--hover)}#trenes .tf>span{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}
 body.sun #trenes{border:3px solid #000;box-shadow:none}
@@ -636,6 +650,7 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
       <button data-mode="mk:acv" title="Área de concentración de víctimas (8)"><span class="ic"><span class="m-circ acv">ACV</span></span>Área de concentración de víctimas</button>
       <button data-mode="mk:pap" title="Puesto de abastecimiento primario (9)"><span class="ic"><span class="m-circ acv">PAP</span></span>Puesto de abastecimiento primario</button>
       <button data-mode="mk:pas" title="Puesto de abastecimiento secundario (0)"><span class="ic"><span class="m-circ acv">PAS</span></span>Puesto de abastecimiento secundario</button>
+      <button data-mode="mk:piscina" title="Piscina (estanque) que alimenta a una BT o a un PAP"><span class="ic"><span class="m-pisc"><svg viewBox="0 0 24 14"><path d="M3 5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span></span>Piscina</button>
     </div>
     <nav id="viewbar">
       <button data-act="orient" title="Girar el mapa para que el lado A quede abajo (A)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M8 13l4 4 4-4"/></svg>A abajo</button>
@@ -1365,7 +1380,7 @@ const trenOn=()=>!!settings.trenes;
 function trenColor(c){if(!c)return null;return trenFocus!=null&&trenFocus!==c.n?'#6c737c':c.color;}
 function trenSummary(c){const g=c.marks.filter(m=>m.kind==='grifo').length,pi=c.marks.filter(m=>m.kind==='piscina').length;
   const src=[g?(g>1?g+' grifos':'Grifo'):'',pi?(pi>1?pi+' piscinas':'Piscina'):''].filter(Boolean).join(' + ')||'sin grifo conectado';
-  const pit=c.hoses.filter(x=>x.kind==='ataque');const mm={};pit.forEach(x=>{const v=mmOf(x);const k=v?v+' mm':'s/d';mm[k]=(mm[k]||0)+1;});
+  const pit=c.hoses.filter(x=>x.kind==='ataque'&&!(x.att&&x.att[x.coords.length-1]&&refObj(x.att[x.coords.length-1])));   /* la punta libre de una línea de ataque es un pitón */const mm={};pit.forEach(x=>{const v=mmOf(x);const k=v?v+' mm':'s/d';mm[k]=(mm[k]||0)+1;});
   return {src,pit:pit.length,pitTxt:Object.entries(mm).map(([k,v])=>v>1?v+'×'+k:k).join(', ')};}
 function routeOf(x,full){const n=x.coords.length,out=[];for(let i=0;i<n;i++){const r=x.att&&x.att[i];let t=r?refName(r):'';
     if(!t&&full&&(i===0||i===n-1))t=i===n-1&&x.kind==='ataque'?'pitón':'punta libre';
@@ -1373,6 +1388,50 @@ function routeOf(x,full){const n=x.coords.length,out=[];for(let i=0;i<n;i++){con
   return out.join(' → ');}
 function toggleTrenes(v){settings.trenes=v==null?!settings.trenes:v;trenFocus=null;saveSettings();render();
   if(settings.trenes&&TR&&!TR.list.length)toast('Aún no hay mangueras dibujadas: dibuja líneas de abastecimiento o ataque desde el grifo o el carro');}
+/* Esquema del tren, de izquierda a derecha: pitones ← carro que los alimenta ← el que alimenta a ese … ← fuente.
+   El tronco sale de la derecha (PAP/PAS, BT, piscina, Z) y se ramifica hacia la izquierda en cada manifold, gemelo o trifurcación.
+   Los grifos no son nodos: van como pastilla junto al carro (o divisor) que conectan. */
+const PIT_SVG='<svg viewBox="0 0 24 12"><path d="M1 6h14" stroke="#1c7ed6" stroke-width="3" stroke-linecap="round"/><path d="M13 1.5l9 4.5-9 4.5z" fill="#1c7ed6" stroke="#000" stroke-width="1"/></svg>';
+function trenTree(c){
+  const N=new Map(),E=[];
+  const node=(k,o)=>{if(!N.has(k))N.set(k,Object.assign({k,ch:[],pa:[],grifo:0},o));return N.get(k);};
+  const refNode=r=>{const o=refObj(r);if(!o)return null;if(r.t==='u')return node('u:'+o.id,{t:'u',o});if(o.kind==='grifo')return {isG:true,o};return node('m:'+o.id,{t:'m',o});};
+  for(const x of c.hoses){const n=x.coords.length,mm=mmOf(x);const seq=[];
+    for(let i=0;i<n;i++){const r=x.att&&x.att[i];if(r){const v=refNode(r);if(v)seq.push(v);}else if(i===n-1){seq.push(node('p:'+x.id,{t:x.kind==='ataque'?'pit':'free',mm,x}));}}
+    for(let i=0;i<seq.length-1;i++){let a=seq[i],b=seq[i+1];
+      if(a.isG){if(!b.isG)b.grifo++;continue;}if(b.isG){a.grifo++;continue;}   // grifo en medio o al final: se marca en el carro
+      if(a===b)continue;E.push({a,b,mm,kind:x.kind});a.ch.push(b);b.pa.push(a);}}
+  const nodes=[...N.values()].filter(v=>v.ch.length||v.pa.length||v.t==='u');
+  if(!nodes.length)return '';
+  // columna = largo del camino más largo hacia un pitón (los pitones a la izquierda)
+  const col=new Map(),vis=new Set();const H=v=>{if(col.has(v))return col.get(v);if(vis.has(v))return 0;vis.add(v);let h=0;for(const w of v.ch)h=Math.max(h,H(w)+1);col.set(v,h);return h;};
+  nodes.forEach(H);
+  // filas: recorrido desde las fuentes, las hojas en orden y cada nodo al centro de sus ramas
+  const row=new Map();let next=0;const seen=new Set();
+  const lab=v=>v.t==='u'?v.o.code:v.t==='m'?refName({t:'m',id:v.o.id}):'';
+  const Y=v=>{if(row.has(v))return row.get(v);if(seen.has(v))return next;seen.add(v);
+    const ch=v.ch.filter(w=>!seen.has(w)||row.has(w)).sort((a,b)=>col.get(b)-col.get(a)||lab(a).localeCompare(lab(b),'es',{numeric:true}));
+    const ys=ch.map(Y);const y=ys.length?(Math.min(...ys)+Math.max(...ys))/2:next++;row.set(v,y);return y;};
+  nodes.filter(v=>!v.pa.length).sort((a,b)=>col.get(b)-col.get(a)).forEach(Y);nodes.forEach(Y);
+  // separa nodos de una misma columna que quedaron encima
+  const byCol={};nodes.forEach(v=>(byCol[col.get(v)]=byCol[col.get(v)]||[]).push(v));
+  for(const vs of Object.values(byCol)){vs.sort((a,b)=>row.get(a)-row.get(b));for(let i=1;i<vs.length;i++)if(row.get(vs[i])<row.get(vs[i-1])+1)row.set(vs[i],row.get(vs[i-1])+1);}
+  const maxC=Math.max(...nodes.map(v=>col.get(v))),maxR=Math.max(...nodes.map(v=>row.get(v)));
+  const CW=86,RH=34,PX=22,PY=14,W={u:58,m:16,pit:26,free:12};
+  const X=v=>PX+col.get(v)*CW+W[v.t]/2+(v.t==='u'?0:(58-W[v.t])/2),YY=v=>PY+row.get(v)*RH;
+  const sw=mm=>mm>=100?6:mm>=70?4.2:mm>=50?3:mm?2.4:3;
+  let svg='',html='';
+  for(const e of E){const x1=X(e.a)-W[e.a.t]/2,y1=YY(e.a),x2=X(e.b)+W[e.b.t]/2,y2=YY(e.b),bx=x1-10;
+    svg+=`<path d="M${x1} ${y1}H${bx}V${y2}H${x2}" fill="none" stroke="#000" stroke-width="${sw(e.mm)+2.4}" stroke-linejoin="round"/><path d="M${x1} ${y1}H${bx}V${y2}H${x2}" fill="none" stroke="var(--tc)" stroke-width="${sw(e.mm)}" stroke-linejoin="round"/>`;
+    if(e.mm&&e.b.t!=='pit')svg+=`<text x="${(bx+x2)/2}" y="${y2-5}" text-anchor="middle" class="mmt">${e.mm}</text>`;}
+  for(const v of nodes){const x=X(v),y=YY(v),g=v.grifo?`<span class="tg" title="${v.grifo>1?v.grifo+' grifos':'Conectado a grifo'}">G${v.grifo>1?'×'+v.grifo:''}</span>`:'';
+    if(v.t==='u'){const t=typeOf(v.o.code);html+=`<span class="tn tc" data-u="${v.o.id}" title="${esc(v.o.code)} · ${esc(STATUS_LABEL[v.o.status]||'')}${v.o.fn?' · '+esc(v.o.fn):''}" style="left:${x}px;top:${y}px;--c:${t.color};--fg:${fg(t.color)}">${esc(v.o.code)}${g}</span>`;}
+    else if(v.t==='m'){const k=v.o.kind;const inner=k==='div'?'<span class="dv"></span>':k==='piscina'?'<span class="pz">≈</span>':`<span class="pp">${k.toUpperCase()}</span>`;
+      html+=`<span class="tn tm2 k-${k}" style="left:${x}px;top:${y}px" title="${esc(refName({t:'m',id:v.o.id}))}">${inner}<span class="nl">${esc(k==='div'?divLabel(v.o):k==='piscina'?'Piscina':'')}</span>${g}</span>`;}
+    else if(v.t==='pit')html+=`<span class="tn tp" style="left:${x}px;top:${y}px" title="Pitón${v.mm?' '+v.mm+' mm':''}${v.x.piso?' · '+floorTag(v.x.piso):''}">${PIT_SVG}<span class="nl">${v.mm||''}</span></span>`;
+    else html+=`<span class="tn tfree" style="left:${x}px;top:${y}px" title="Punta sin conectar"></span>`;}
+  const w=PX*2+maxC*CW+58,h=PY*2+maxR*RH+6;
+  return `<div class="tree" style="width:${w}px;height:${h}px"><svg width="${w}" height="${h}">${svg}</svg>${html}</div>`;}
 function renderTrenes(){const el=$('#trenes');if(!el)return;$$('#viewbar [data-act="trenes"]').forEach(b=>b.classList.toggle('on',trenOn()));
   document.body.classList.toggle('trenes',trenOn());
   if(!trenOn()){el.classList.remove('open');el.innerHTML='';return;}
@@ -1383,11 +1442,12 @@ function renderTrenes(){const el=$('#trenes');if(!el)return;$$('#viewbar [data-a
   if(!T.list.length)h+=`<div class="te">Sin mangueras. Dibuja <i>Abastec.</i> desde el grifo y <i>Pitones</i> desde el carro: al tocar un carro, grifo o la punta de otra manguera, quedan conectados.</div>`;
   for(const c of T.list){const sm=trenSummary(c);
     h+=`<div class="tr${trenFocus===c.n?' on':''}${trenFocus!=null&&trenFocus!==c.n?' off':''}" data-tr="${c.n}" style="--tc:${c.color}"><div class="tt"><span class="sw"></span>Tren ${c.n}<span class="ts">${esc(sm.src)}</span></div>
-      <div class="tu">${c.units.length?c.units.map(chip).join(''):'<i>sin carros conectados</i>'}</div>
+      ${trenTree(c)||'<div class="tu"><i>sin carros conectados</i></div>'}
       <div class="tm">${sm.pit?sm.pit+(sm.pit>1?' pitones':' pitón')+' ('+esc(sm.pitTxt)+')':'sin pitones'} · ${c.hoses.length} ${c.hoses.length>1?'mangueras':'manguera'}</div></div>`;}
   if(fuera.length)h+=`<div class="tf"><span>Fuera de los trenes</span><div class="tu">${fuera.map(chip).join('')}</div></div>`;
   el.innerHTML=h;el.classList.add('open');}
-function onTrenesClick(e){const b=e.target.closest('[data-tr]');if(!b)return;const v=b.dataset.tr;
+function onTrenesClick(e){const u=e.target.closest('.tn[data-u]');if(u){e.stopPropagation();select({type:'unit',id:u.dataset.u});return;}
+  const b=e.target.closest('[data-tr]');if(!b)return;const v=b.dataset.tr;
   if(v==='off'){toggleTrenes(false);return;}
   const n=+v;trenFocus=trenFocus===n?null:n;render();
   if(trenFocus!=null&&map&&TR){const c=TR.list.find(x=>x.n===n);if(c){const pts=[...c.hoses.flatMap(x=>x.coords),...c.units.filter(u=>u.pos).map(u=>u.pos),...c.marks.map(m=>m.pos)];
