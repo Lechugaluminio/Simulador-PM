@@ -778,7 +778,15 @@ function sidAt(pos){let best=null,bd=40;for(const s of state.shapes){if(s.kind!=
   if(inRing([0,0],s.coords.map(P.to)))return s.id;const d=distPolyM(pos,[...s.coords,s.coords[0]]);if(d<bd){bd=d;best=s.id;}}return best;}
 function posOf(o){if(o.pos)return o.pos;const c=o.coords;return o.kind==='ataque'||o.kind==='acceso'?c[c.length-1]:POLY_KINDS.includes(o.kind)&&c.length>=3?polyCenter(c):alongLine(c,.5);}
 const canFloor=o=>(o.pos?FLOOR_MARKS:FLOOR_SHAPES).has(o.kind);
-function isDim(o){if(!floorSel||settings.view!=='estr'||!o.piso)return false;return o.piso!==floorSel.f&&sidAt(posOf(o))===floorSel.sid;}
+/* Con un piso elegido en la vista Estructura, todo lo que está dentro del perímetro de esa estructura y no es de ese piso
+   queda transparente, también lo que no tiene piso (pitones, mangueras, accesos). Lo de afuera y la vista Territorio no cambian. */
+const NODIM=new Set(['estructura','lado','zrm','corte','colapso','muro']);
+function isDim(o){if(!floorSel||settings.view!=='estr'||!o||NODIM.has(o.kind))return false;
+  if(o.kind==='mayday'&&!o.piso&&o.mstate!=='resuelto')return false;   // un MAYDAY activo sin piso nunca se atenúa
+  const sid=floorSel.sid;
+  if(o.piso)return o.piso!==floorSel.f&&sidAt(posOf(o))===sid;   // con piso: es de esta estructura aunque esté junto al muro
+  const st=getShape(sid);if(!st)return false;const inS=c=>{const P=localProj(c);return inRing([0,0],st.coords.map(P.to));};
+  return o.coords?o.coords.some(inS):inS(posOf(o));}   // sin piso: solo si está dentro del perímetro
 function floorEls(sid){return [...state.marks.filter(m=>m.piso&&FLOOR_MARKS.has(m.kind)),...state.shapes.filter(x=>x.piso&&FLOOR_SHAPES.has(x.kind)&&x.coords&&x.coords.length>=2)].filter(o=>sidAt(posOf(o))===sid);}
 function floorsOf(st,els){els=els||floorEls(st.id);let top=Math.max(1,+st.pisos||0),sub=Math.max(0,+st.subt||0);
   for(const o of els){const f=o.piso;if(/^\d+$/.test(f))top=Math.max(top,+f);else if(/^S\d+$/.test(f))sub=Math.max(sub,+f.slice(1));}
@@ -1230,10 +1238,10 @@ function addShapeLayers(){
   L({id:'colapso-line',type:'line',source:'shapes',filter:K('colapso'),paint:{'line-color':'#ffd60a','line-width':3.5,'line-dasharray':[2,1.5],'line-opacity':D(1)}});
   L({id:'estructura-line',type:'line',source:'shapes',filter:K('estructura'),paint:{'line-color':'#ffffff','line-width':3.5},layout:{'line-join':'round'}});
   L({id:'fuego-line',type:'line',source:'shapes',filter:K('fuego'),paint:{'line-color':'#ff2020','line-width':3.5,'line-opacity':D(1)},layout:{'line-join':'round'}});
-  L({id:'trazo-casing',type:'line',source:'shapes',filter:K('trazo'),paint:{'line-color':'#000','line-width':6,'line-opacity':0.5},layout:{'line-cap':'round','line-join':'round'}});
-  L({id:'trazo-line',type:'line',source:'shapes',filter:K('trazo'),paint:{'line-color':'#ffffff','line-width':3,'line-dasharray':[2,2]},layout:{'line-join':'round'}});
-  L({id:'abast-casing',type:'line',source:'shapes',filter:K('abast'),paint:{'line-color':'#ffffff','line-width':10,'line-opacity':.9},layout:{'line-cap':'round','line-join':'round'}});
-  L({id:'abast-line',type:'line',source:'shapes',filter:K('abast'),paint:{'line-color':ABAST_COLOR,'line-width':6},layout:{'line-cap':'round','line-join':'round'}});
+  L({id:'trazo-casing',type:'line',source:'shapes',filter:K('trazo'),paint:{'line-color':'#000','line-width':6,'line-opacity':D(0.5)},layout:{'line-cap':'round','line-join':'round'}});
+  L({id:'trazo-line',type:'line',source:'shapes',filter:K('trazo'),paint:{'line-color':'#ffffff','line-width':3,'line-dasharray':[2,2],'line-opacity':D(1)},layout:{'line-join':'round'}});
+  L({id:'abast-casing',type:'line',source:'shapes',filter:K('abast'),paint:{'line-color':'#ffffff','line-width':10,'line-opacity':D(.9)},layout:{'line-cap':'round','line-join':'round'}});
+  L({id:'abast-line',type:'line',source:'shapes',filter:K('abast'),paint:{'line-color':ABAST_COLOR,'line-width':6,'line-opacity':D(1)},layout:{'line-cap':'round','line-join':'round'}});
   L({id:'corte-casing',type:'line',source:'shapes',filter:K('corte'),paint:{'line-color':'#000','line-width':12,'line-opacity':.6},layout:{'line-join':'round'}});
   L({id:'corte-line',type:'line',source:'shapes',filter:K('corte'),paint:{'line-color':'#e00000','line-width':9},layout:{'line-join':'round'}});
   L({id:'corte-dash',type:'line',source:'shapes',filter:K('corte'),paint:{'line-color':'#ffffff','line-width':9,'line-dasharray':[0.6,0.6]},layout:{'line-join':'round'}});
@@ -1246,8 +1254,8 @@ function addShapeLayers(){
   L({id:'acceso-rail2',type:'line',source:'shapes',filter:K('acceso'),paint:{'line-color':ACC_COLOR,'line-width':2.8,'line-offset':-6,'line-opacity':D(1)},layout:{'line-join':'round'}});
   L({id:'ataque-casing',type:'line',source:'shapes',filter:K('ataque'),paint:{'line-color':'#ffffff','line-width':9,'line-opacity':D(1)},layout:{'line-cap':'round','line-join':'round'}});
   L({id:'ataque-line',type:'line',source:'shapes',filter:K('ataque'),paint:{'line-color':['get','color'],'line-width':5,'line-opacity':D(1)},layout:{'line-cap':'round','line-join':'round'}});
-  L({id:'tren-casing',type:'line',source:'shapes',filter:['has','tc'],paint:{'line-color':'#000','line-width':13,'line-opacity':.85},layout:{'line-cap':'round','line-join':'round'}});
-  L({id:'tren-line',type:'line',source:'shapes',filter:['has','tc'],paint:{'line-color':['get','tc'],'line-width':7},layout:{'line-cap':'round','line-join':'round'}});
+  L({id:'tren-casing',type:'line',source:'shapes',filter:['has','tc'],paint:{'line-color':'#000','line-width':13,'line-opacity':D(.85)},layout:{'line-cap':'round','line-join':'round'}});
+  L({id:'tren-line',type:'line',source:'shapes',filter:['has','tc'],paint:{'line-color':['get','tc'],'line-width':7,'line-opacity':D(1)},layout:{'line-cap':'round','line-join':'round'}});
   L({id:'arrows',type:'symbol',source:'arrows',layout:{'icon-image':['get','icon'],'icon-rotate':['get','bearing'],'icon-rotation-alignment':'map','icon-allow-overlap':true,'icon-ignore-placement':true},paint:{'icon-opacity':D(1)}});
   map.addSource('ghosts',{type:'geojson',data:EMPTY});
   L({id:'ghost-casing',type:'line',source:'ghosts',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#000','line-width':5,'line-opacity':.55}});
@@ -1906,7 +1914,7 @@ function applyView(){
   $$('#viewTabs [data-view]').forEach(b=>b.classList.toggle('on',b.dataset.view===v));
   if(mapReady){
     for(const id of ESTR_LAYERS)if(map.getLayer(id))map.setLayoutProperty(id,'visibility',v==='estr'?'visible':'none');
-    for(const [id,prop,full] of TERR_LAYERS)if(map.getLayer(id))map.setPaintProperty(id,prop,v==='estr'?full*.35:full);
+    for(const [id,prop,full] of TERR_LAYERS)if(map.getLayer(id))map.setPaintProperty(id,prop,dimP(v==='estr'?full*.35:full));
     floorChanged();}
   const sm=mode.startsWith('mk:')||mode.startsWith('poly:')||mode.startsWith('line:')?scaleOf(mode.split(':')[1]):'both';
   if(INST_MODES.includes(mode)&&v==='estr')setMode('select');else if(sm!=='both'&&sm!==v)setMode('select');
