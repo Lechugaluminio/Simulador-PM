@@ -234,6 +234,7 @@ body:not(.view-terr) .sumb{display:none}
 .m-grifo{width:calc(30px * var(--tok));height:calc(30px * var(--tok));border-radius:50%;background:#ffd60a;color:#111;font-family:var(--fc);font-weight:800;display:grid;place-items:center;font-size:calc(18px * var(--tok));border:2.5px solid #111;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.45)}
 .m-eq{position:relative;width:calc(38px * var(--tok));height:calc(38px * var(--tok));border-radius:7px;background:#f1f3f5;border:2.5px solid #111;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.45);display:grid;place-items:center}
 .m-eq.k-escala{background:#ced4da}.m-eq>svg{width:86%;height:86%}
+.mw .ipt{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);font-family:var(--fc);font-weight:800;font-size:calc(13px * var(--tok));line-height:1;background:rgba(17,17,17,.9);color:#fff;padding:3px 6px;border-radius:4px;white-space:nowrap;pointer-events:none}
 .m-eq .pt{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);font-family:var(--fc);font-weight:800;font-size:calc(13px * var(--tok));line-height:1;background:rgba(17,17,17,.9);color:#fff;padding:3px 6px;border-radius:4px;white-space:nowrap}
 .m-pisc{width:calc(40px * var(--tok));height:calc(26px * var(--tok));border-radius:6px;background:#0b84d8;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #000,0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center}
 .m-pisc svg{width:80%;height:auto}
@@ -264,7 +265,7 @@ body:not(.view-terr) .sumb{display:none}
 @keyframes pulse{0%{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.45)}}
 .m-text{font-family:var(--fc);font-weight:800;font-size:calc(20px * var(--tok));color:#fff;text-shadow:0 0 2px #000,0 0 3px #000,0 0 6px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
 .m-side{width:calc(38px * var(--tok));height:calc(38px * var(--tok));border-radius:50%;background:#fff;color:#111;border:3px solid #111;display:grid;place-items:center;font-family:var(--fc);font-weight:800;font-size:calc(24px * var(--tok));box-shadow:0 2px 8px rgba(0,0,0,.45)}
-.mw.sel>*:not(.pz){outline:4px solid var(--sel);outline-offset:3px}
+.mw.sel>*:not(.pz):not(.ipt){outline:4px solid var(--sel);outline-offset:3px}
 .lblw{width:0;height:0;pointer-events:none}
 body.view-terr .lblw.k-ataque{display:none}
 .a-r0{transform:translate(10px,0)}.a-tl0{transform:none}
@@ -1673,6 +1674,10 @@ function tokenHTML(u,mini){
 const PITON_SVG='<svg viewBox="0 0 24 24"><path d="M12 2.5l5 7.5h-3.2v11.5h-3.6V10H7z" fill="#fff" stroke="#0a2a66" stroke-width="1" stroke-linejoin="round"/></svg>';
 const VIC_SVG='<svg viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="3" fill="#111"/><path d="M12 9.5v6.5M7 12.5h10M8.5 22l3.5-6 3.5 6" fill="none" stroke="#111" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 const pitonRot=m=>((+m.rot||0)-(map?map.getBearing():0));
+/* instalaciones: detalle opcional bajo la pastilla (p. ej. quién está a cargo) */
+const INST_K=new Set(['pm','espera','acv','pap','pas','piscina']);
+const instT=m=>{const t=(m.text||'').trim();return m.kind==='pm'&&t.toUpperCase()==='PC'?'':t;};
+const instTxt=m=>instT(m)?`<span class="ipt">${esc(instT(m))}</span>`:'';
 function markHTML(m){
   switch(m.kind){
     case 'piton':return `<div class="m-piton" style="--r:${pitonRot(m)}deg">${PITON_SVG}<span class="pt">${esc(m.ptype||'Pitón')}${m.text?' · '+esc(m.text):''}</span></div>`;
@@ -1680,13 +1685,13 @@ function markHTML(m){
     case 'fuego':return m.fstate==='extinto'?`<div class="m-done" title="Fuego extinto">${ficSVG('extinto')}</div>`:`<div class="m-fire">${FLAME_SVG}</div>`;
     case 'vent':{const t=m.vt||'iny';return `<div class="m-vent">${t==='exu'?'':`<svg class="va" viewBox="0 0 56 56" style="--r:${pitonRot(m)}deg"><path d="M28 1.5l8.5 10.5h-5.3v6.5h-6.4V12h-5.3z" fill="${t==='iny'?'#0b84d8':'#3d434b'}" stroke="#fff" stroke-width="1.8" stroke-linejoin="round"/></svg>`}${ficSVG(t==='exu'?'exu':'vent_'+t)}${m.text?`<span class="pt">${esc(m.text)}</span>`:''}</div>`;}
     case 'humo':if(m.hstate==='ventilado')return `<div class="m-done" title="Humo ventilado">${ficSVG('ventilado')}${m.text?`<span class="pt">${esc(m.text)}</span>`:''}</div>`;return `<div class="m-smoke">${ficSVG('humo')}${m.text?`<span class="pt">${esc(m.text)}</span>`:''}</div>`;
-    case 'pm':return `<div class="m-pc">${esc(m.text||'PC')}</div>`;
-    case 'espera':return `<div class="m-circ">E</div>`;
-    case 'acv':return `<div class="m-circ acv">ACV</div>`;
-    case 'pap':return `<div class="m-circ acv">PAP</div>`;
-    case 'pas':return `<div class="m-circ acv">PAS</div>`;
+    case 'pm':return `<div class="m-pc">PC</div>`+instTxt(m);
+    case 'espera':return `<div class="m-circ">E</div>`+instTxt(m);
+    case 'acv':return `<div class="m-circ acv">ACV</div>`+instTxt(m);
+    case 'pap':return `<div class="m-circ acv">PAP</div>`+instTxt(m);
+    case 'pas':return `<div class="m-circ acv">PAS</div>`+instTxt(m);
     case 'grifo':return `<div class="m-grifo${m.seco?' seco':''}" title="${m.seco?'Grifo sin agua':'Grifo en uso'}">G</div>`;
-    case 'piscina':return `<div class="m-pisc"><svg viewBox="0 0 24 14"><path d="M3 5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>`;
+    case 'piscina':return `<div class="m-pisc"><svg viewBox="0 0 24 14"><path d="M3 5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>`+instTxt(m);
     case 'mayday':return m.mstate==='resuelto'?`<div class="m-mayday ok" title="MAYDAY resuelto">✓ MAYDAY</div>`:`<div class="m-mayday">MAYDAY${m.text?`<span class="t">${esc(m.text)}</span>`:''}</div>`;
     case 'rit':return `<div class="m-rit">RIT${m.text?`<span class="rt">${esc(m.text)}</span>`:''}</div>`;
     case 'escala':case 'byr':case 'remocion':case 'usar':case 'hazmat':case 'grimp':return `<div class="m-eq k-${m.kind}" title="${MARK_LABEL[m.kind]}">${eqIcon(m.kind)}${m.text?`<span class="pt">${esc(m.text)}</span>`:''}</div>`;
@@ -2128,7 +2133,7 @@ function renderPanel(){
       if(sidAt(m.pos))h+=`<div class="seg" style="margin-top:6px">${['Red seca rota','Conectado red seca','Ascensor bloqueado'].map(q=>`<button data-act="qtext" data-v="${q}" class="${m.text===q?'on':''}">${q}</button>`).join('')}</div>`;}
     if(m.kind==='mayday')h+=`<label class="l">Estado</label>${segBtns('mstate',[['activo','Activo'],['resuelto','✓ Resuelto (bombero fuera)']],m.mstate||'activo')}`;
     if(m.kind==='mayday')h+=`<label class="l">Rótulo bajo la pastilla (opcional)</label><input id="pnText" type="text" value="${esc(m.text||'')}" placeholder="ej: piso 2 · lado C">`;
-    if(m.kind==='pm')h+=`<label class="l">Rótulo</label><input id="pnText" type="text" value="${esc(m.text||'')}" placeholder="PC">`;
+    if(INST_K.has(m.kind))h+=`<label class="l">Detalle (opcional)</label><input id="pnText" type="text" value="${esc(instT(m))}" placeholder="${m.kind==='pm'?'ej: K-3 · 2° Comandante':m.kind==='acv'?'ej: a cargo SAMU · S-2':m.kind==='espera'?'ej: a cargo Ayudante 5ª':'ej: a cargo Teniente 3ª · B-3'}">`;
     if(EQ_KINDS.includes(m.kind)){const sc=state.units.filter(u=>u.pos&&u.status!=='retirado').sort((a,b)=>a.code.localeCompare(b.code,'es',{numeric:true}));
       h+=`<label class="l">Compañía / carro (opcional)</label><input id="pnText" type="text" value="${esc(m.text||'')}" placeholder="${m.kind==='escala'?'ej: Q-7 · escala de 10 m lado B':'ej: 7ª Cía. · piso 2'}">`+
         (sc.length?`<div class="seg" style="margin-top:6px">${sc.map(u=>`<button data-act="qtext" data-v="${esc(u.code)}" class="${m.text===u.code?'on':''}">${esc(u.code)}</button>`).join('')}</div>`:'');}
@@ -2528,7 +2533,7 @@ function drawMarkSnap(g,m,x,y){
     case 'humo':if(m.hstate==='ventilado'){const sz=28*tok;ficDraw(g,'ventilado',x-sz/2,y-sz/2,sz);if(m.text)darkLabel(g,[m.text],x,y+sz/2+3,11*tok);break;}{const sz=44*tok;g.save();g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=4;ficDraw(g,'humo',x-sz/2,y-sz/2,sz);g.restore();if(m.text)darkLabel(g,[m.text],x,y+sz/2+4,13*tok);break;}
     case 'fuego':if(m.fstate==='extinto'){const sz=28*tok;ficDraw(g,'extinto',x-sz/2,y-sz/2,sz);break;}{const sz=50*tok;g.save();g.translate(x-sz/2,y-sz/2);g.scale(sz/24,sz/24);g.shadowColor='rgba(0,0,0,.6)';g.shadowBlur=4;
       const a=new Path2D(FLAME_P[0]);g.fillStyle='#ff3b1f';g.fill(a);g.shadowBlur=0;g.lineWidth=1.4;g.strokeStyle='#fff';g.lineJoin='round';g.stroke(a);g.fillStyle='#ffd166';g.fill(new Path2D(FLAME_P[1]));g.restore();break;}
-    case 'pm':{const t=m.text||'PC',fs=22*tok;pillBox(g,x,y,t,{fs,h:fs*1.45,padX:1.25,r:3,bg:'#ff8c00',border:'#111',outer:'#fff',bw:3});centerText(g,t,x,y+fs*.03,FONT(800,fs),'#111');break;}
+    case 'pm':{const t='PC',fs=22*tok;pillBox(g,x,y,t,{fs,h:fs*1.45,padX:1.25,r:3,bg:'#ff8c00',border:'#111',outer:'#fff',bw:3});centerText(g,t,x,y+fs*.03,FONT(800,fs),'#111');if(instT(m))darkLabel(g,[instT(m)],x,y+fs*.75+6,13*tok);break;}
     case 'espera':case 'acv':case 'pap':case 'pas':case 'grifo':case 'lado':{
       const big=m.kind==='acv'||m.kind==='pap'||m.kind==='pas';
       const txt=m.kind==='espera'?'E':big?m.kind.toUpperCase():m.kind==='grifo'?'G':m.letter;
@@ -2538,10 +2543,11 @@ function drawMarkSnap(g,m,x,y){
       g.beginPath();g.arc(x,y,d/2,0,Math.PI*2);g.fillStyle='#111';g.fill();
       g.beginPath();g.arc(x,y,d/2-(m.kind==='grifo'?2.5:3),0,Math.PI*2);g.fillStyle=bgc;g.fill();
       centerText(g,txt,x,y+fs*.04,FONT(800,fs),'#111');
+      if(INST_K.has(m.kind)&&instT(m))darkLabel(g,[instT(m)],x,y+d/2+6,13*tok);
       if(m.kind==='grifo'&&m.seco){g.save();g.strokeStyle='#e00000';g.lineWidth=3.5*tok;g.lineCap='round';const q=d*.36;g.beginPath();g.moveTo(x-q,y+q);g.lineTo(x+q,y-q);g.stroke();g.restore();}
       break;}
     case 'piscina':{const w=40*tok,h=26*tok;rr(g,x-w/2-1.5,y-h/2-1.5,w+3,h+3,7);g.fillStyle='#000';g.fill();rr(g,x-w/2,y-h/2,w,h,6);g.fillStyle='#fff';g.fill();rr(g,x-w/2+2.5,y-h/2+2.5,w-5,h-5,4);g.fillStyle='#0b84d8';g.fill();
-      g.save();g.translate(x-w*.4,y-h*.27);g.scale(w*.8/24,w*.8/24);g.strokeStyle='#fff';g.lineWidth=2;g.lineCap='round';g.stroke(new Path2D('M3 5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0'));g.restore();break;}
+      g.save();g.translate(x-w*.4,y-h*.27);g.scale(w*.8/24,w*.8/24);g.strokeStyle='#fff';g.lineWidth=2;g.lineCap='round';g.stroke(new Path2D('M3 5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0'));g.restore();if(instT(m))darkLabel(g,[instT(m)],x,y+h/2+6,13*tok);break;}
     case 'mayday':if(m.mstate==='resuelto'){const fs=11*tok;pillBox(g,x,y,'✓ MAYDAY',{fs,h:fs*1.5,padX:1.1,bg:'#16a34a',border:'#16a34a',outer:'#000'});centerText(g,'✓ MAYDAY',x,y+fs*.03,FONT(800,fs),'#fff');break;}
     {const fs=19*tok;const bx=pillBox(g,x,y,'MAYDAY',{fs,h:fs*1.5,padX:1.6,bg:'#e00000',border:'#fff',outer:'#000',extraW:fs*.35});
       centerText(g,'MAYDAY',x,y+fs*.03,FONT(800,fs),'#fff');if(m.text)darkLabel(g,[m.text],x,bx.y+bx.h+fs*.45,fs*.6);break;}

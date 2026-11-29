@@ -136,6 +136,7 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo y texto**
 | Equipos → Remoción | — | Estructura | Remoción (gancho tipo New York hook); lleva compañía y piso |
 | Equipos → ★ Especialidades | — | Estructura | **USAR** (búsqueda y rescate urbano: casco amarillo), **HazMat** (materiales peligrosos: rombo de colores) y **GRIMP** (Grupo de Reconocimiento e Intervención en Medios Peligrosos: rollo de cuerda); llevan compañía y piso |
 | Puesto de Comando | `2` | Territorio | Rectángulo naranja con **PC** (estándar SCI) |
+| *(todas las instalaciones)* | | | PC, E, ACV, PAP, PAS y piscina llevan un **detalle** opcional bajo el ícono, por ejemplo quién está a cargo; el ícono no cambia |
 | Zona de espera | `7` | Territorio | Círculo amarillo con **E** |
 | ACV | `8` | Territorio | Círculo amarillo: área de concentración de víctimas |
 | PAP | `9` | Territorio | Círculo amarillo: puesto de abastecimiento primario |
