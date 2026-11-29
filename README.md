@@ -113,12 +113,12 @@ La copia de terreno por QR, el respaldo `.json` y la imagen exportada incluyen l
 
 ### 3.4 Herramientas del croquis
 
-La barra lateral va en tres secciones, de arriba abajo: **zonas, sectorización (lados A–D), trazo y texto**; **fuego y humo** (solo en Estructura); y **equipos, instalaciones y lo demás**. *Zonas* y *Equipos* se abren como nodos alrededor del botón (como el menú del grifo) e *Instalaciones* como lista; al pasar el mouse se abren y **quedan abiertos** hasta elegir una opción, cerrar con la ✕ o `Esc`, hacer clic fuera o tomar otra herramienta. Al tomar otra herramienta también se cierra el panel de lo que estaba seleccionado.
+La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo y texto**; **fuego y humo** (solo en Estructura); y **equipos, instalaciones y lo demás**. *Zonas* y *Equipos* se abren como nodos alrededor del botón (como el menú del grifo) e *Instalaciones* como lista; al pasar el mouse se abren y **quedan abiertos** hasta elegir una opción, cerrar con la ✕ o `Esc`, hacer clic fuera o tomar otra herramienta. Al tomar otra herramienta también se cierra el panel de lo que estaba seleccionado.
 
 | Herramienta | Tecla | Vista | Qué dibuja |
 |---|---|---|---|
 | Mover | `V` | ambas | Seleccionar y mover piezas y marcadores |
-| Zonas → Estructura | `E` | ambas | Polígono del edificio con lados A–D automáticos |
+| Zonas → Estructura | `E` | ambas | Polígono del edificio con lados A–D automáticos, dentro del perímetro junto a cada lado. Para cambiar el frente: panel de la estructura → *Elegir frente (lado A)* |
 | Zonas → Área fuego | `F` | ambas | Zona con fuego, achurada en rojo |
 | Zonas → ZRM | `R` | ambas | Zona de resguardo de material mayor (ODD 093/2021, POE PMMA): roja semitransparente con borde rojo segmentado. Clic en los dos extremos de la fachada con riesgo de colapso y un tercer clic hacia la calle: la zona sale 1,5 veces la altura de la fachada y 45° hacia los costados. La altura y el lado se ajustan en el panel |
 | Zonas → Colapso | `C` | Estructura | Zona de colapso |

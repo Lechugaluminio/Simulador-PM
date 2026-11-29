@@ -627,7 +627,6 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
       <button data-mode="select" title="Seleccionar y mover (V / Esc)"><svg class="i" viewBox="0 0 24 24"><path d="M6 3l13 8-6 1.5L10 19z"/></svg>Mover</button>
       <div class="sep"></div>
       <button class="grp" id="btnZonas" title="Zonas: estructura, área con fuego, ZRM, colapso y muro con riesgo"><svg class="i" viewBox="0 0 24 24"><path d="M3 9l6-4 7 3-1.5 8-9 1z"/><path d="M11 21l2-6h7l2 6z" stroke-dasharray="2.4 1.8"/></svg>Zonas <span class="chev">▸</span></button>
-      <button data-mode="sides" title="Sectorización: ubicar lados A, B, C, D a mano"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 16l3-8 3 8M10 13.5h4"/></svg>Lados A–D</button>
       <button data-mode="line:trazo" title="Trazo discontinuo libre (K)"><svg class="i" viewBox="0 0 24 24"><path d="M3 17L21 7" stroke-dasharray="3.5 3"/></svg>Trazo</button>
       <button data-mode="mk:texto" title="Texto libre (T)"><svg class="i" viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></svg>Texto</button>
       <div class="sep" data-sc="estr"></div>
@@ -1066,8 +1065,11 @@ function computeSides(coords,frontIdx){
   edges.forEach(e=>{if(e.i===frontIdx)return;const d=(azOf(e.n)-azA+360)%360;const k=Math.round(d/90)%4;if(k>0)groups['ABCD'[k]].push(e);});
   const pos={};
   'ABCD'.split('').forEach((L,k)=>{const g=groups[L];let p;
-    if(g.length){const e=g.reduce((a,b)=>b.len>a.len?b:a);p=[e.mid[0]+e.n[0]*off,e.mid[1]+e.n[1]*off];}
-    else{const a=(azA+90*k)*Math.PI/180;p=[cen[0]+Math.sin(a)*(R+off),cen[1]+Math.cos(a)*(R+off)];}
+    // la letra va dentro del perímetro, junto al lado; si no cabe (edificio muy angosto o cóncavo), afuera
+    if(g.length){const e=g.reduce((a,b)=>b.len>a.len?b:a);const dc=Math.hypot(e.mid[0]-cen[0],e.mid[1]-cen[1]);
+      for(const f of [Math.min(9,Math.max(3.5,dc*.32)),Math.min(5,dc*.5),dc*.6]){const q=[e.mid[0]-e.n[0]*f,e.mid[1]-e.n[1]*f];if(f>=1.5&&inRing(q,X)){p=q;break;}}
+      if(!p)p=[e.mid[0]+e.n[0]*off,e.mid[1]+e.n[1]*off];}
+    else{const a=(azA+90*k)*Math.PI/180;const q=[cen[0]+Math.sin(a)*R*.5,cen[1]+Math.cos(a)*R*.5];p=inRing(q,X)?q:[cen[0]+Math.sin(a)*(R+off),cen[1]+Math.cos(a)*(R+off)];}
     pos[L]=P.from(p);});
   return {azA,pos};
 }
