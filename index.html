@@ -999,7 +999,7 @@ function addUnitsFromText(txt){
 }
 function placeUnit(id,pos){
   const u=getUnit(id);if(!u)return;
-  u.pos=pos;if(!u.arrivedAt)u.arrivedAt=Date.now();if(u.status==='retirado')u.status='lugar';
+  u.pos=pos;if(!u.arrivedAt)u.arrivedAt=Date.now();if(u.status==='retirado'){u.status='lugar';u.fn='';}
   selected={type:'unit',id};commit();
 }
 
@@ -2008,7 +2008,7 @@ function renderPanel(){
     h=`<div class="pn-h"><input id="pnCode" type="text" value="${esc(u.code)}" title="Código del carro"><span class="ttl" style="font-size:15px;color:var(--muted)">${esc(t.name)}</span><button class="x" data-act="close" title="Cerrar (Esc)">✕</button></div><div class="pn-b">
       <label class="l">Salida</label>${segBtns('wave',WAVES.map(w=>[w[0],w[2]]),u.wave||'')}
       <label class="l">Estado</label>${segBtns('status',[['lugar','✕ Sin función'],['trabajando','Trabajando'],['nocumple','✕ No puede cumplir'],['retirandose','◯ Retirándose'],['retirado','Retirado']],u.status)}
-      <label class="l">Función</label>${segBtns('fn',[['','—'],...settings.functions.map(f=>[f,f])],u.fn)}
+      <label class="l">Función</label>${segBtns('fn',[['','Sin función'],...settings.functions.map(f=>[f,f])],u.fn)}
       <label class="l">Nota (se muestra bajo el carro)</label><input id="pnNote" type="text" value="${esc(u.note)}" placeholder="ej: piso 2 · línea 70 mm · techo">
       ${(()=>{const c=TR&&TR.byUnit.get(u.id);return c?`<div class="meta"><span class="sw" style="background:${c.color}"></span> <b>Tren ${c.n}</b> · ${esc(trenSummary(c).src)}${c.units.length>1?' · con '+c.units.filter(x=>x.id!==u.id).map(x=>esc(x.code)).join(', '):''}</div>`:'';})()}
       <div class="meta">${u.arrivedAt?'Ubicado en escena: <b>'+hhmm(u.arrivedAt)+'</b>':'Aún no ubicado en el mapa'} · agregado ${hhmm(u.addedAt)}</div>
@@ -2077,7 +2077,7 @@ function onPanelClick(ev){
   if(act==='close'){select(null);return;}
   if(!o)return;
   switch(act){
-    case 'status':o.status=v;commit();break;
+    case 'status':o.status=v;if(v==='lugar')o.fn='';commit();break;   // "sin función" deja el carro sin función asignada
     case 'fn':o.fn=v;if(v&&o.status==='lugar')o.status='trabajando';if(!v&&(o.status==='trabajando'||o.status==='nocumple'))o.status='lugar';commit();break;
     case 'unplace':o.pos=null;selected=null;commit();break;
     case 'placeMode':setMode('place:'+o.id);break;
