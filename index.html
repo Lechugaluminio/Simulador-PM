@@ -393,6 +393,7 @@ body.trenes .mw.tren .m-div .dn{border-color:var(--tc)}
 #trenes .tn{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
 #trenes .tn.tc{width:58px;text-align:center;box-sizing:border-box;padding:3px 0;cursor:pointer;overflow:visible}
 #trenes .tg{position:absolute;right:-7px;top:-9px;font:900 9.5px/1 var(--fb,Arial);padding:2px 3px;border-radius:4px;background:#ffd60a;color:#111;border:1.5px solid #111}
+#trenes .tpp{position:absolute;left:-9px;top:-10px;font:900 9px/1 var(--fb,Arial);padding:2px 3px;border-radius:7px;background:#ffd60a;color:#111;border:1.5px solid #111}
 #trenes .tm2 .dv{display:block;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #111;box-sizing:border-box;box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 0 8px #111}
 #trenes .tm2 .pz{display:block;width:26px;height:16px;border-radius:4px;background:#0b84d8;color:#fff;font:900 13px/16px Arial;text-align:center;border:1.5px solid #000;margin-left:-5px}
 #trenes .tm2 .pp{display:block;font:900 10px/1 var(--fb,Arial);padding:3px 4px;border-radius:50%;background:#ffd60a;color:#111;border:1.5px solid #111;margin-left:-8px}
@@ -1424,7 +1425,7 @@ function trenTree(c){
   for(const e of E){const x1=X(e.a)-W[e.a.t]/2,y1=YY(e.a),x2=X(e.b)+W[e.b.t]/2,y2=YY(e.b),bx=x1-10;
     svg+=`<path d="M${x1} ${y1}H${bx}V${y2}H${x2}" fill="none" stroke="#000" stroke-width="${sw(e.mm)+2.4}" stroke-linejoin="round"/><path d="M${x1} ${y1}H${bx}V${y2}H${x2}" fill="none" stroke="var(--tc)" stroke-width="${sw(e.mm)}" stroke-linejoin="round"/>`;
     if(e.mm&&e.b.t!=='pit')svg+=`<text x="${(bx+x2)/2}" y="${y2-5}" text-anchor="middle" class="mmt">${e.mm}</text>`;}
-  for(const v of nodes){const x=X(v),y=YY(v),g=v.grifo?`<span class="tg" title="${v.grifo>1?v.grifo+' grifos':'Conectado a grifo'}">G${v.grifo>1?'×'+v.grifo:''}</span>`:'';
+  for(const v of nodes){const x=X(v),y=YY(v),g=(v.grifo?`<span class="tg" title="Conectado a grifo">G</span>`:'')+(v.t==='u'&&v.o.pos?state.marks.filter(m=>(m.kind==='pap'||m.kind==='pas')&&!N.has('m:'+m.id)&&distM(m.pos,v.o.pos)<25).map(m=>`<span class="tpp" title="${m.kind==='pap'?'Puesto de abastecimiento primario':'Puesto de abastecimiento secundario'} junto al carro">${m.kind.toUpperCase()}</span>`).slice(0,1).join(''):'');
     if(v.t==='u'){const t=typeOf(v.o.code);html+=`<span class="tn tc" data-u="${v.o.id}" title="${esc(v.o.code)} · ${esc(STATUS_LABEL[v.o.status]||'')}${v.o.fn?' · '+esc(v.o.fn):''}" style="left:${x}px;top:${y}px;--c:${t.color};--fg:${fg(t.color)}">${esc(v.o.code)}${g}</span>`;}
     else if(v.t==='m'){const k=v.o.kind;const inner=k==='div'?'<span class="dv"></span>':k==='piscina'?'<span class="pz">≈</span>':`<span class="pp">${k.toUpperCase()}</span>`;
       html+=`<span class="tn tm2 k-${k}" style="left:${x}px;top:${y}px" title="${esc(refName({t:'m',id:v.o.id}))}">${inner}<span class="nl">${esc(k==='div'?divLabel(v.o):k==='piscina'?'Piscina':'')}</span>${g}</span>`;}
@@ -1443,10 +1444,15 @@ function renderTrenes(){const el=$('#trenes');if(!el)return;$$('#viewbar [data-a
   for(const c of T.list){const sm=trenSummary(c);
     h+=`<div class="tr${trenFocus===c.n?' on':''}${trenFocus!=null&&trenFocus!==c.n?' off':''}" data-tr="${c.n}" style="--tc:${c.color}"><div class="tt"><span class="sw"></span>Tren ${c.n}<span class="ts">${esc(sm.src)}</span></div>
       ${trenTree(c)||'<div class="tu"><i>sin carros conectados</i></div>'}
-      <div class="tm">${sm.pit?sm.pit+(sm.pit>1?' pitones':' pitón')+' ('+esc(sm.pitTxt)+')':'sin pitones'} · ${c.hoses.length} ${c.hoses.length>1?'mangueras':'manguera'}</div></div>`;}
+      <div class="tm">${sm.pit?sm.pit+(sm.pit>1?' pitones':' pitón')+' ('+esc(sm.pitTxt)+')':'sin pitones'}</div></div>`;}
   if(fuera.length)h+=`<div class="tf"><span>Fuera de los trenes</span><div class="tu">${fuera.map(chip).join('')}</div></div>`;
   el.innerHTML=h;el.classList.add('open');}
-function onTrenesClick(e){const u=e.target.closest('.tn[data-u]');if(u){e.stopPropagation();select({type:'unit',id:u.dataset.u});return;}
+let tnLast={id:null,t:0};
+function onTrenesClick(e){const u=e.target.closest('.tn[data-u]');
+  if(u){e.stopPropagation();const id=u.dataset.u,now=Date.now();
+    // doble clic en un carro del esquema: centra el mapa en ese carro (el primer clic lo selecciona y redibuja la lista, por eso se mide a mano)
+    if(tnLast.id===id&&now-tnLast.t<450){tnLast={id:null,t:0};const o=getUnit(id);if(o&&o.pos&&map)map.easeTo({center:o.pos,zoom:Math.max(map.getZoom(),18.5),duration:600});return;}
+    tnLast={id,t:now};select({type:'unit',id});return;}
   const b=e.target.closest('[data-tr]');if(!b)return;const v=b.dataset.tr;
   if(v==='off'){toggleTrenes(false);return;}
   const n=+v;trenFocus=trenFocus===n?null:n;render();
@@ -3076,6 +3082,7 @@ function bindUI(){
   $('#tools').addEventListener('click',onToolClick);$('#tools').addEventListener('pointerdown',toolDrag);$('#flyInst').addEventListener('pointerdown',toolDrag);$('#viewbar').addEventListener('click',onToolClick);
   initZonas();
   $('#trenes').addEventListener('click',onTrenesClick);
+
   // menú desplegable "Instalaciones": se abre al pasar el mouse (o con clic) y se cierra al salir
   const fly=$('#flyInst'),bi=$('#btnInst');let flyT=null;
   let flyAt=0;
