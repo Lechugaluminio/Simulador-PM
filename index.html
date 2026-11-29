@@ -1385,7 +1385,8 @@ function syncAtt(st){st=st||state;const U=new Map(st.units.map(u=>[u.id,u])),M=n
     for(const k of Object.keys(s.att)){const r=s.att[k],o=r.t==='u'?U.get(r.id):M.get(r.id),i=+k;
       if(!o||i>=s.coords.length){delete s.att[k];continue;}if(r.t==='m')used.add(r.id);if(o.pos)s.coords[i]=o.pos.slice();}
     if(!Object.keys(s.att).length)delete s.att;}
-  st.marks=st.marks.filter(m=>!(m.kind==='div'&&m.auto&&!used.has(m.id)));}
+  // conexiones automáticas que quedaron solas, y grifos que ya no tienen manguera (vuelven a "sin uso", salvo que estén sin agua)
+  st.marks=st.marks.filter(m=>!(m.kind==='div'&&m.auto&&!used.has(m.id))&&!(m.kind==='grifo'&&(m.gi!=null||m.auto)&&!m.seco&&!used.has(m.id)));}
 function hasAttTo(t,id){return state.shapes.some(s=>s.att&&Object.values(s.att).some(r=>r.t===t&&r.id===id));}
 /* qué hay bajo un punto de la pantalla para conectar una manguera */
 function snapAt(pt,exclude){if(!map)return null;let best=null,bd=17;const P=c=>map.project(c);
@@ -1401,7 +1402,7 @@ function snapAt(pt,exclude){if(!map)return null;let best=null,bd=17;const P=c=>m
 function resolveRef(r){if(!r)return null;
   if(r.t==='u'||r.t==='m')return refObj(r)?{t:r.t,id:r.id}:null;
   if(r.t==='g'){const g=state.marks.find(m=>m.kind==='grifo'&&distM(m.pos,r.p)<2.5);if(g)return {t:'m',id:g.id};
-    const m={id:uid(),kind:'grifo',pos:r.p.slice(),text:''};if(r.gi!=null){m.o=r.p.slice();m.gi=r.gi;}state.marks.push(m);return {t:'m',id:m.id};}
+    const m={id:uid(),kind:'grifo',pos:r.p.slice(),text:'',auto:true};if(r.gi!=null){m.o=r.p.slice();m.gi=r.gi;}state.marks.push(m);return {t:'m',id:m.id};}
   if(r.t==='h'){const H=getShape(r.id);if(!H)return null;const k=r.end==='a'?0:H.coords.length-1;const ex=H.att&&H.att[k];
     if(ex&&refObj(ex))return {t:ex.t,id:ex.id};
     const d={id:uid(),kind:'div',pos:H.coords[k].slice(),text:'',auto:true};state.marks.push(d);H.att=H.att||{};H.att[k]={t:'m',id:d.id};return {t:'m',id:d.id};}
@@ -1671,13 +1672,15 @@ function openGrifoMenu(pos,markId,gi){
   let base=Math.atan2(H/2-p.y,W/2-p.x);if(Math.hypot(W/2-p.x,H/2-p.y)<140)base=-Math.PI/2;
   const tok=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tok'))||1.15;
   const R=Math.round(86*tok),SPREAD=0.95;
+  // "en uso" ya no se marca a mano: un grifo está en uso cuando tiene una manguera conectada
+  const con=!!(m&&hasAttTo('m',m.id));
   const nodes=[
-    st==='uso'?{k:'disc',t:'Desconectar manguera (quitar grifo en uso)'}:{k:'conn',t:'Conectar manguera: grifo en uso'},
+    con?{k:'disc',t:'Desconectar las mangueras de este grifo'}:null,
     {k:'dry',t:st==='seco'?'Quitar “sin agua”':'Grifo sin agua',on:st==='seco'},
-    {k:'sv',t:'Ver en Street View'}];
+    {k:'sv',t:'Ver en Street View'}].filter(Boolean);
   const el=document.createElement('div');el.className='gmenu';
   let lines='',btns='';
-  nodes.forEach((n,i)=>{const a=base+(i-1)*SPREAD,x=Math.round(Math.cos(a)*R),y=Math.round(Math.sin(a)*R);
+  nodes.forEach((n,i)=>{const a=base+(i-(nodes.length-1)/2)*SPREAD,x=Math.round(Math.cos(a)*R),y=Math.round(Math.sin(a)*R);
     lines+=`<line x1="0" y1="0" x2="${x}" y2="${y}"/>`;
     btns+=`<button class="gn${n.on?' on':''}" data-g="${n.k}" title="${n.t}" aria-label="${n.t}" style="left:${x}px;top:${y}px;transition-delay:${i*25}ms">${GI[n.k]}</button>`;});
   const ax=base+Math.PI*0.62,xr=R*0.62;
@@ -1694,9 +1697,8 @@ function grifoAction(k){
   if(k==='x'){closeGrifoMenu();return;}
   if(k==='sv'){window.open(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${pos[1].toFixed(6)},${pos[0].toFixed(6)}`,'_blank','noopener');closeGrifoMenu();return;}
   const drop=()=>{state.marks=state.marks.filter(x=>x.id!==markId);};
-  if(k==='conn'){if(m)m.seco=false;else state.marks.push(nw({id:uid(),kind:'grifo',pos:pos.slice(),text:''}));}
-  else if(k==='disc'){drop();toast('Grifo desconectado',[{label:'Deshacer',fn:undo}],5000);}
-  else if(k==='dry'){if(m&&m.seco)drop();else if(m)m.seco=true;else state.marks.push(nw({id:uid(),kind:'grifo',pos:pos.slice(),text:'',seco:true}));}
+  if(k==='disc'){for(const x of state.shapes)if(x.att)for(const [i,r] of Object.entries(x.att))if(r.t==='m'&&r.id===markId)delete x.att[i];toast('Grifo desconectado',[{label:'Deshacer',fn:undo}],5000);}
+  else if(k==='dry'){if(m)m.seco=!m.seco;else state.marks.push(nw({id:uid(),kind:'grifo',pos:pos.slice(),text:'',seco:true}));}
   closeGrifoMenu();commit();
 }
 
@@ -2056,7 +2058,7 @@ function onMapClick(e){
   if(mode.startsWith('mk:')){const k=mode.slice(3);let pos=ll;
     let gi=null;if(k==='grifo'&&map.getLayer('grifos')){const g=map.queryRenderedFeatures([[e.point.x-14,e.point.y-14],[e.point.x+14,e.point.y+14]],{layers:['grifos']});if(g.length){pos=g[0].geometry.coordinates.slice();gi=g[0].properties.i;}}
     const m={id:uid(),kind:k,pos,text:''};if(k==='piton'){m.ptype=lastPiton;m.rot=pitonGuess(pos);}if(k==='victima'){m.n=1;m.vstate='confirmada';}autoFloor(m);
-    placeMark(k,pos);if(gi!=null){const nm=state.marks[state.marks.length-1];nm.o=pos.slice();nm.gi=gi;commit();}return;}
+    placeMark(k,pos);return;}
   if(mode==='sides'){const L='ABCD'[sideIdx];state.marks=state.marks.filter(m=>!(m.kind==='lado'&&m.letter===L));
     state.marks.push({id:uid(),kind:'lado',letter:L,pos:ll,shapeId:null});sideIdx++;commit();
     if(sideIdx>3){setMode('select');toast('Lados A–D ubicados',[{label:'Orientar con A abajo',fn:orientA}]);}else renderHint();return;}
