@@ -54,6 +54,8 @@ VENDOR = {
                         'https://cdn.jsdelivr.net/npm/maplibre-gl@4.7.1/dist/maplibre-gl.css'],
     'qrcode.min.js': ['https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js',
                       'https://unpkg.com/qrcode-generator@1.4.4/qrcode.js'],
+    'jsQR.js': ['https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js',
+                'https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'],
 }
 GLYPH_FONT = 'Open Sans Semibold'
 GLYPH_RANGES = ['0-255', '256-511', '8192-8447']

@@ -47,7 +47,8 @@ Croquis PM propone que **el croquis sea un tablero vivo**:
 7. **Armar el abastecimiento.** Dibujar *Abastec.* desde el grifo pasando por cada carro, y *Pitones* desde el carro hasta la punta: las mangueras quedan **conectadas** a lo que tocan, y una línea que sale de la punta de otra crea un manifold, gemelo o trifurcación. El botón **Trenes** (`J`) muestra cada tren de abastecimiento en su color y en un esquema (ver 3.4).
 8. **Mostrar.** *Presentación* para la pantalla grande del PM, o *Imagen* para copiar o descargar el croquis.
 9. **Llevar a terreno.** Un ayudante escanea el QR y se lleva una copia editable al celular. Al volver, *Cambios* muestra qué se modificó.
-10. **Enviar un escenario.** *Compartir → Enlace para seguir editando* genera un link con el escenario completo para mandarlo por correo o mensajería; quien lo abre lo ve tal cual y sigue editándolo en su computador.
+10. **Pasar el croquis al puesto de mando.** Si el croquis se empezó en un teléfono, al llegar el puesto de mando: en el teléfono *Compartir → Pasar al computador (QR)* y en el computador *Compartir → Recibir desde un teléfono*, apuntando su cámara a la pantalla del teléfono. Llega todo, con la hora del fuego.
+11. **Enviar un escenario.** *Compartir → Enlace para seguir editando* genera un link con el escenario completo para mandarlo por correo o mensajería; quien lo abre lo ve tal cual y sigue editándolo en su computador.
 
 ---
 
@@ -233,6 +234,7 @@ La pestaña **Bitácora** (junto a *Carros*, arriba de la columna izquierda) es 
 | **Copia de terreno** | QR con una copia editable para el celular. Los datos viajan dentro del QR, en la parte `#` del enlace, que el navegador no envía a ningún servidor. La copia nunca modifica el croquis principal |
 | **Cambios** | Al volver de terreno, lista lo modificado y muestra con líneas punteadas las posiciones originales |
 | **Enlace para seguir editando** | Link con el escenario completo (carros, formas, instalaciones, pisos, bitácora y vista del mapa) para enviarlo a otra persona, que lo abre en su navegador y sigue editándolo. No es edición simultánea: para devolver cambios se envía un enlace nuevo. Si quien lo abre ya tiene un croquis, se le pregunta antes de reemplazarlo. Los datos van dentro del enlace, en la parte `#`, y no se guardan en ningún servidor |
+| **Pasar al computador (QR)** / **Recibir desde un teléfono** | Para cuando el primero en llegar arma el croquis en el teléfono o tablet y luego llega el puesto de mando: el teléfono muestra el escenario completo en una secuencia de QR que se repite, y el computador del puesto de mando la lee con su cámara web. Pasa todo, incluida la hora de inicio, así el tiempo del fuego sigue corriendo igual. No usa internet ni servidores; si el computador ya tenía un croquis, pregunta antes de reemplazarlo |
 | **Exportar croquis (.json)** | Respaldo completo del incidente |
 | **Modo sol** (`S`) | Alto contraste para uso al exterior: piezas más grandes, líneas más gruesas y mapa con más contraste |
 

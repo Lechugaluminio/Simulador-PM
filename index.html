@@ -564,7 +564,7 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
   <span id="forkInfo" title="Copia de terreno: los cambios quedan solo en este celular"><small>Copia de terreno</small><b>tomada <span id="forkAt">--:--</span></b></span>
   <button id="btnChanges" class="tbtn" style="display:none" title="Ver qué cambió respecto del croquis del puesto de comando">Cambios <b id="nChanges">0</b></button>
   <button id="btnShareView" class="tbtn pri" style="display:none"><svg class="i" viewBox="0 0 24 24"><path d="M12 15V3M7 8l5-5 5 5"/><path d="M5 12v8h14v-8"/></svg>Compartir imagen</button>
-  <div id="shareWrap" style="position:relative;display:flex"><button id="btnShare" class="tbtn" title="Compartir: enlace para seguir editando, copia para celular o imagen del croquis"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg><span class="lb">Compartir</span><span class="chev">▾</span></button><div id="shareMenu" class="ddmenu"><button data-share="phone" class="master-only"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span><b>Copia para celular</b><small>Código QR para llevar el croquis a terreno</small></span></button><button data-share="link"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg><span><b>Enlace para seguir editando</b><small>Escenario completo para enviar a otra persona</small></span></button><button data-share="snap"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Imagen del croquis</b><small>Alta resolución: copiar o descargar</small></span></button></div></div>
+  <div id="shareWrap" style="position:relative;display:flex"><button id="btnShare" class="tbtn" title="Compartir: enlace para seguir editando, copia para celular o imagen del croquis"><svg class="i" viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.6"/><circle cx="6" cy="12" r="2.6"/><circle cx="18" cy="19" r="2.6"/><path d="M8.3 10.8l7.4-4.4M8.3 13.2l7.4 4.4"/></svg><span class="lb">Compartir</span><span class="chev">▾</span></button><div id="shareMenu" class="ddmenu"><button data-share="phone" class="master-only"><svg class="i" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg><span><b>Copia para celular</b><small>Código QR para llevar el croquis a terreno</small></span></button><button data-share="link"><svg class="i" viewBox="0 0 24 24"><path d="M10 14a4.5 4.5 0 0 0 6.4 0l3-3a4.5 4.5 0 0 0-6.4-6.4l-1.2 1.2"/><path d="M14 10a4.5 4.5 0 0 0-6.4 0l-3 3a4.5 4.5 0 0 0 6.4 6.4l1.2-1.2"/></svg><span><b>Enlace para seguir editando</b><small>Escenario completo para enviar a otra persona</small></span></button><button data-share="qrsend"><svg class="i" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="2.5"/><path d="M9.5 7.5h2v2h-2zM12.5 7.5h2v2h-2zM9.5 10.5h2v2h-2zM12.5 12.5h2v2h-2z" fill="currentColor" stroke="none"/></svg><span><b>Pasar al computador (QR)</b><small>Llegó el puesto de mando: este escenario a su pantalla, con la hora del fuego</small></span></button><button data-share="qrrecv"><svg class="i" viewBox="0 0 24 24"><path d="M3 8V4h4M21 8V4h-4M3 16v4h4M21 16v4h-4"/><circle cx="12" cy="12" r="3.5"/></svg><span><b>Recibir desde un teléfono</b><small>Leer con la cámara el QR del teléfono que trae el croquis</small></span></button><button data-share="snap"><svg class="i" viewBox="0 0 24 24"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span><b>Imagen del croquis</b><small>Alta resolución: copiar o descargar</small></span></button></div></div>
   <button id="btnStreet" class="tbtn hide-present" title="Abrir Street View (del elemento seleccionado o del centro del mapa)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="5" r="2.5"/><path d="M9 21l1-7-2-1 1-4h6l1 4-2 1 1 7"/></svg></button>
   <button id="exitPresent" class="tbtn" style="display:none" title="Salir del modo presentación (P)">Salir (P)</button>
   <button id="btnSun" class="tbtn" title="Modo sol: alto contraste para usar al exterior (S)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg><span class="lb">Sol</span></button>
@@ -2930,6 +2930,63 @@ async function openPhoneQR(){
    Enlace para seguir editando: el escenario completo va
    comprimido después del "#", sin pasar por ningún servidor.
    ========================================================= */
+/* =========================================================
+   Pasar el escenario del teléfono al computador del puesto de mando con QR (sin internet ni servidores):
+   el teléfono muestra el escenario completo en una secuencia de QR que se repite; el computador la lee con su cámara.
+   Va todo el estado, incluida la hora de inicio, así el tiempo del fuego sigue corriendo igual.
+   ========================================================= */
+const QR_CHUNK=650;
+let qrSendT=null,qrRecv=null;
+async function openQRSend(){
+  openModal('Pasar al computador','<p class="help" style="margin-top:0">Preparando…</p>',[{label:'Cerrar',fn:()=>{clearInterval(qrSendT);}}]);
+  let data;try{await loadQRLib();data=await packFull();}catch(e){$('#mBody').innerHTML='<p>No se pudo preparar: '+esc(e.message)+'</p>';return;}
+  const id=Math.random().toString(36).slice(2,6),n=Math.ceil(data.length/QR_CHUNK)||1;
+  const parts=[...Array(n)].map((_,i)=>`CPM1|${id}|${i+1}|${n}|${data.slice(i*QR_CHUNK,(i+1)*QR_CHUNK)}`);
+  const px=Math.min(440,innerWidth-60,innerHeight-260);
+  const cvs=parts.map(t=>drawQR(t,px));
+  $('#mBody').innerHTML=`<p style="margin-top:0">En el computador del puesto de mando: <b>Compartir → Recibir desde un teléfono</b> y apunta su cámara a esta pantalla${n>1?'. Los códigos van cambiando solos: deja el teléfono quieto hasta que el computador diga que recibió todo':''}.</p>
+    <div id="qrBox" style="display:grid;place-items:center;background:#fff;border-radius:10px;padding:6px"></div>
+    <p class="help" style="text-align:center;margin:8px 0 0">${n>1?'Código <b id="qrN">1</b> de '+n+' · ':''}sube el brillo de la pantalla · ${state.units.length} carros, bitácora y tiempo desde ${hhmm(state.startedAt)}</p>`;
+  let k=0;const show=()=>{const b=$('#qrBox');if(!b||!$('#modal').classList.contains('open')){clearInterval(qrSendT);return;}b.innerHTML='';const c=cvs[k];c.style.width=c.style.height=px+'px';c.style.imageRendering='pixelated';b.appendChild(c);const q=$('#qrN');if(q)q.textContent=k+1;k=(k+1)%n;};
+  clearInterval(qrSendT);show();if(n>1)qrSendT=setInterval(show,650);
+}
+function loadJsQR(){
+  if(window.jsQR)return Promise.resolve();
+  const urls=[...(LOCAL?['/vendor/jsQR.js']:[]),'https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js','https://unpkg.com/jsqr@1.4.0/dist/jsQR.js'];
+  return new Promise((res,rej)=>{let i=0;const next=()=>{if(i>=urls.length)return rej(new Error('no se pudo cargar el lector de QR'));
+    const sc=document.createElement('script');sc.src=urls[i++];sc.onload=()=>window.jsQR?res():next();sc.onerror=()=>{sc.remove();next();};document.head.appendChild(sc);};next();});
+}
+function stopQRRecv(){if(!qrRecv)return;qrRecv.stop=true;try{qrRecv.stream&&qrRecv.stream.getTracks().forEach(t=>t.stop());}catch(e){}qrRecv=null;}
+async function openQRRecv(){
+  stopQRRecv();
+  openModal('Recibir desde un teléfono',`<p style="margin-top:0">En el teléfono: <b>Compartir → Pasar al computador (QR)</b>. Pon su pantalla frente a esta cámara, a unos 20–30 cm.</p>
+    <div style="position:relative;background:#000;border-radius:10px;overflow:hidden"><video id="qrVid" playsinline muted style="width:100%;display:block;max-height:52vh;object-fit:contain;transform:scaleX(-1)"></video></div>
+    <div id="qrProg" class="help" style="margin-top:8px;text-align:center">Encendiendo la cámara…</div>`,[{label:'Cancelar',fn:()=>{stopQRRecv();}}]);
+  let stream;
+  // lector: el del navegador si sabe leer QR (Android, Mac); si no, jsQR
+  let det=null;try{if('BarcodeDetector' in window&&(await BarcodeDetector.getSupportedFormats()).includes('qr_code'))det=new BarcodeDetector({formats:['qr_code']});}catch(e){}
+  try{if(!det)await loadJsQR();stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user',width:{ideal:1280},height:{ideal:720}},audio:false});}
+  catch(e){$('#qrProg').innerHTML='<b>No se pudo usar la cámara</b>: '+esc(e.name==='NotAllowedError'?'falta el permiso de cámara en el navegador':e.name==='NotFoundError'?'este computador no tiene cámara':(e.message||e.name))+'.<br>Alternativa: en el teléfono usa <i>Compartir → Enlace para seguir editando</i>.';return;}
+  const v=$('#qrVid');v.srcObject=stream;await v.play().catch(()=>{});
+  const R={stream,stop:false,id:null,n:0,got:new Map()};qrRecv=R;R.take=t=>take(t);
+  const cv=document.createElement('canvas'),g=cv.getContext('2d',{willReadFrequently:true});
+  const prog=()=>{const p=$('#qrProg');if(!p)return;p.innerHTML=R.n?`Recibiendo: <b>${R.got.size} de ${R.n}</b> códigos <span style="letter-spacing:2px">${[...Array(R.n)].map((_,i)=>R.got.has(i+1)?'●':'○').join('')}</span>`:'Buscando el código del teléfono…';};
+  prog();
+  const take=async txt=>{
+    if(/#esc=/.test(txt)){done(txt.split('#esc=')[1]);return;}
+    const m=/^CPM1\|(\w+)\|(\d+)\|(\d+)\|(.*)$/s.exec(txt);if(!m)return;
+    if(R.id!==m[1]){R.id=m[1];R.n=+m[3];R.got=new Map();}
+    R.got.set(+m[2],m[4]);prog();
+    if(R.got.size===R.n)done([...Array(R.n)].map((_,i)=>R.got.get(i+1)).join(''));};
+  const done=async data=>{if(R.stop)return;stopQRRecv();
+    try{const o=await unpackFull(data);if(stateIsEmpty(state)){closeModal();applyScenario(o);}else offerScenario(o);}catch(e){openModal('Recibir desde un teléfono','<p>El código llegó incompleto o dañado ('+esc(e.message)+'). Vuelve a intentarlo.</p>');}};
+  const tick=async()=>{if(R.stop||!$('#modal').classList.contains('open')){stopQRRecv();return;}
+    try{if(v.readyState>=2){
+      if(det){const r=await det.detect(v);for(const c of r)await take(c.rawValue);}
+      else{const w=v.videoWidth,h=v.videoHeight;if(w){cv.width=w;cv.height=h;g.drawImage(v,0,0,w,h);const c=window.jsQR(g.getImageData(0,0,w,h).data,w,h,{inversionAttempts:'dontInvert'});if(c&&c.data)await take(c.data);}}}}catch(e){}
+    if(!R.stop)setTimeout(tick,90);};
+  tick();
+}
 async function packFull(){
   const view=map?{center:map.getCenter().toArray(),zoom:+map.getZoom().toFixed(2),bearing:+map.getBearing().toFixed(1)}:null;
   const o={v:2,state,view,types:settings.types,functions:settings.functions};
@@ -2999,7 +3056,7 @@ function openModal(title,body,buttons){
     e.onclick=()=>{if(b.fn&&b.fn()===false)return;closeModal();};f.appendChild(e);});
   $('#modal').classList.add('open');
 }
-function closeModal(){$('#modal').classList.remove('open');}
+function closeModal(){$('#modal').classList.remove('open');clearInterval(qrSendT);stopQRRecv();}
 
 function summaryText(){
   const {tray,scene,out}=groups();const L=[];
@@ -3218,7 +3275,7 @@ function bindUI(){
   $('#fileImport').addEventListener('change',e=>{const f=e.target.files[0];if(f)importJSON(f);e.target.value='';});
   const shareMenu=$('#shareMenu');
   $('#btnShare').onclick=e=>{e.stopPropagation();$('#menu').classList.remove('open');shareMenu.classList.toggle('open');};
-  shareMenu.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;shareMenu.classList.remove('open');if(b.dataset.share==='phone')openPhoneQR();else if(b.dataset.share==='link')openShareLink();else openExport();});
+  shareMenu.addEventListener('click',e=>{const b=e.target.closest('[data-share]');if(!b)return;shareMenu.classList.remove('open');if(b.dataset.share==='phone')openPhoneQR();else if(b.dataset.share==='link')openShareLink();else if(b.dataset.share==='qrsend')openQRSend();else if(b.dataset.share==='qrrecv')openQRRecv();else openExport();});
   $('#btnSun').onclick=toggleSun;
   $('#btnShareView').onclick=shareFromViewer;
   $('#btnChanges').onclick=openChanges;
