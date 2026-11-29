@@ -1674,9 +1674,8 @@ function openGrifoMenu(pos,markId,gi){
   const tok=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--tok'))||1.15;
   const R=Math.round(86*tok),SPREAD=0.95;
   // "en uso" ya no se marca a mano: un grifo está en uso cuando tiene una manguera conectada
-  const con=!!(m&&hasAttTo('m',m.id));
+  // se desconecta borrando o moviendo la manguera, no desde este menú
   const nodes=[
-    con?{k:'disc',t:'Desconectar las mangueras de este grifo'}:null,
     {k:'dry',t:st==='seco'?'Quitar “sin agua”':'Grifo sin agua',on:st==='seco'},
     {k:'sv',t:'Ver en Street View'}].filter(Boolean);
   const el=document.createElement('div');el.className='gmenu';
@@ -1698,8 +1697,7 @@ function grifoAction(k){
   if(k==='x'){closeGrifoMenu();return;}
   if(k==='sv'){window.open(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${pos[1].toFixed(6)},${pos[0].toFixed(6)}`,'_blank','noopener');closeGrifoMenu();return;}
   const drop=()=>{state.marks=state.marks.filter(x=>x.id!==markId);};
-  if(k==='disc'){for(const x of state.shapes)if(x.att)for(const [i,r] of Object.entries(x.att))if(r.t==='m'&&r.id===markId)delete x.att[i];toast('Grifo desconectado',[{label:'Deshacer',fn:undo}],5000);}
-  else if(k==='dry'){if(m)m.seco=!m.seco;else state.marks.push(nw({id:uid(),kind:'grifo',pos:pos.slice(),text:'',seco:true}));}
+  if(k==='dry'){if(m)m.seco=!m.seco;else state.marks.push(nw({id:uid(),kind:'grifo',pos:pos.slice(),text:'',seco:true}));}
   closeGrifoMenu();commit();
 }
 
