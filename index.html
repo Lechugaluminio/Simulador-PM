@@ -1562,7 +1562,7 @@ RADIAL.esp={btn:'#btnEquipos',icons:EI,items:ESPN,sub:true};   // se abre desde 
 let zonasT=null;
 /* menús radiales de la barra lateral (Zonas, Equipos): nodos que salen del botón */
 let radCur=null,zonasAt=0;
-function openRadial(key){clearTimeout(zonasT);const fz=$('#flyZonas'),M=RADIAL[key],b=$(M.btn);if(fz.classList.contains('open')&&radCur===key)return;
+function openRadial(key){clearTimeout(zonasT);$('#flyInst').classList.remove('open');const fz=$('#flyZonas'),M=RADIAL[key],b=$(M.btn);if(fz.classList.contains('open')&&radCur===key)return;
   if(fz.classList.contains('open')){fz.classList.remove('show','open');}
   radCur=key;const items=M.items,n=items.length;
   const w=$('#mapwrap').getBoundingClientRect(),r=M.rect||b.getBoundingClientRect(),H=w.height,W=w.width;M.rect=null;
@@ -1599,9 +1599,9 @@ function closeZonas(now){clearTimeout(zonasT);const fz=$('#flyZonas');if(!fz||!f
 function initZonas(){const fz=$('#flyZonas');
   const busy=e=>(e&&(e.buttons&1))||document.body.classList.contains('dragging-unit')||document.body.classList.contains('dragging-mark');
   for(const [key,M] of Object.entries(RADIAL)){if(M.sub)continue;const b=$(M.btn);
-    b.addEventListener('mouseenter',e=>{if(!busy(e)&&!isCompact())openRadial(key);});b.addEventListener('mouseleave',()=>closeZonas());
+    b.addEventListener('mouseenter',e=>{if(!busy(e)&&!isCompact())openRadial(key);});
     b.addEventListener('click',e=>{e.stopPropagation();if(fz.classList.contains('open')&&radCur===key&&Date.now()-zonasAt>450)closeZonas(true);else openRadial(key);});}
-  fz.addEventListener('mouseenter',()=>clearTimeout(zonasT));fz.addEventListener('mouseleave',()=>closeZonas());
+
   fz.addEventListener('click',e=>{e.stopPropagation();const n=e.target.closest('[data-zmode]');if(!n)return;const m=n.dataset.zmode;
     if(m==='esp'){RADIAL.esp.rect=n.getBoundingClientRect();fz.classList.remove('show','open');openRadial('esp');return;}   // la estrella abre las especialidades
     closeZonas(true);if(m==='x')return;
@@ -3127,14 +3127,14 @@ function bindUI(){
   // menú desplegable "Instalaciones": se abre al pasar el mouse (o con clic) y se cierra al salir
   const fly=$('#flyInst'),bi=$('#btnInst');let flyT=null;
   let flyAt=0;
-  const openFly=()=>{clearTimeout(flyT);const r=bi.getBoundingClientRect(),w=$('#mapwrap').getBoundingClientRect(),t=$('#tools').getBoundingClientRect();
+  const openFly=()=>{clearTimeout(flyT);closeZonas(true);const r=bi.getBoundingClientRect(),w=$('#mapwrap').getBoundingClientRect(),t=$('#tools').getBoundingClientRect();
     fly.classList.add('open');flyAt=Date.now();
     if(isCompact()){fly.style.left=Math.max(6,Math.min(r.left-w.left,w.width-fly.offsetWidth-6))+'px';fly.style.top=Math.max(6,r.top-w.top-fly.offsetHeight-8)+'px';}
     else{fly.style.left=(t.right-w.left+6)+'px';fly.style.top=Math.max(6,r.top-w.top-4)+'px';}};
   const closeFly=()=>{clearTimeout(flyT);flyT=setTimeout(()=>fly.classList.remove('open'),250);};
   const busyDrag=e=>(e&&(e.buttons&1))||document.body.classList.contains('dragging-unit')||document.body.classList.contains('dragging-mark');
-  bi.addEventListener('mouseenter',e=>{if(busyDrag(e))return;openFly();});bi.addEventListener('mouseleave',closeFly);
-  fly.addEventListener('mouseenter',()=>clearTimeout(flyT));fly.addEventListener('mouseleave',closeFly);
+  // se abre al pasar el mouse y queda abierto hasta elegir una opción, hacer clic afuera, Esc o tomar otra herramienta
+  bi.addEventListener('mouseenter',e=>{if(busyDrag(e))return;openFly();});
   bi.addEventListener('click',e=>{e.stopPropagation();if(fly.classList.contains('open')&&Date.now()-flyAt>450)fly.classList.remove('open');else openFly();});
   fly.addEventListener('click',e=>{const b=e.target.closest('[data-mode]');if(!b)return;fly.classList.remove('open');select(null);setMode(b.dataset.mode===mode?'select':b.dataset.mode);});
   $('#btnAdd').onclick=()=>{addUnitsFromText($('#unitInput').value);$('#unitInput').value='';};
@@ -3190,6 +3190,7 @@ function onKey(e){
     if($('#modal').classList.contains('open')){closeModal();return;}
     if(gMenu){closeGrifoMenu();return;}
     if($('#flyZonas').classList.contains('open')){closeZonas(true);return;}
+    if($('#flyInst').classList.contains('open')){$('#flyInst').classList.remove('open');return;}
     if(typing){e.target.blur();return;}
     if(mode==='pickA'){pendingFront=null;}
     if(mode!=='select')setMode('select');else select(null);

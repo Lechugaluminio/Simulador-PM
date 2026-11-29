@@ -113,7 +113,7 @@ La copia de terreno por QR, el respaldo `.json` y la imagen exportada incluyen l
 
 ### 3.4 Herramientas del croquis
 
-La barra lateral va en tres secciones, de arriba abajo: **zonas, sectorización (lados A–D), trazo y texto**; **fuego y humo** (solo en Estructura); y **equipos, instalaciones y lo demás**. *Zonas* y *Equipos* se abren como nodos alrededor del botón (como el menú del grifo) y se cierran con la ✕, con `Esc`, con un clic fuera o al elegir otra herramienta. Al tomar otra herramienta también se cierra el panel de lo que estaba seleccionado.
+La barra lateral va en tres secciones, de arriba abajo: **zonas, sectorización (lados A–D), trazo y texto**; **fuego y humo** (solo en Estructura); y **equipos, instalaciones y lo demás**. *Zonas* y *Equipos* se abren como nodos alrededor del botón (como el menú del grifo) e *Instalaciones* como lista; al pasar el mouse se abren y **quedan abiertos** hasta elegir una opción, cerrar con la ✕ o `Esc`, hacer clic fuera o tomar otra herramienta. Al tomar otra herramienta también se cierra el panel de lo que estaba seleccionado.
 
 | Herramienta | Tecla | Vista | Qué dibuja |
 |---|---|---|---|
