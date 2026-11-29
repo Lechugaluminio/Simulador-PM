@@ -1416,7 +1416,8 @@ function computeTrenes(){
   const comp=new Map();
   hoses.forEach((x,i)=>{const root=f('s:'+x.id);let c=comp.get(root);if(!c){c={first:i,hoses:[],units:[],marks:[]};comp.set(root,c);}c.hoses.push(x);});
   for(const k of par.keys()){if(k.startsWith('s:'))continue;const c=comp.get(f(k));if(!c)continue;const o=refObj({t:k[0],id:k.slice(2)});if(!o)continue;(k[0]==='u'?c.units:c.marks).push(o);}
-  const list=[...comp.values()].sort((a,b)=>a.first-b.first);
+  // un tren une al menos dos elementos de agua (carros, grifos, piscinas, PAP/PAS); un carro suelto con su pitón no es un tren
+  const list=[...comp.values()].filter(c=>c.units.length+c.marks.filter(m=>m.kind!=='div').length>=2).sort((a,b)=>a.first-b.first);
   const byShape=new Map(),byUnit=new Map(),byMark=new Map();
   list.forEach((c,i)=>{c.n=i+1;c.color=TREN_C[i%TREN_C.length];c.hoses.forEach(x=>byShape.set(x.id,c));c.units.forEach(u=>byUnit.set(u.id,c));c.marks.forEach(m=>byMark.set(m.id,c));
     c.units.sort((a,b)=>a.code.localeCompare(b.code,'es',{numeric:true}));});

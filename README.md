@@ -169,7 +169,7 @@ Las líneas de abastecimiento y los pitones quedan **conectados** a lo que se to
 
 ![Recuadro de trenes: el Tren 1 sale de la BT-18 con PAP (alimentada por Z-2 y Z-2LG) hacia un manifold que reparte a la Q-7 y a la B-13, que arma un gemelo con dos pitones de 52 mm; el Tren 2 va de dos carros con grifo a la M-5 y su pitón](docs/trenes.png)
 
-Todo lo que queda unido por mangueras, del grifo al pitón, es un **tren de abastecimiento**. El botón **Trenes** de la barra inferior (o `J`) colorea cada tren con un color contrastante (solo mientras está activo) y abre un recuadro con un esquema por tren:
+Todo lo que queda unido por mangueras, del grifo al pitón, es un **tren de abastecimiento** (al menos dos elementos de agua conectados: un carro suelto con su pitón no cuenta como tren). El botón **Trenes** de la barra inferior (o `J`) colorea cada tren con un color contrastante (solo mientras está activo) y abre un recuadro con un esquema por tren:
 
 | En el esquema | Qué indica |
 |---|---|
