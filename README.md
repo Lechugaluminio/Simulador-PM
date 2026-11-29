@@ -37,16 +37,17 @@ Croquis PM propone que **el croquis sea un tablero vivo**:
 1. **Buscar el lugar.** Escribir la dirección o el cruce del despacho (por ejemplo `Las Enredaderas & Avenida Fermín Vivaceta, Independencia`) y pulsar *Buscar*.
 2. **Dibujar la estructura.** Botón **Zonas** → *Estructura* (los nodos se abren junto al botón): clic en las esquinas. Los lados **A–D** se ponen solos; el botón **A abajo** orienta el mapa como en la pizarra.
 3. **Marcar el fuego.** *Zonas → Área fuego* (achurada), *Colapso*, *Foco*. Si hay riesgo de colapso, *Zonas → ZRM* marca la zona de resguardo de material mayor.
-   En la vista **Estructura** (`Tab`) se agregan *Humo*, *Muro con riesgo* y *Víctima* (cantidad; al marcarla rescatada queda como un punto verde chico).
+   En la vista **Estructura** (`Tab`) se agregan *Humo*, *Zonas → Muro con riesgo* y *Víctima* (cantidad; al marcarla rescatada queda como un punto verde chico).
    El botón **Equipos** abre en nodos *Pitones*, *RIT*, *Ventiladores*, *Escalas*, *ByR* (búsqueda y rescate) y *Remoción*.
    *Pitones* (línea de ataque, también en la barra de Territorio, sin piso): del carro al pitón; **la punta de la línea es el pitón** (chorro, monitor o espuma) y lleva el diámetro (38, 45, 52 o 70 mm). En Territorio se ve solo el recorrido, sin rótulo.
    *Pisos*: en el panel de la estructura se indican pisos y subterráneos; aparece la columna de pisos junto al edificio (ver 3.4).
 4. **Cargar el despacho.** Elegir la salida (despacho inicial, 1ª a 6ª alarma, o *Sin alarma* para carros que salen solos al incidente), pegar los códigos (`B-21 BX-22 Q-7 RX-6…`) y pulsar *Agregar*. Quedan en **Por ubicar**.
-5. **Ubicar los carros al llegar.** Arrastrarlos al mapa: queda registrada la hora de llegada. Clic en la pieza para asignar estado, función, lado y nota.
-6. **Instalaciones y avisos.** En la vista **Territorio**: PC, zona de espera (E), ACV, PAP, PAS, piscina, *Línea de abastecimiento* (grifo → Z, PAP o PAS → bomba; queda conectada a cada grifo y carro que toca) y *Calle cortada*. Clic en un grifo abre un menú de íconos alrededor de él: conectar manguera (en uso) o desconectar, sin agua y Street View. RIT con la compañía a cargo y MAYDAY van en la vista Estructura.
-7. **Mostrar.** *Presentación* para la pantalla grande del PM, o *Imagen* para copiar o descargar el croquis.
-8. **Llevar a terreno.** Un ayudante escanea el QR y se lleva una copia editable al celular. Al volver, *Cambios* muestra qué se modificó.
-9. **Enviar un escenario.** *Compartir → Enlace para seguir editando* genera un link con el escenario completo para mandarlo por correo o mensajería; quien lo abre lo ve tal cual y sigue editándolo en su computador.
+5. **Ubicar los carros al llegar.** Arrastrarlos al mapa: queda registrada la hora de llegada. Clic en la pieza para asignar estado, función y nota. Al elegir una función el carro pasa a *Trabajando*; al ponerlo en *Sin función* se le quita la función.
+6. **Instalaciones y avisos.** En la vista **Territorio**: *Instalaciones* (PC, zona de espera E, ACV, PAP, PAS y piscina), *Pitones*, *Abastec.* y *Calle cortada*. Clic en un grifo abre un menú de íconos alrededor de él: conectar manguera (en uso) o desconectar, sin agua y Street View. RIT con la compañía a cargo y MAYDAY van en la vista Estructura.
+7. **Armar el abastecimiento.** Dibujar *Abastec.* desde el grifo pasando por cada carro, y *Pitones* desde el carro hasta la punta: las mangueras quedan **conectadas** a lo que tocan, y una línea que sale de la punta de otra crea un manifold, gemelo o trifurcación. El botón **Trenes** (`J`) muestra cada tren de abastecimiento en su color y en un esquema (ver 3.4).
+8. **Mostrar.** *Presentación* para la pantalla grande del PM, o *Imagen* para copiar o descargar el croquis.
+9. **Llevar a terreno.** Un ayudante escanea el QR y se lleva una copia editable al celular. Al volver, *Cambios* muestra qué se modificó.
+10. **Enviar un escenario.** *Compartir → Enlace para seguir editando* genera un link con el escenario completo para mandarlo por correo o mensajería; quien lo abre lo ve tal cual y sigue editándolo en su computador.
 
 ---
 
@@ -90,7 +91,7 @@ La barra superior resume la escena: cuántos están en escena, trabajando, sin f
 | | Territorio (escala urbana) | Estructura (escala del edificio) |
 |---|---|---|
 | Para qué | Despliegue en la manzana: dónde está cada carro y cómo llega el agua | Qué pasa dentro del edificio afectado |
-| Herramientas | Área fuego, instalaciones (PC, E, ACV, PAP, PAS), línea de abastecimiento, calle cortada | Área fuego, colapso, humo, muro con riesgo, foco, víctima, RIT, MAYDAY |
+| Herramientas | Zonas, instalaciones (PC, E, ACV, PAP, PAS, piscina), pitones, abastecimiento, calle cortada | Zonas (con colapso y muro con riesgo), humo, foco, equipos (pitones, RIT, ventiladores, escalas, ByR, remoción), víctima, MAYDAY |
 | Lo de la otra vista | Oculto, incluidos el foco, el RIT, las notas y el MAYDAY resuelto que están dentro del edificio o asignados a un piso (afuera se siguen viendo; el MAYDAY activo y las víctimas confirmadas se ven siempre) | Atenuado (carros e instalaciones al fondo) |
 | Zoom | Se aleja solo para ver la manzana | Se acerca solo a la estructura |
 
@@ -111,6 +112,8 @@ El mapa muestra la planta (el techo), así que los pisos se resuelven como en la
 La copia de terreno por QR, el respaldo `.json` y la imagen exportada incluyen los pisos.
 
 ### 3.4 Herramientas del croquis
+
+La barra lateral va en tres secciones, de arriba abajo: **zonas, sectorización (lados A–D), trazo y texto**; **fuego y humo** (solo en Estructura); y **equipos, instalaciones y lo demás**. *Zonas* y *Equipos* se abren como nodos alrededor del botón (como el menú del grifo) y se cierran con la ✕, con `Esc`, con un clic fuera o al elegir otra herramienta. Al tomar otra herramienta también se cierra el panel de lo que estaba seleccionado.
 
 | Herramienta | Tecla | Vista | Qué dibuja |
 |---|---|---|---|
@@ -135,23 +138,47 @@ La copia de terreno por QR, el respaldo `.json` y la imagen exportada incluyen l
 | ACV | `8` | Territorio | Círculo amarillo: área de concentración de víctimas |
 | PAP | `9` | Territorio | Círculo amarillo: puesto de abastecimiento primario |
 | PAS | `0` | Territorio | Círculo amarillo: puesto de abastecimiento secundario |
-| Línea de abastecimiento | `B` | Territorio | Línea azul oscuro gruesa con flecha: grifo → Z, PAP o PAS → bomba; diámetro de 75 o 110 mm |
+| Piscina | — | Territorio | Rectángulo azul con olas: estanque que alimenta a una BT o a un PAP |
+| Divisor | — | ambas | Se crea solo al sacar una manguera desde la punta de otra: manifold, gemelo, trifurcación, siamesa o unión (se fija en su panel) |
+| Abastec. (línea de abastecimiento) | `B` | Territorio | Línea azul oscuro gruesa con flecha: grifo → Z, PAP o PAS → bomba; diámetro de 75 o 110 mm; queda conectada a cada grifo, carro o divisor que toca |
 | Calle cortada | `Q` | Territorio | Franja roja y blanca sobre la calle |
 | Trazo | `K` | ambas | Trazo punteado libre |
 | Texto | `T` | ambas | Rótulo libre |
+
+El **piso** de cada elemento se elige con botones *Sin piso · P1 · P2 … · Techo*; lo que se dibuja en Territorio queda *Sin piso*. En las notas de texto hay rótulos rápidos: *Red seca rota*, *Conectado red seca* (en qué piso se conectó el equipo de extinción a la red seca) y *Ascensor bloqueado*.
 
 Los marcadores (foco, humo, víctima, MAYDAY, RIT, texto e instalaciones) se ponen con clic en el botón y clic en el mapa, o **arrastrando el botón al mapa**, como los carros. Una vez puestos se mueven arrastrándolos.
 
 Las medidas de mangueras y pitones van en milímetros, como en las guías de la Academia Nacional de Bomberos. Los croquis antiguos guardados en pulgadas se convierten solos al abrirlos (1½" → 38 mm, 2" → 52 mm, 2½" → 70 mm), y los pitones sueltos de versiones anteriores pasan a ser la punta de una línea corta. Las zonas de humo dibujadas como polígono pasan a ser un marcador de humo en su centro.
 
-#### Mangueras conectadas y trenes de abastecimiento
+#### Mangueras conectadas
 
-Las líneas de abastecimiento y de ataque quedan **conectadas** a lo que se toca al dibujarlas: un grifo (pasa solo a *en uso*), un carro, un PAP, PAS o piscina, o la punta de otra manguera. El agua va del primer punto al último. Si se mueve un carro, sus mangueras lo siguen.
+Las líneas de abastecimiento y los pitones quedan **conectados** a lo que se toca al dibujarlos: un grifo (pasa solo a *en uso*), un carro, un PAP, PAS o piscina, un divisor o la punta de otra manguera. El agua va del primer punto al último. Si se mueve un carro o un divisor, sus mangueras lo siguen.
 
-- **Mangueras a mangueras.** Una línea que parte de la punta de otra crea un **divisor**. El tipo sale solo (manifold si llega 75 o 110 mm o alimenta carros, gemelo con 2 salidas, trifurcación con 3, siamesa si entran 2 y sale 1) y se puede fijar en su panel. Ejemplo: 110 mm del grifo a un manifold que alimenta varios carros, o 70 mm a una trifurcación con varios pitones de 52 mm.
-- **Cambiar una conexión.** Seleccionar la manguera → *Editar puntos* y arrastrar la punta sobre otro carro, grifo o divisor (o a un lugar vacío para soltarla). El panel muestra el recorrido, por ejemplo `Grifo → Z-3 → Manifold → B-14`.
-- **Trenes** (botón en la barra inferior o tecla `J`). Todo lo que queda unido por mangueras, del grifo al pitón, es un tren de abastecimiento. La vista colorea cada tren con un color contrastante y muestra una lista con su fuente, sus carros y sus pitones. Cada tren se dibuja como un esquema que se lee de izquierda a derecha: a la izquierda los pitones, luego el carro que los alimenta, el que alimenta a ese y así hasta la fuente (BT, PAP/PAS, piscina, Z); el tronco se ramifica en cada manifold, gemelo o trifurcación, con el grosor según el diámetro. Los carros conectados a un grifo llevan una pastilla **G** (gris y tachada si el grifo está sin agua), y los que tienen un PAP o PAS al lado llevan esa pastilla. El recuadro se mueve arrastrándolo por su encabezado (doble clic en el encabezado lo devuelve a su lugar). Clic en un carro del esquema lo selecciona y doble clic centra el mapa en él; clic en el resto del tren lo resalta. Sirve para manejar trenes independientes cuando los grifos no dan caudal, y para ir retirando máquinas una vez controlado el incendio dejando solo el suministro esencial. La imagen exportada lleva la leyenda de trenes.
+- **Mangueras a mangueras.** Una línea que parte de la punta de otra crea un **divisor**. El tipo sale solo (manifold si le llega 75 o 110 mm o alimenta carros, gemelo con 2 salidas, trifurcación con 3, siamesa si entran 2 y sale 1) y se puede fijar en su panel, que muestra qué entra y qué sale. Ejemplos: 110 mm de la BT a un manifold que alimenta varios carros, o 70 mm a una trifurcación con varios pitones de 52 mm.
+- **Cambiar una conexión.** Seleccionar la manguera → *Editar puntos* y arrastrar la punta sobre otro carro, grifo o divisor (o a un lugar vacío para soltarla). El panel muestra el recorrido, por ejemplo `Grifo → Z-3 → Manifold → B-14`, y el tren al que pertenece.
 - Los croquis anteriores conectan solas las mangueras que ya tenían la punta sobre un carro o grifo.
+
+#### Trenes de abastecimiento
+
+![Recuadro de trenes: el Tren 1 sale de la BT-18 con PAP (alimentada por Z-2 y Z-2LG) hacia un manifold que reparte a la Q-7 y a la B-13, que arma un gemelo con dos pitones de 52 mm; el Tren 2 va de dos carros con grifo a la M-5 y su pitón](docs/trenes.png)
+
+Todo lo que queda unido por mangueras, del grifo al pitón, es un **tren de abastecimiento**. El botón **Trenes** de la barra inferior (o `J`) colorea cada tren con un color contrastante (solo mientras está activo) y abre un recuadro con un esquema por tren:
+
+| En el esquema | Qué indica |
+|---|---|
+| Lectura | De izquierda a derecha: a la izquierda los **pitones** (con su diámetro), luego el carro que los alimenta, el que alimenta a ese, y así hasta la fuente (BT, PAP/PAS, piscina, Z) |
+| Ramas | El tronco sale de la derecha y se ramifica en cada manifold, gemelo o trifurcación; el grosor de cada tramo sigue el diámetro (110, 75, 52 mm) |
+| Pastilla **G** | El carro está conectado a un grifo; gris y tachada si el grifo está *sin agua* |
+| Pastilla **PAP** / **PAS** | El carro tiene un PAP o PAS al lado |
+| Encabezado del tren | Fuente del tren (grifos, cuántos sin agua, piscina) y resumen de pitones |
+
+- **Clic** en un carro del esquema lo selecciona; **doble clic** centra el mapa en él. Clic en el resto del tren lo resalta en el mapa y atenúa los demás.
+- El recuadro se mueve **arrastrándolo por su encabezado**; doble clic en el encabezado lo devuelve a su lugar.
+- En el mapa, los carros de cada tren llevan un anillo de su color y los que no están en ningún tren se atenúan.
+- La imagen exportada con la vista activa lleva la leyenda de trenes.
+
+Sirve para manejar trenes independientes cuando los grifos no dan caudal (como en el incendio de la Vega Central), y para ir retirando máquinas una vez controlado el incendio dejando solo el suministro esencial para la remoción.
 
 ### 3.5 Mapa y datos externos
 
