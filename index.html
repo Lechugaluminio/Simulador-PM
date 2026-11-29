@@ -378,7 +378,7 @@ body.trenes .mw.tren>:first-child{box-shadow:0 0 0 4px var(--tc),0 0 0 5.5px #00
 body.trenes .mw.tren .m-div .dn{border-color:var(--tc)}
 #trenes{position:absolute;left:96px;bottom:64px;z-index:6;min-width:300px;width:max-content;max-width:calc(100% - 120px);max-height:calc(100% - 150px);overflow:auto;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;display:none}
 #trenes.open{display:block}
-#trenes .th{display:flex;align-items:center;justify-content:space-between;padding:2px 4px 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
+#trenes .th{cursor:grab;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:space-between;padding:2px 4px 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
 #trenes .th .x{border:0;background:transparent;font-size:16px;padding:2px 6px;border-radius:6px}
 #trenes .te{font-size:13px;color:var(--muted);padding:4px}
 #trenes .tr{border:1.5px solid var(--line);border-left:7px solid var(--tc);border-radius:8px;padding:6px 8px;margin-top:6px;cursor:pointer}
@@ -387,6 +387,7 @@ body.trenes .mw.tren .m-div .dn{border-color:var(--tc)}
 #trenes .tt .sw{background:var(--tc)}#trenes .ts{margin-left:auto;font-weight:600;font-size:12px;color:var(--muted)}
 #trenes .tu{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
 #trenes .tc{font-family:var(--fc);font-weight:800;font-size:13px;padding:2px 6px;border-radius:4px;background:var(--c);color:var(--fg);border:1.5px solid #000}
+#trenes.drag{box-shadow:0 8px 24px rgba(0,0,0,.45)}#trenes.drag .th{cursor:grabbing}
 #trenes .tree{position:relative;margin:8px 0 2px}
 #trenes .tree svg{position:absolute;left:0;top:0;overflow:visible}
 #trenes .tree .mmt{font:800 10px var(--fb,Arial);fill:var(--muted)}
@@ -1445,7 +1446,21 @@ function renderTrenes(){const el=$('#trenes');if(!el)return;$$('#viewbar [data-a
     h+=`<div class="tr${trenFocus===c.n?' on':''}${trenFocus!=null&&trenFocus!==c.n?' off':''}" data-tr="${c.n}" style="--tc:${c.color}"><div class="tt"><span class="sw"></span>Tren ${c.n}<span class="ts">${esc(sm.src)}</span></div>
       ${trenTree(c)||'<div class="tu"><i>sin carros conectados</i></div>'}
       <div class="tm">${sm.pit?sm.pit+(sm.pit>1?' pitones':' pitón')+' ('+esc(sm.pitTxt)+')':'sin pitones'}</div></div>`;}
-  el.innerHTML=h;el.classList.add('open');}
+  el.innerHTML=h;el.classList.add('open');placeTrenes();}
+/* el recuadro de trenes se arrastra por su encabezado; la posición queda guardada */
+function placeTrenes(){const el=$('#trenes'),p=settings.trenPos;if(!el)return;
+  if(!p||isCompact()){el.style.left=el.style.top='';el.style.bottom='';return;}
+  const w=$('#mapwrap'),W=w.clientWidth,H=w.clientHeight,bw=el.offsetWidth,bh=el.offsetHeight;
+  el.style.left=Math.max(0,Math.min(W-Math.min(bw,W),p.x))+'px';el.style.top=Math.max(0,Math.min(H-40,p.y))+'px';el.style.bottom='auto';}
+function initTrenesDrag(){const el=$('#trenes');
+  el.addEventListener('pointerdown',e=>{const hd=e.target.closest('.th');if(!hd||e.target.closest('button')||e.button!==0||isCompact())return;
+    e.preventDefault();const r=el.getBoundingClientRect(),wr=$('#mapwrap').getBoundingClientRect();const ox=e.clientX-r.left,oy=e.clientY-r.top;
+    hd.setPointerCapture(e.pointerId);el.classList.add('drag');
+    const mv=ev=>{settings.trenPos={x:Math.round(ev.clientX-wr.left-ox),y:Math.round(ev.clientY-wr.top-oy)};placeTrenes();};
+    const up=()=>{hd.removeEventListener('pointermove',mv);hd.removeEventListener('pointerup',up);hd.removeEventListener('pointercancel',up);el.classList.remove('drag');saveSettings();};
+    hd.addEventListener('pointermove',mv);hd.addEventListener('pointerup',up);hd.addEventListener('pointercancel',up);});
+  // doble clic en el encabezado: vuelve a su lugar
+  el.addEventListener('dblclick',e=>{if(e.target.closest('.th')&&!e.target.closest('button')){delete settings.trenPos;saveSettings();placeTrenes();}});}
 let tnLast={id:null,t:0};
 function onTrenesClick(e){const u=e.target.closest('.tn[data-u]');
   if(u){e.stopPropagation();const id=u.dataset.u,now=Date.now();
@@ -3080,7 +3095,7 @@ function bindUI(){
   $('#wind').addEventListener('click',openWind);
   $('#tools').addEventListener('click',onToolClick);$('#tools').addEventListener('pointerdown',toolDrag);$('#flyInst').addEventListener('pointerdown',toolDrag);$('#viewbar').addEventListener('click',onToolClick);
   initZonas();
-  $('#trenes').addEventListener('click',onTrenesClick);
+  $('#trenes').addEventListener('click',onTrenesClick);initTrenesDrag();
 
   // menú desplegable "Instalaciones": se abre al pasar el mouse (o con clic) y se cierra al salir
   const fly=$('#flyInst'),bi=$('#btnInst');let flyT=null;
