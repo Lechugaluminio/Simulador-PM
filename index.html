@@ -2112,7 +2112,7 @@ function renderPanel(){
   if(selected.type==='unit'){
     const u=o,t=typeOf(u.code);
     h=`<div class="pn-h"><input id="pnCode" type="text" value="${esc(u.code)}" title="Código del carro"><span class="ttl" style="font-size:15px;color:var(--muted)">${esc(t.name)}</span><button class="x" data-act="close" title="Cerrar (Esc)">✕</button></div><div class="pn-b">
-      <label class="l">Salida</label>${segBtns('wave',WAVES.map(w=>[w[0],w[2]]),u.wave||'')}
+
       <label class="l">Estado</label>${segBtns('status',[['lugar','✕ Sin función'],['trabajando','Trabajando'],['nocumple','✕ No puede cumplir'],['retirandose','◯ Retirándose'],['retirado','Retirado']],u.status)}
       <label class="l">Función <span style="text-transform:none;letter-spacing:0;font-weight:500">(puede tener varias)</span></label><div class="seg">${[['','Sin función'],...settings.functions.map(f=>[f,f])].map(([v,l])=>`<button data-act="fn" data-v="${esc(v)}" class="${v?(hasFn(u,v)?'on':''):(fnList(u).length?'':'on')}">${esc(l)}</button>`).join('')}</div>
       <label class="l">Nota (se muestra bajo el carro)</label><input id="pnNote" type="text" value="${esc(u.note)}" placeholder="ej: piso 2 · línea 70 mm · techo">

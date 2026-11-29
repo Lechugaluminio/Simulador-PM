@@ -71,7 +71,7 @@ Croquis PM propone que **el croquis sea un tablero vivo**:
 | `S` | Ambulancia | blanco |
 
 - **Carros de apoyo de otros cuerpos:** se aceptan con sufijo (`Z-3Ñ` = 3ª Cía. de Ñuñoa, `B-4QN` = Quinta Normal).
-- **Salida:** cada pieza indica si llegó en el **despacho inicial**, en la **1ª a 6ª alarma** o **sin alarma** (salida individual).
+- **Salida:** cada pieza indica si llegó en el **despacho inicial**, en la **1ª a 6ª alarma** o **sin alarma** (salida individual); se cambia con un clic en su etiqueta en la lista de carros.
 - **Colores y funciones:** se editan en *Ajustes*.
 
 ### 3.2 Estados
