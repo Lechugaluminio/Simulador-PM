@@ -42,7 +42,7 @@ Croquis PM propone que **el croquis sea un tablero vivo**:
    *Pitones* (línea de ataque, también en la barra de Territorio, sin piso): del carro al pitón; **la punta de la línea es el pitón** (chorro, monitor o espuma) y lleva el diámetro (38, 45, 52 o 70 mm). En Territorio se ve solo el recorrido, sin rótulo.
    *Pisos*: en el panel de la estructura se indican pisos y subterráneos; aparece la columna de pisos junto al edificio (ver 3.4).
 4. **Cargar el despacho.** Elegir la salida (despacho inicial, 1ª a 6ª alarma, o *Sin alarma* para carros que salen solos al incidente), pegar los códigos (`B-21 BX-22 Q-7 RX-6…`) y pulsar *Agregar*. Quedan en **Por ubicar**.
-5. **Ubicar los carros al llegar.** Arrastrarlos al mapa: queda registrada la hora de llegada. Clic en la pieza para asignar estado, función y nota. Al elegir una función el carro pasa a *Trabajando*; al ponerlo en *Sin función* se le quita la función.
+5. **Ubicar los carros al llegar.** Arrastrarlos al mapa: queda registrada la hora de llegada. Clic en la pieza para asignar estado, función (puede cumplir **varias a la vez**, por ejemplo *Ataque · Ventilación*) y nota. Al elegir una función el carro pasa a *Trabajando*; al ponerlo en *Sin función* se le quita la función.
 6. **Instalaciones y avisos.** En la vista **Territorio**: *Instalaciones* (PC, zona de espera E, ACV, PAP, PAS y piscina), *Accesos*, *Pitones*, *Abastec.* y *Calle cortada*. Clic en un grifo abre un menú de íconos alrededor de él: conectar manguera (en uso) o desconectar, sin agua y Street View. RIT con la compañía a cargo y MAYDAY van en la vista Estructura.
 7. **Armar el abastecimiento.** Dibujar *Abastec.* desde el grifo pasando por cada carro, y *Pitones* desde el carro hasta la punta: las mangueras quedan **conectadas** a lo que tocan, y una línea que sale de la punta de otra crea un manifold, gemelo o trifurcación. El botón **Trenes** (`J`) muestra cada tren de abastecimiento en su color y en un esquema (ver 3.4).
 8. **Mostrar.** *Presentación* para la pantalla grande del PM, o *Imagen* para copiar o descargar el croquis.
@@ -130,7 +130,7 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, sectorización 
 | Foco | `1` | ambas | Llama en el punto de origen. Al marcarlo *extinto* queda como un ícono chico de mecha recién apagada |
 | Víctima | `X` | Estructura | Víctima confirmada con cantidad; al marcarla *rescatada* queda como un punto verde chico |
 | MAYDAY | `5` | Estructura | Pastilla roja de MAYDAY en el lugar del bombero. Al marcarlo *resuelto* (bombero fuera) queda como una pastilla verde chica `✓ MAYDAY`, sin pulso |
-| Equipos → RIT | `6` | Estructura | Pastilla verde con la compañía a cargo |
+| Equipos → RIT | `6` | Estructura | Pastilla verde con la compañía a cargo (se escribe) y piso |
 | Equipos → Escalas | — | Estructura | Escala negra sobre fondo gris donde está apoyada; lleva compañía o carro y piso |
 | Equipos → ByR | — | Estructura | Búsqueda y rescate: hacha y halligan cruzados; lleva compañía y piso |
 | Equipos → Remoción | — | Estructura | Remoción (gancho tipo New York hook); lleva compañía y piso |
