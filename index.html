@@ -393,6 +393,7 @@ body.trenes .mw.tren .m-div .dn{border-color:var(--tc)}
 #trenes .tn{position:absolute;transform:translate(-50%,-50%);white-space:nowrap}
 #trenes .tn.tc{width:58px;text-align:center;box-sizing:border-box;padding:3px 0;cursor:pointer;overflow:visible}
 #trenes .tg{position:absolute;right:-7px;top:-9px;font:900 9.5px/1 var(--fb,Arial);padding:2px 3px;border-radius:4px;background:#ffd60a;color:#111;border:1.5px solid #111}
+#trenes .tg.seco{background:#adb5bd;color:#495057;background-image:linear-gradient(135deg,transparent 44%,#e03131 44%,#e03131 58%,transparent 58%)}
 #trenes .tpp{position:absolute;left:-9px;top:-10px;font:900 9px/1 var(--fb,Arial);padding:2px 3px;border-radius:7px;background:#ffd60a;color:#111;border:1.5px solid #111}
 #trenes .tm2 .dv{display:block;width:16px;height:16px;border-radius:50%;background:#fff;border:3px solid #111;box-sizing:border-box;box-shadow:inset 0 0 0 2.5px #fff,inset 0 0 0 8px #111}
 #trenes .tm2 .pz{display:block;width:26px;height:16px;border-radius:4px;background:#0b84d8;color:#fff;font:900 13px/16px Arial;text-align:center;border:1.5px solid #000;margin-left:-5px}
@@ -1380,7 +1381,7 @@ function computeTrenes(){
 const trenOn=()=>!!settings.trenes;
 function trenColor(c){if(!c)return null;return trenFocus!=null&&trenFocus!==c.n?'#6c737c':c.color;}
 function trenSummary(c){const g=c.marks.filter(m=>m.kind==='grifo').length,pi=c.marks.filter(m=>m.kind==='piscina').length;
-  const src=[g?(g>1?g+' grifos':'Grifo'):'',pi?(pi>1?pi+' piscinas':'Piscina'):''].filter(Boolean).join(' + ')||'sin grifo conectado';
+  const gs=c.marks.filter(m=>m.kind==='grifo'&&m.seco).length;const src=[g?(g>1?g+' grifos':'Grifo')+(gs?(g>1?' ('+gs+' sin agua)':' sin agua'):''):'',pi?(pi>1?pi+' piscinas':'Piscina'):''].filter(Boolean).join(' + ')||'sin grifo conectado';
   const pit=c.hoses.filter(x=>x.kind==='ataque'&&!(x.att&&x.att[x.coords.length-1]&&refObj(x.att[x.coords.length-1])));   /* la punta libre de una línea de ataque es un pitón */const mm={};pit.forEach(x=>{const v=mmOf(x);const k=v?v+' mm':'s/d';mm[k]=(mm[k]||0)+1;});
   return {src,pit:pit.length,pitTxt:Object.entries(mm).map(([k,v])=>v>1?v+'×'+k:k).join(', ')};}
 function routeOf(x,full){const n=x.coords.length,out=[];for(let i=0;i<n;i++){const r=x.att&&x.att[i];let t=r?refName(r):'';
@@ -1400,7 +1401,7 @@ function trenTree(c){
   for(const x of c.hoses){const n=x.coords.length,mm=mmOf(x);const seq=[];
     for(let i=0;i<n;i++){const r=x.att&&x.att[i];if(r){const v=refNode(r);if(v)seq.push(v);}else if(i===n-1){seq.push(node('p:'+x.id,{t:x.kind==='ataque'?'pit':'free',mm,x}));}}
     for(let i=0;i<seq.length-1;i++){let a=seq[i],b=seq[i+1];
-      if(a.isG){if(!b.isG)b.grifo++;continue;}if(b.isG){a.grifo++;continue;}   // grifo en medio o al final: se marca en el carro
+      if(a.isG){if(!b.isG){b.grifo++;if(a.o.seco)b.seco=(b.seco||0)+1;}continue;}if(b.isG){a.grifo++;if(b.o.seco)a.seco=(a.seco||0)+1;continue;}   // grifo en medio o al final: se marca en el carro
       if(a===b)continue;E.push({a,b,mm,kind:x.kind});a.ch.push(b);b.pa.push(a);}}
   const nodes=[...N.values()].filter(v=>v.ch.length||v.pa.length||v.t==='u');
   if(!nodes.length)return '';
@@ -1425,7 +1426,7 @@ function trenTree(c){
   for(const e of E){const x1=X(e.a)-W[e.a.t]/2,y1=YY(e.a),x2=X(e.b)+W[e.b.t]/2,y2=YY(e.b),bx=x1-10;
     svg+=`<path d="M${x1} ${y1}H${bx}V${y2}H${x2}" fill="none" stroke="#000" stroke-width="${sw(e.mm)+2.4}" stroke-linejoin="round"/><path d="M${x1} ${y1}H${bx}V${y2}H${x2}" fill="none" stroke="var(--tc)" stroke-width="${sw(e.mm)}" stroke-linejoin="round"/>`;
     if(e.mm&&e.b.t!=='pit')svg+=`<text x="${(bx+x2)/2}" y="${y2-5}" text-anchor="middle" class="mmt">${e.mm}</text>`;}
-  for(const v of nodes){const x=X(v),y=YY(v),g=(v.grifo?`<span class="tg" title="Conectado a grifo">G</span>`:'')+(v.t==='u'&&v.o.pos?state.marks.filter(m=>(m.kind==='pap'||m.kind==='pas')&&!N.has('m:'+m.id)&&distM(m.pos,v.o.pos)<25).map(m=>`<span class="tpp" title="${m.kind==='pap'?'Puesto de abastecimiento primario':'Puesto de abastecimiento secundario'} junto al carro">${m.kind.toUpperCase()}</span>`).slice(0,1).join(''):'');
+  for(const v of nodes){const x=X(v),y=YY(v),g=(v.grifo?(v.seco>=v.grifo?`<span class="tg seco" title="Grifo sin agua">G</span>`:`<span class="tg" title="Conectado a grifo${v.seco?' (uno sin agua)':''}">G</span>`):'')+(v.t==='u'&&v.o.pos?state.marks.filter(m=>(m.kind==='pap'||m.kind==='pas')&&!N.has('m:'+m.id)&&distM(m.pos,v.o.pos)<25).map(m=>`<span class="tpp" title="${m.kind==='pap'?'Puesto de abastecimiento primario':'Puesto de abastecimiento secundario'} junto al carro">${m.kind.toUpperCase()}</span>`).slice(0,1).join(''):'');
     if(v.t==='u'){const t=typeOf(v.o.code);html+=`<span class="tn tc" data-u="${v.o.id}" title="${esc(v.o.code)} · ${esc(STATUS_LABEL[v.o.status]||'')}${v.o.fn?' · '+esc(v.o.fn):''}" style="left:${x}px;top:${y}px;--c:${t.color};--fg:${fg(t.color)}">${esc(v.o.code)}${g}</span>`;}
     else if(v.t==='m'){const k=v.o.kind;const inner=k==='div'?'<span class="dv"></span>':k==='piscina'?'<span class="pz">≈</span>':`<span class="pp">${k.toUpperCase()}</span>`;
       html+=`<span class="tn tm2 k-${k}" style="left:${x}px;top:${y}px" title="${esc(refName({t:'m',id:v.o.id}))}">${inner}<span class="nl">${esc(k==='div'?divLabel(v.o):k==='piscina'?'Piscina':'')}</span>${g}</span>`;}
@@ -1437,7 +1438,6 @@ function renderTrenes(){const el=$('#trenes');if(!el)return;$$('#viewbar [data-a
   document.body.classList.toggle('trenes',trenOn());
   if(!trenOn()){el.classList.remove('open');el.innerHTML='';return;}
   const T=TR||computeTrenes();const inT=new Set(T.list.flatMap(c=>c.units.map(u=>u.id)));
-  const fuera=state.units.filter(u=>u.pos&&u.status!=='retirado'&&!inT.has(u.id)).sort((a,b)=>a.code.localeCompare(b.code,'es',{numeric:true}));
   const chip=u=>{const t=typeOf(u.code);return `<span class="tc" style="--c:${t.color};--fg:${fg(t.color)}">${esc(u.code)}</span>`;};
   let h=`<div class="th"><b>Trenes de abastecimiento</b><button class="x" data-tr="off" title="Cerrar la vista de trenes">✕</button></div>`;
   if(!T.list.length)h+=`<div class="te">Sin mangueras. Dibuja <i>Abastec.</i> desde el grifo y <i>Pitones</i> desde el carro: al tocar un carro, grifo o la punta de otra manguera, quedan conectados.</div>`;
@@ -1445,7 +1445,6 @@ function renderTrenes(){const el=$('#trenes');if(!el)return;$$('#viewbar [data-a
     h+=`<div class="tr${trenFocus===c.n?' on':''}${trenFocus!=null&&trenFocus!==c.n?' off':''}" data-tr="${c.n}" style="--tc:${c.color}"><div class="tt"><span class="sw"></span>Tren ${c.n}<span class="ts">${esc(sm.src)}</span></div>
       ${trenTree(c)||'<div class="tu"><i>sin carros conectados</i></div>'}
       <div class="tm">${sm.pit?sm.pit+(sm.pit>1?' pitones':' pitón')+' ('+esc(sm.pitTxt)+')':'sin pitones'}</div></div>`;}
-  if(fuera.length)h+=`<div class="tf"><span>Fuera de los trenes</span><div class="tu">${fuera.map(chip).join('')}</div></div>`;
   el.innerHTML=h;el.classList.add('open');}
 let tnLast={id:null,t:0};
 function onTrenesClick(e){const u=e.target.closest('.tn[data-u]');
