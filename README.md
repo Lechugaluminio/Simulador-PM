@@ -38,7 +38,7 @@ Croquis PM propone que **el croquis sea un tablero vivo**:
 2. **Dibujar la estructura.** Botón **Zonas** → *Estructura* (los nodos se abren junto al botón): clic en las esquinas. Los lados **A–D** se ponen solos; el botón **A abajo** orienta el mapa como en la pizarra.
 3. **Marcar el fuego.** *Zonas → Área fuego* (achurada), *Colapso*, *Foco*. Si hay riesgo de colapso, *Zonas → ZRM* marca la zona de resguardo de material mayor.
    En la vista **Estructura** (`Tab`) se agregan *Humo*, *Zonas → Muro con riesgo* y *Víctima* (cantidad; al marcarla rescatada queda como un punto verde chico).
-   El botón **Equipos** abre en nodos *Pitones*, *RIT*, *Ventiladores*, *Escalas*, *ByR* (búsqueda y rescate) y *Remoción*.
+   El botón **Equipos** abre en nodos *Pitones*, *RIT*, *Ventiladores*, *Escalas*, *ByR* (búsqueda y rescate), *Remoción* y una estrella más chica, *Especialidades*, que abre *USAR*, *HazMat* y *GRIMP*.
    *Pitones* (línea de ataque, también en la barra de Territorio, sin piso): del carro al pitón; **la punta de la línea es el pitón** (chorro, monitor o espuma) y lleva el diámetro (38, 45, 52 o 70 mm). En Territorio se ve solo el recorrido, sin rótulo.
    *Pisos*: en el panel de la estructura se indican pisos y subterráneos; aparece la columna de pisos junto al edificio (ver 3.4).
 4. **Cargar el despacho.** Elegir la salida (despacho inicial, 1ª a 6ª alarma, o *Sin alarma* para carros que salen solos al incidente), pegar los códigos (`B-21 BX-22 Q-7 RX-6…`) y pulsar *Agregar*. Quedan en **Por ubicar**.
@@ -125,8 +125,8 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, sectorización 
 | Humo | `U` | Estructura | Marcador de nube gris donde hay humo, con nota y piso (como el foco). Al marcarlo *ventilado* queda como un ícono chico de viento |
 | Equipos → Ventiladores | `W` | Estructura | Ventilador que **inyecta aire** (azul) o **extrae humo** (gris), con flecha hacia donde va el aire (al ponerlo apunta solo hacia el edificio o hacia afuera), o **exutorio abierto** (salida de humo arriba de la caja de escala). Lleva piso |
 | Zonas → Muro con riesgo | `M` | Estructura | Franja amarilla y negra sobre el muro con riesgo de colapso |
-| Accesos | — | ambas (el botón está en Territorio) | Flecha cuyo cuerpo es una escala, del carro (Q, M, BM) o de la base de la escala hasta donde llega: escala de mano a una ventana, escala telescópica al techo o brazo con ascensor para evacuar. Queda unida al carro (lo sigue si se mueve). Parte *Sin piso*; con piso asignado aparece en la columna de pisos y, en Estructura, se ve al seleccionar ese piso |
-| Pitones (en Territorio) / Equipos → Pitones (en Estructura) | `L` | ambas | Del carro al pitón. La punta es el pitón: flecha llena (chorro), doble (monitor) o hueca (espuma). Diámetro de 38, 45, 52 o 70 mm y color a elegir |
+| Accesos | — | ambas (el botón está en Territorio) | Flecha cuyo cuerpo es una escala, del carro (Q, M, BM) o de la base de la escala hasta donde llega: escala de mano a una ventana, escala telescópica al techo o brazo con ascensor para evacuar (se detalla en el rótulo si hace falta). Queda unida al carro (lo sigue si se mueve). Parte *Sin piso*; con piso asignado aparece en la columna de pisos y, en Estructura, se ve al seleccionar ese piso |
+| Pitones (en Territorio) / Equipos → Pitones (en Estructura) | `L` | ambas | Del carro al pitón. La punta es el pitón: flecha llena (manual), doble (monitor) o hueca (espuma). Diámetro de 38, 45, 52 o 70 mm y color a elegir |
 | Foco | `1` | ambas | Llama en el punto de origen. Al marcarlo *extinto* queda como un ícono chico de mecha recién apagada |
 | Víctima | `X` | Estructura | Víctima confirmada con cantidad; al marcarla *rescatada* queda como un punto verde chico |
 | MAYDAY | `5` | Estructura | Pastilla roja de MAYDAY en el lugar del bombero. Al marcarlo *resuelto* (bombero fuera) queda como una pastilla verde chica `✓ MAYDAY`, sin pulso |
@@ -134,6 +134,7 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, sectorización 
 | Equipos → Escalas | — | Estructura | Escala negra sobre fondo gris donde está apoyada; lleva compañía o carro y piso |
 | Equipos → ByR | — | Estructura | Búsqueda y rescate: hacha y halligan cruzados; lleva compañía y piso |
 | Equipos → Remoción | — | Estructura | Remoción (gancho tipo New York hook); lleva compañía y piso |
+| Equipos → ★ Especialidades | — | Estructura | **USAR** (búsqueda y rescate urbano: casco amarillo), **HazMat** (materiales peligrosos: rombo de colores) y **GRIMP** (Grupo de Reconocimiento e Intervención en Medios Peligrosos: rollo de cuerda); llevan compañía y piso |
 | Puesto de Comando | `2` | Territorio | Rectángulo naranja con **PC** (estándar SCI) |
 | Zona de espera | `7` | Territorio | Círculo amarillo con **E** |
 | ACV | `8` | Territorio | Círculo amarillo: área de concentración de víctimas |
@@ -168,7 +169,7 @@ Todo lo que queda unido por mangueras, del grifo al pitón, es un **tren de abas
 
 | En el esquema | Qué indica |
 |---|---|
-| Lectura | De izquierda a derecha: a la izquierda los **pitones** (con su diámetro), luego el carro que los alimenta, el que alimenta a ese, y así hasta la fuente (BT, PAP/PAS, piscina, Z) |
+| Lectura | De izquierda a derecha: a la izquierda los **pitones** (con su diámetro, o *Monitor* / *Espuma*), luego el carro que los alimenta, el que alimenta a ese, y así hasta la fuente (BT, PAP/PAS, piscina, Z) |
 | Ramas | El tronco sale de la derecha y se ramifica en cada manifold, gemelo o trifurcación; el grosor de cada tramo sigue el diámetro (110, 75, 52 mm) |
 | Pastilla **G** | El carro está conectado a un grifo; gris y tachada si el grifo está *sin agua* |
 | Pastilla **PAP** / **PAS** | El carro tiene un PAP o PAS al lado |
