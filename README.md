@@ -43,7 +43,7 @@ Croquis PM propone que **el croquis sea un tablero vivo**:
    *Pisos*: en el panel de la estructura se indican pisos y subterráneos; aparece la columna de pisos junto al edificio (ver 3.4).
 4. **Cargar el despacho.** Elegir la salida (despacho inicial, 1ª a 6ª alarma, o *Sin alarma* para carros que salen solos al incidente), pegar los códigos (`B-21 BX-22 Q-7 RX-6…`) y pulsar *Agregar*. Quedan en **Por ubicar**.
 5. **Ubicar los carros al llegar.** Arrastrarlos al mapa: queda registrada la hora de llegada. Clic en la pieza para asignar estado, función y nota. Al elegir una función el carro pasa a *Trabajando*; al ponerlo en *Sin función* se le quita la función.
-6. **Instalaciones y avisos.** En la vista **Territorio**: *Instalaciones* (PC, zona de espera E, ACV, PAP, PAS y piscina), *Pitones*, *Abastec.* y *Calle cortada*. Clic en un grifo abre un menú de íconos alrededor de él: conectar manguera (en uso) o desconectar, sin agua y Street View. RIT con la compañía a cargo y MAYDAY van en la vista Estructura.
+6. **Instalaciones y avisos.** En la vista **Territorio**: *Instalaciones* (PC, zona de espera E, ACV, PAP, PAS y piscina), *Accesos*, *Pitones*, *Abastec.* y *Calle cortada*. Clic en un grifo abre un menú de íconos alrededor de él: conectar manguera (en uso) o desconectar, sin agua y Street View. RIT con la compañía a cargo y MAYDAY van en la vista Estructura.
 7. **Armar el abastecimiento.** Dibujar *Abastec.* desde el grifo pasando por cada carro, y *Pitones* desde el carro hasta la punta: las mangueras quedan **conectadas** a lo que tocan, y una línea que sale de la punta de otra crea un manifold, gemelo o trifurcación. El botón **Trenes** (`J`) muestra cada tren de abastecimiento en su color y en un esquema (ver 3.4).
 8. **Mostrar.** *Presentación* para la pantalla grande del PM, o *Imagen* para copiar o descargar el croquis.
 9. **Llevar a terreno.** Un ayudante escanea el QR y se lleva una copia editable al celular. Al volver, *Cambios* muestra qué se modificó.
@@ -91,7 +91,7 @@ La barra superior resume la escena: cuántos están en escena, trabajando, sin f
 | | Territorio (escala urbana) | Estructura (escala del edificio) |
 |---|---|---|
 | Para qué | Despliegue en la manzana: dónde está cada carro y cómo llega el agua | Qué pasa dentro del edificio afectado |
-| Herramientas | Zonas, instalaciones (PC, E, ACV, PAP, PAS, piscina), pitones, abastecimiento, calle cortada | Zonas (con colapso y muro con riesgo), humo, foco, equipos (pitones, RIT, ventiladores, escalas, ByR, remoción), víctima, MAYDAY |
+| Herramientas | Zonas, instalaciones (PC, E, ACV, PAP, PAS, piscina), accesos, pitones, abastecimiento, calle cortada | Zonas (con colapso y muro con riesgo), humo, foco, equipos (pitones, RIT, ventiladores, escalas, ByR, remoción), víctima, MAYDAY |
 | Lo de la otra vista | Oculto, incluidos el foco, el RIT, las notas y el MAYDAY resuelto que están dentro del edificio o asignados a un piso (afuera se siguen viendo; el MAYDAY activo y las víctimas confirmadas se ven siempre) | Atenuado (carros e instalaciones al fondo) |
 | Zoom | Se aleja solo para ver la manzana | Se acerca solo a la estructura |
 
@@ -125,6 +125,7 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, sectorización 
 | Humo | `U` | Estructura | Marcador de nube gris donde hay humo, con nota y piso (como el foco). Al marcarlo *ventilado* queda como un ícono chico de viento |
 | Equipos → Ventiladores | `W` | Estructura | Ventilador que **inyecta aire** (azul) o **extrae humo** (gris), con flecha hacia donde va el aire (al ponerlo apunta solo hacia el edificio o hacia afuera), o **exutorio abierto** (salida de humo arriba de la caja de escala). Lleva piso |
 | Zonas → Muro con riesgo | `M` | Estructura | Franja amarilla y negra sobre el muro con riesgo de colapso |
+| Accesos | — | ambas (el botón está en Territorio) | Flecha cuyo cuerpo es una escala, del carro (Q, M, BM) o de la base de la escala hasta donde llega: escala de mano a una ventana, escala telescópica al techo o brazo con ascensor para evacuar. Queda unida al carro (lo sigue si se mueve). Parte *Sin piso*; con piso asignado aparece en la columna de pisos y, en Estructura, se ve al seleccionar ese piso |
 | Pitones (en Territorio) / Equipos → Pitones (en Estructura) | `L` | ambas | Del carro al pitón. La punta es el pitón: flecha llena (chorro), doble (monitor) o hueca (espuma). Diámetro de 38, 45, 52 o 70 mm y color a elegir |
 | Foco | `1` | ambas | Llama en el punto de origen. Al marcarlo *extinto* queda como un ícono chico de mecha recién apagada |
 | Víctima | `X` | Estructura | Víctima confirmada con cantidad; al marcarla *rescatada* queda como un punto verde chico |
