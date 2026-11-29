@@ -1219,10 +1219,10 @@ function addShapeLayers(){
   L({id:'muro-casing',type:'line',source:'shapes',filter:K('muro'),paint:{'line-color':'#000','line-width':11,'line-opacity':D(1)},layout:{'line-cap':'round','line-join':'round'}});
   L({id:'muro-line',type:'line',source:'shapes',filter:K('muro'),paint:{'line-color':'#ffd60a','line-width':8,'line-opacity':D(1)},layout:{'line-join':'round'}});
   L({id:'muro-dash',type:'line',source:'shapes',filter:K('muro'),paint:{'line-color':'#111','line-width':8,'line-dasharray':[0.7,0.7],'line-opacity':D(1)},layout:{'line-join':'round'}});
-  L({id:'acceso-casing',type:'line',source:'shapes',filter:K('acceso'),paint:{'line-color':'#ffffff','line-width':15,'line-opacity':D(.92)},layout:{'line-cap':'round','line-join':'round'}});
-  L({id:'acceso-rung',type:'line',source:'shapes',filter:K('acceso'),paint:{'line-color':ACC_COLOR,'line-width':9,'line-dasharray':[0.32,1.9],'line-opacity':D(1)},layout:{'line-cap':'butt','line-join':'round'}});
-  L({id:'acceso-rail1',type:'line',source:'shapes',filter:K('acceso'),paint:{'line-color':ACC_COLOR,'line-width':2.4,'line-offset':4.5,'line-opacity':D(1)},layout:{'line-join':'round'}});
-  L({id:'acceso-rail2',type:'line',source:'shapes',filter:K('acceso'),paint:{'line-color':ACC_COLOR,'line-width':2.4,'line-offset':-4.5,'line-opacity':D(1)},layout:{'line-join':'round'}});
+  L({id:'acceso-casing',type:'line',source:'shapes',filter:K('acceso'),paint:{'line-color':'#ffffff','line-width':19,'line-opacity':D(.92)},layout:{'line-cap':'round','line-join':'round'}});
+  L({id:'acceso-rung',type:'line',source:'shapes',filter:K('acceso'),paint:{'line-color':ACC_COLOR,'line-width':12.5,'line-dasharray':[0.26,1.25],'line-opacity':D(1)},layout:{'line-cap':'butt','line-join':'round'}});
+  L({id:'acceso-rail1',type:'line',source:'shapes',filter:K('acceso'),paint:{'line-color':ACC_COLOR,'line-width':2.8,'line-offset':6,'line-opacity':D(1)},layout:{'line-join':'round'}});
+  L({id:'acceso-rail2',type:'line',source:'shapes',filter:K('acceso'),paint:{'line-color':ACC_COLOR,'line-width':2.8,'line-offset':-6,'line-opacity':D(1)},layout:{'line-join':'round'}});
   L({id:'ataque-casing',type:'line',source:'shapes',filter:K('ataque'),paint:{'line-color':'#ffffff','line-width':9,'line-opacity':D(1)},layout:{'line-cap':'round','line-join':'round'}});
   L({id:'ataque-line',type:'line',source:'shapes',filter:K('ataque'),paint:{'line-color':['get','color'],'line-width':5,'line-opacity':D(1)},layout:{'line-cap':'round','line-join':'round'}});
   L({id:'tren-casing',type:'line',source:'shapes',filter:['has','tc'],paint:{'line-color':'#000','line-width':13,'line-opacity':.85},layout:{'line-cap':'round','line-join':'round'}});
@@ -3059,7 +3059,7 @@ function openHelp(){
    Ajustes visuales
    ========================================================= */
 function toggleSun(){settings.sun=!settings.sun;saveSettings();applySettings();toast(settings.sun?'Modo sol activado: alto contraste, piezas y líneas más grandes':'Modo sol desactivado');}
-const LINE_W={'acceso-casing':[15,22],'acceso-rung':[9,13],'acceso-rail1':[2.4,3.5],'acceso-rail2':[2.4,3.5],'ataque-line':[5,8],'ataque-casing':[9,13],'estructura-line':[3.5,5.5],'poly-casing':[6.5,10],'fuego-line':[3.5,5.5],'colapso-line':[3.5,5.5],'trazo-line':[3,5],'trazo-casing':[6,9],'ghost-line':[2.5,4],'ghost-casing':[5,7.5],'sel':[3,5]};
+const LINE_W={'acceso-casing':[19,26],'acceso-rung':[12.5,17],'acceso-rail1':[2.8,3.8],'acceso-rail2':[2.8,3.8],'ataque-line':[5,8],'ataque-casing':[9,13],'estructura-line':[3.5,5.5],'poly-casing':[6.5,10],'fuego-line':[3.5,5.5],'colapso-line':[3.5,5.5],'trazo-line':[3,5],'trazo-casing':[6,9],'ghost-line':[2.5,4],'ghost-casing':[5,7.5],'sel':[3,5]};
 function applySettings(){
   applyView();
   const sun=!!settings.sun;
