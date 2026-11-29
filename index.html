@@ -712,7 +712,7 @@ function waveTag(u){const w=waveOf(u.wave);return `<span class="wv w-${w?w[0]:'n
 function renderWaveSeg(){const cur=state.addWave||'D';const b=([v,t,l],lab)=>`<button data-addwave="${v}" class="${v===cur?'on':''}" title="${v==='0'?'Sin alarma: carro que sale solo al incidente, fuera de una alarma':l}">${lab||t}</button>`;
   $('#waveSeg').innerHTML=`<div class="wvg">${b(WAVES[0],'Despacho')}${b(WAVES[1],'Sin alarma')}</div><div class="wvg"><span class="wvl2">Alarma</span>${WAVES.slice(2).map(w=>b(w)).join('')}</div>`;}
 const XSVG='<svg class="xx" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3 3L97 97M97 3L3 97" stroke="#000" stroke-opacity=".8" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M3 3L97 97M97 3L3 97" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
-const MARK_LABEL={vent:'Ventilación',humo:'Humo',piton:'Pitón',victima:'Víctima',fuego:'Foco de fuego',pm:'Puesto de Comando (PC)',espera:'Zona de espera',acv:'Área de concentración de víctimas',pap:'Puesto de abastecimiento primario (PAP)',pas:'Puesto de abastecimiento secundario (PAS)',grifo:'Grifo',piscina:'Piscina (estanque)',mayday:'MAYDAY',rit:'RIT (Rapid Intervention Team)',escala:'Escala',byr:'Búsqueda y rescate (ByR)',div:'Divisor',remocion:'Remoción',usar:'USAR (búsqueda y rescate urbano)',hazmat:'HazMat (materiales peligrosos)',grimp:'GRIMP',texto:'Texto',lado:'Lado'};
+const MARK_LABEL={vent:'Ventilación',humo:'Humo',piton:'Pitón',victima:'Víctima',fuego:'Foco de fuego',pm:'Puesto de Comando (PC)',espera:'Zona de espera',acv:'Área de concentración de víctimas',pap:'Puesto de abastecimiento primario (PAP)',pas:'Puesto de abastecimiento secundario (PAS)',grifo:'Grifo',piscina:'Piscina (estanque)',mayday:'MAYDAY',rit:'RIT (Rapid Intervention Team)',escala:'Escala',byr:'Búsqueda y rescate (ByR)',div:'Conexión',remocion:'Remoción',usar:'USAR (búsqueda y rescate urbano)',hazmat:'HazMat (materiales peligrosos)',grimp:'GRIMP',texto:'Texto',lado:'Lado'};
 const SHAPE_LABEL={estructura:'Estructura',fuego:'Área con fuego',colapso:'Zona de colapso',ataque:'Línea',trazo:'Trazo',humo:'Zona con humo',abast:'Línea de abastecimiento',acceso:'Acceso',corte:'Calle cortada',muro:'Muro con riesgo de colapso',zrm:'ZRM · Zona de resguardo de material mayor'};
 const POLY_KINDS=['estructura','fuego','colapso','humo','zrm'];
 const HOSE=new Set(['abast','ataque']);            // líneas de agua (se pueden conectar)
@@ -866,7 +866,7 @@ function markLog(m){const t=m.text?' · '+m.text:'';
     case 'mayday':return ['MAYDAY'+fT(m)+t,'crit'];case 'rit':return ['RIT'+(m.text?' '+m.text:'')+fT(m),'esc'];
     case 'vent':return [({iny:'Ventilador inyectando aire',ext:'Ventilador extrayendo humo',exu:'Exutorio abierto'}[m.vt||'iny'])+fT(m)+t,'esc'];
     case 'escala':case 'byr':case 'remocion':case 'usar':case 'hazmat':case 'grimp':return [{escala:'Escala',byr:'Búsqueda y rescate',remocion:'Remoción',usar:'USAR',hazmat:'HazMat',grimp:'GRIMP'}[m.kind]+(m.text?' '+m.text:'')+fT(m),'esc'];
-    case 'div':return ['Divisor'+(m.dtype?': '+DIV_T[m.dtype]:''),'esc'];
+    case 'div':return ['Conexión'+(divT(m)?': '+DIV_T[divT(m)]:''),'esc'];
     case 'texto':return m.text?['Nota: '+m.text+fT(m),'man']:null;case 'grifo':return [m.seco?'Grifo sin agua':'Grifo en uso','esc'];
     default:return INST_LOG[m.kind]?[INST_LOG[m.kind]+t,'esc']:null;}}
 function shapeLog(x){const l=x.label?' · '+x.label:'';
@@ -1336,7 +1336,7 @@ async function initGrifos(force){
    Un tren de abastecimiento es todo lo que queda unido por mangueras, del grifo al pitón.
    ========================================================= */
 const TREN_C=['#ff2bd6','#00e5ff','#ffe600','#7cff3a','#ff8a00','#a970ff','#ff4d6d','#00ffa8'];
-const DIV_T={manifold:'Manifold',trifurcacion:'Trifurcación',gemelo:'Gemelo',siamesa:'Siamesa',union:'Unión'};
+const DIV_T={manifold:'Manifold',trifurcacion:'Trifurcación',gemelo:'Gemelo',union:'Unión'};   // "siamesa" de versiones anteriores = gemelo
 let draftAtt=[];        // conexiones de los puntos del dibujo en curso (paralelo a draft)
 let TR=null;            // trenes calculados en el último render
 let trenFocus=null;     // tren resaltado en la leyenda
@@ -1349,10 +1349,11 @@ function refName(r){const o=refObj(r);if(!o)return '';if(r.t==='u')return o.code
 const mmOf=s=>{const m=((s&&s.label)||'').match(/\b(\d{2,3})\s?mm\b/);return m?+m[1]:0;};
 function hosesAt(markId){const inn=[],out=[];for(const s of state.shapes){if(!isHose(s)||!s.att)continue;const n=s.coords.length;
   for(const [i,r] of Object.entries(s.att))if(r.t==='m'&&r.id===markId){if(+i===0)out.push(s);else if(+i===n-1)inn.push(s);else{inn.push(s);out.push(s);}}}return {inn,out};}
-function divAuto(m){const {inn,out}=hosesAt(m.id);if(inn.length>=2&&out.length<=1)return 'siamesa';
+function divAuto(m){const {inn,out}=hosesAt(m.id);if(inn.length>=2&&out.length<=1)return 'gemelo';
   if(inn.some(x=>mmOf(x)>=75)||out.some(x=>x.kind==='abast'))return 'manifold';
   if(out.length>=3)return 'trifurcacion';if(out.length===2)return 'gemelo';return 'union';}
-function divLabel(m){return DIV_T[m.dtype||divAuto(m)]||'Divisor';}
+const divT=m=>m.dtype==='siamesa'?'gemelo':m.dtype;
+function divLabel(m){return DIV_T[divT(m)||divAuto(m)]||'Conexión';}
 /* deja las puntas de las mangueras sobre lo que tienen conectado; quita conexiones a cosas borradas y divisores automáticos que quedaron solos */
 function syncAtt(st){st=st||state;const U=new Map(st.units.map(u=>[u.id,u])),M=new Map(st.marks.map(m=>[m.id,m]));const used=new Set();
   for(const s of st.shapes){if(!(isHose(s)||s.kind==='acceso')||!s.att)continue;
@@ -1882,7 +1883,7 @@ function syncHandles(){
   vHandles.forEach(h=>h.remove());vHandles=[];
   if(!editingId||!mapReady)return;
   const s=getShape(editingId);if(!s){editingId=null;return;}
-  s.coords.forEach((c,i)=>{const el=document.createElement('div');const con=s.att&&s.att[i]&&refObj(s.att[i]);el.className='vh'+(con?' con':'');el.title=isHose(s)?(con?'Conectado a '+refName(s.att[i])+' · arrastra a otro carro, grifo o divisor para cambiar la conexión, o a un lugar vacío para soltarla':'Arrastra sobre un carro, grifo, PAP/PAS o la punta de otra manguera para conectarla'):'Arrastra para mover el punto';
+  s.coords.forEach((c,i)=>{const el=document.createElement('div');const con=s.att&&s.att[i]&&refObj(s.att[i]);el.className='vh'+(con?' con':'');el.title=isHose(s)?(con?'Conectado a '+refName(s.att[i])+' · arrastra a otro carro, grifo o conexión para cambiar la conexión, o a un lugar vacío para soltarla':'Arrastra sobre un carro, grifo, PAP/PAS o la punta de otra manguera para conectarla'):'Arrastra para mover el punto';
     const mk=new maplibregl.Marker({element:el,draggable:true}).setLngLat(c).addTo(map);el.style.zIndex=200;
     mk.on('drag',()=>{const ll=mk.getLngLat();s.coords[i]=[ll.lng,ll.lat];pushShapes();syncLabels();});
     mk.on('dragend',()=>{if(s.kind==='estructura'&&s.front!=null&&s.front<s.coords.length)applyFront(s,s.front);
@@ -1905,12 +1906,12 @@ const HINTS={
   'poly:colapso':'<b>Zona de colapso:</b> clic en cada esquina · doble clic o clic en el primer punto para cerrar',
   'poly:humo':'<b>Zona con humo:</b> clic en cada esquina · doble clic o clic en el primer punto para cerrar',
   'line:muro':'<b>Muro con riesgo de colapso:</b> clic a lo largo del muro · doble clic para terminar',
-  'line:abast':'<b>Abastecimiento:</b> clic en el grifo o carro que entrega agua, en cada carro, PAP, PAS o divisor por el que pasa, y en el que la recibe (quedan <b>conectados</b>) · doble clic para terminar',
+  'line:abast':'<b>Abastecimiento:</b> clic en el grifo o carro que entrega agua, en cada carro, PAP, PAS o conexión por el que pasa, y en el que la recibe (quedan <b>conectados</b>) · doble clic para terminar',
   'line:corte':'<b>Calle cortada:</b> clic de un lado a otro de la calle (o a lo largo del tramo cortado) · doble clic para terminar',
   'mk:piton':'Clic donde está el <b>pitón</b> (después eliges tipo y dirección)',
   'mk:victima':'Clic donde está la <b>víctima</b>',
   'line:acceso':'<b>Acceso:</b> clic en el carro (Q, M, BM) o donde está la base de la escala, y doble clic donde llega a la estructura (ventana, techo) · después se le asigna el piso',
-  'line:ataque':'<b>Pitones:</b> clic en el carro o en la punta de otra línea (divisor) y luego en cada quiebre · doble clic donde está el <b>pitón</b> (la punta)',
+  'line:ataque':'<b>Pitones:</b> clic en el carro o en la punta de otra línea (conexión) y luego en cada quiebre · doble clic donde está el <b>pitón</b> (la punta)',
   'line:trazo':'<b>Trazo:</b> clic en cada punto · doble clic para terminar',
   'mk:fuego':'Clic en el mapa para ubicar el <b>foco del fuego</b> (o arrastra el botón al mapa)',
   'mk:humo':'Clic donde hay <b>humo</b> (o arrastra el botón al mapa)',
@@ -2139,7 +2140,7 @@ function renderPanel(){
         (sc.length?`<div class="seg" style="margin-top:6px">${sc.map(u=>`<button data-act="qtext" data-v="${esc(u.code)}" class="${m.text===u.code?'on':''}">${esc(u.code)}</button>`).join('')}</div>`:'');}
     if(m.kind==='rit')h+=`<label class="l">Compañía / carro a cargo</label><input id="pnText" type="text" value="${esc(m.text||'')}" placeholder="ej: 19ª Cía. · B-19">`;
     if(m.kind==='div'){const {inn,out}=hosesAt(m.id);const auto=divAuto(m);
-      h+=`<label class="l">Tipo</label>${segBtns('dtype',[['','Automático ('+DIV_T[auto]+')'],...Object.entries(DIV_T)],m.dtype||'')}
+      h+=`<label class="l">Tipo</label>${segBtns('dtype',[['','Automático ('+DIV_T[auto]+')'],...Object.entries(DIV_T)],divT(m)||'')}
       <div class="meta">Entra${inn.length>1?'n':''}: <b>${inn.length?inn.map(x=>(mmOf(x)?mmOf(x)+' mm':'línea')+(routeOf(x)?' desde '+esc(routeOf(x).split(' → ')[0]):'')).join(' · '):'—'}</b><br>Sale${out.length>1?'n':''}: <b>${out.length?out.map(x=>(mmOf(x)?mmOf(x)+' mm':'línea')+' → '+esc(routeOf(x,true).split(' → ').slice(-1)[0])).join(' · '):'—'}</b></div>`;}
     if(m.kind==='lado')h+=`<label class="l">Letra</label>${segBtns('letter',[['A','A'],['B','B'],['C','C'],['D','D']],m.letter)}`;
     if(m.kind==='grifo')h+=`<label class="l">Estado</label>${segBtns('gstate',[['uso','En uso'],['seco','✕ Sin agua']],m.seco?'seco':'uso')}`;

@@ -142,8 +142,8 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo y texto**
 | PAP | `9` | Territorio | Círculo amarillo: puesto de abastecimiento primario |
 | PAS | `0` | Territorio | Círculo amarillo: puesto de abastecimiento secundario |
 | Piscina | — | Territorio | Rectángulo azul con olas: estanque que alimenta a una BT o a un PAP |
-| Divisor | — | ambas | Se crea solo al sacar una manguera desde la punta de otra: manifold, gemelo, trifurcación, siamesa o unión (se fija en su panel) |
-| Abastec. (línea de abastecimiento) | `B` | Territorio | Línea azul oscuro gruesa con flecha: grifo → Z, PAP o PAS → bomba; diámetro de 75 o 110 mm; queda conectada a cada grifo, carro o divisor que toca |
+| Conexión | — | ambas | Se crea sola al sacar una manguera desde la punta de otra: manifold, gemelo, trifurcación o unión (se fija en su panel) |
+| Abastec. (línea de abastecimiento) | `B` | Territorio | Línea azul oscuro gruesa con flecha: grifo → Z, PAP o PAS → bomba; diámetro de 75 o 110 mm; queda conectada a cada grifo, carro o conexión que toca |
 | Calle cortada | `Q` | Territorio | Franja roja y blanca sobre la calle |
 | Trazo | `K` | ambas | Trazo punteado libre |
 | Texto | `T` | ambas | Rótulo libre |
@@ -156,10 +156,10 @@ Las medidas de mangueras y pitones van en milímetros, como en las guías de la 
 
 #### Mangueras conectadas
 
-Las líneas de abastecimiento y los pitones quedan **conectados** a lo que se toca al dibujarlos: un grifo (pasa solo a *en uso*), un carro, un PAP, PAS o piscina, un divisor o la punta de otra manguera. El agua va del primer punto al último. Si se mueve un carro o un divisor, sus mangueras lo siguen.
+Las líneas de abastecimiento y los pitones quedan **conectados** a lo que se toca al dibujarlos: un grifo (pasa solo a *en uso*), un carro, un PAP, PAS o piscina, una conexión o la punta de otra manguera. El agua va del primer punto al último. Si se mueve un carro o una conexión, sus mangueras lo siguen.
 
-- **Mangueras a mangueras.** Una línea que parte de la punta de otra crea un **divisor**. El tipo sale solo (manifold si le llega 75 o 110 mm o alimenta carros, gemelo con 2 salidas, trifurcación con 3, siamesa si entran 2 y sale 1) y se puede fijar en su panel, que muestra qué entra y qué sale. Ejemplos: 110 mm de la BT a un manifold que alimenta varios carros, o 70 mm a una trifurcación con varios pitones de 52 mm.
-- **Cambiar una conexión.** Seleccionar la manguera → *Editar puntos* y arrastrar la punta sobre otro carro, grifo o divisor (o a un lugar vacío para soltarla). El panel muestra el recorrido, por ejemplo `Grifo → Z-3 → Manifold → B-14`, y el tren al que pertenece.
+- **Mangueras a mangueras.** Una línea que parte de la punta de otra crea una **conexión**. El tipo sale solo (manifold si le llega 75 o 110 mm o alimenta carros, gemelo con 2 salidas o si entran 2 y sale 1, trifurcación con 3) y se puede fijar en su panel, que muestra qué entra y qué sale. Ejemplos: 110 mm de la BT a un manifold que alimenta varios carros, o 70 mm a una trifurcación con varios pitones de 52 mm.
+- **Cambiar una conexión.** Seleccionar la manguera → *Editar puntos* y arrastrar la punta sobre otro carro, grifo o conexión (o a un lugar vacío para soltarla). El panel muestra el recorrido, por ejemplo `Grifo → Z-3 → Manifold → B-14`, y el tren al que pertenece.
 - Los croquis anteriores conectan solas las mangueras que ya tenían la punta sobre un carro o grifo.
 
 #### Trenes de abastecimiento
