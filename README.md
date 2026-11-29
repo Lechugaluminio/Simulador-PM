@@ -113,7 +113,7 @@ La copia de terreno por QR, el respaldo `.json` y la imagen exportada incluyen l
 
 ### 3.4 Herramientas del croquis
 
-La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo y texto**; **fuego y humo** (solo en Estructura); y **equipos, instalaciones y lo demás**. *Zonas* y *Equipos* se abren como nodos alrededor del botón (como el menú del grifo) e *Instalaciones* como lista; al pasar el mouse se abren y **quedan abiertos** hasta elegir una opción, cerrar con la ✕ o `Esc`, hacer clic fuera o tomar otra herramienta. Al tomar otra herramienta también se cierra el panel de lo que estaba seleccionado.
+La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo, texto y punto de interés**; **fuego y humo** (solo en Estructura); y **equipos, instalaciones y lo demás**. *Zonas* y *Equipos* se abren como nodos alrededor del botón (como el menú del grifo) e *Instalaciones* como lista; al pasar el mouse se abren y **quedan abiertos** hasta elegir una opción, cerrar con la ✕ o `Esc`, hacer clic fuera o tomar otra herramienta. Al tomar otra herramienta también se cierra el panel de lo que estaba seleccionado.
 
 | Herramienta | Tecla | Vista | Qué dibuja |
 |---|---|---|---|
@@ -136,6 +136,7 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo y texto**
 | Equipos → Remoción | — | Estructura | Remoción (gancho tipo New York hook); lleva compañía y piso |
 | Equipos → ★ Especialidades | — | Estructura | **USAR** (búsqueda y rescate urbano: casco amarillo), **HazMat** (materiales peligrosos: rombo de colores) y **GRIMP** (Grupo de Reconocimiento e Intervención en Medios Peligrosos: rollo de cuerda); llevan compañía y piso |
 | Puesto de Comando | `2` | Territorio | Rectángulo naranja con **PC** (estándar SCI) |
+| Punto de interés | `I` | ambas | Círculo morado con una **i** y un texto de detalle, para marcar algo que no tiene otro ícono (un estanque de gas, un perro suelto, un acceso por pasaje). Lleva piso si está dentro de la estructura |
 | *(todas las instalaciones)* | | | PC, E, ACV, PAP, PAS y piscina llevan un **detalle** opcional bajo el ícono, por ejemplo quién está a cargo; el ícono no cambia |
 | Zona de espera | `7` | Territorio | Círculo amarillo con **E** |
 | ACV | `8` | Territorio | Círculo amarillo: área de concentración de víctimas |
@@ -149,6 +150,8 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo y texto**
 | Texto | `T` | ambas | Rótulo libre |
 
 El **piso** de cada elemento se elige con botones *Sin piso · P1 · P2 … · Techo*; lo que se dibuja en Territorio queda *Sin piso*. En las notas de texto hay rótulos rápidos: *Red seca rota*, *Conectado red seca* (en qué piso se conectó el equipo de extinción a la red seca) y *Ascensor bloqueado*.
+
+Mientras hay una herramienta elegida, el puntero lleva una **miniatura** de lo que se va a poner, para no perder de vista qué estaba seleccionado. En la vista Estructura, con un equipo o marcador elegido, **clic en un piso de la columna de pisos** lo pone en ese piso, al centro de la estructura.
 
 Los marcadores (foco, humo, víctima, MAYDAY, RIT, texto e instalaciones) se ponen con clic en el botón y clic en el mapa, o **arrastrando el botón al mapa**, como los carros. Una vez puestos se mueven arrastrándolos.
 
@@ -195,7 +198,7 @@ Sirve para manejar trenes independientes cuando los grifos no dan caudal (como e
 | Aguas Andinas · *Ubicación de grifos* | Grifos de Aguas Andinas, Aguas Cordillera y Aguas Manquehue | Una vez por semana o desde *Menú → Actualizar grifos*; quedan guardados en el navegador |
 | [Open-Meteo](https://open-meteo.com/) | Viento: velocidad, dirección y ráfagas a 10 m, y a 80, 120 y 180 m para edificios altos (pronóstico de modelos meteorológicos) | Al ubicar el incidente y cada 15 min; se pide con coordenadas redondeadas a ~1 km |
 
-Clic en un grifo (de Aguas Andinas o ya marcado) y se abren alrededor de él, como nodos, cuatro botones grandes: **grifo con manguera** para marcarlo en uso (si ya está en uso pasa a **grifo con flecha**, que lo desconecta), **gota tachada** para marcarlo sin agua (gris con una raya roja; otro clic lo quita), **monito de Street View** para ver la esquina, y una **✕** pequeña para cerrar. También se cierra con Esc o con un clic en cualquier otra parte.
+Clic en un grifo (de Aguas Andinas o ya marcado) y se abren alrededor de él, como nodos, cuatro botones grandes: **grifo con manguera** para marcarlo en uso (si ya está en uso pasa a **grifo con flecha**, que lo desconecta), **gota tachada** para marcarlo sin agua (gris con una raya roja; otro clic lo quita), **monito de Street View** para ver la esquina, y una **✕** pequeña para cerrar. También se cierra con Esc o con un clic en cualquier otra parte. Si un grifo marcado se arrastra para corregir su posición, la original queda en gris semitransparente unida a la nueva por una línea punteada, sin dejar un segundo grifo amarillo.
 
 Las **opciones de mapa** están en el menú ⋯ (arriba a la derecha): satélite o calles, nombres de calles, grifos y *Atenuar*, que oscurece el mapa para que las piezas resalten.
 

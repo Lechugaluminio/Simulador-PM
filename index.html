@@ -266,6 +266,7 @@ body:not(.view-terr) .sumb{display:none}
 .m-mayday::before{content:"";position:absolute;inset:-8px;border:3px solid #ff2020;border-radius:999px;animation:pulse 1.2s ease-out infinite;pointer-events:none}
 .m-mayday .t{position:absolute;top:calc(100% + .45em);left:50%;transform:translateX(-50%);font-size:.6em;font-weight:700;letter-spacing:.02em;background:rgba(17,17,17,.9);color:#fff;padding:.25em .5em;border-radius:.3em;white-space:nowrap}
 @keyframes pulse{0%{opacity:1;transform:scale(.92)}100%{opacity:0;transform:scale(1.45)}}
+.m-poi{width:calc(30px * var(--tok));height:calc(30px * var(--tok));border-radius:50%;background:#7b2ff7;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #3b0a7a,0 2px 6px rgba(0,0,0,.5);color:#fff;display:grid;place-items:center;font:italic 900 calc(19px * var(--tok))/1 Georgia,'Times New Roman',serif}
 .m-text{font-family:var(--fc);font-weight:800;font-size:calc(20px * var(--tok));color:#fff;text-shadow:0 0 2px #000,0 0 3px #000,0 0 6px #000,1px 1px 0 #000,-1px -1px 0 #000,1px -1px 0 #000,-1px 1px 0 #000;white-space:nowrap;text-transform:uppercase;letter-spacing:.04em}
 .m-side{width:calc(38px * var(--tok));height:calc(38px * var(--tok));border-radius:50%;background:#fff;color:#111;border:3px solid #111;display:grid;place-items:center;font-family:var(--fc);font-weight:800;font-size:calc(24px * var(--tok));box-shadow:0 2px 8px rgba(0,0,0,.45)}
 .mw.sel>*:not(.pz):not(.ipt){outline:4px solid var(--sel);outline-offset:3px}
@@ -380,6 +381,12 @@ body.trenes .tw.tren .tok{box-shadow:0 0 0 1.5px #000,0 0 0 5.5px var(--tc),0 0 
 body.trenes .tw.notren{opacity:.5}
 body.trenes .mw.tren>:first-child{box-shadow:0 0 0 4px var(--tc),0 0 0 5.5px #000}
 body.trenes .mw.tren .m-div .dn{border-color:var(--tc)}
+#curGhost{position:absolute;z-index:8;pointer-events:none;display:none;left:0;top:0}
+#curGhost.mk{transform:translate(-50%,-50%) scale(.85);opacity:.7;filter:drop-shadow(0 2px 4px rgba(0,0,0,.4))}
+#curGhost.mk .mw{position:relative}
+#curGhost.tool{transform:translate(14px,14px);width:30px;height:30px;padding:4px;border-radius:8px;background:var(--panel);border:1.5px solid var(--line);box-shadow:var(--shadow);opacity:.92}
+#curGhost.tool svg{width:100%;height:100%;display:block}
+body:has(#curGhost[style*="block"]) #map canvas{cursor:crosshair}
 #trenes{position:absolute;left:96px;bottom:64px;z-index:6;min-width:300px;width:max-content;max-width:calc(100% - 120px);max-height:calc(100% - 150px);overflow:auto;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:8px;display:none}
 #trenes.open{display:block}
 #trenes .th{cursor:grab;touch-action:none;user-select:none;display:flex;align-items:center;justify-content:space-between;padding:2px 4px 6px;font-size:14px;text-transform:uppercase;letter-spacing:.04em}
@@ -639,6 +646,7 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
       <button class="grp" id="btnZonas" title="Zonas: estructura, área con fuego, ZRM, colapso y muro con riesgo"><svg class="i" viewBox="0 0 24 24"><path d="M3 9l6-4 7 3-1.5 8-9 1z"/><path d="M11 21l2-6h7l2 6z" stroke-dasharray="2.4 1.8"/></svg>Zonas <span class="chev">▸</span></button>
       <button data-mode="line:trazo" title="Trazo discontinuo libre (K)"><svg class="i" viewBox="0 0 24 24"><path d="M3 17L21 7" stroke-dasharray="3.5 3"/></svg>Trazo</button>
       <button data-mode="mk:texto" title="Texto libre (T)"><svg class="i" viewBox="0 0 24 24"><path d="M5 7V4h14v3M12 4v16M9 20h6"/></svg>Texto</button>
+      <button data-mode="mk:poi" title="Punto de interés: algo que no tiene otro ícono, con un texto de detalle (I)"><svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5" fill="#7b2ff7" stroke="#7b2ff7"/><path d="M12 10.5v6.5" stroke="#fff" stroke-width="2.6" stroke-linecap="round"/><circle cx="12" cy="7.3" r="1.6" fill="#fff" stroke="none"/></svg>Interés</button>
       <div class="sep" data-sc="estr"></div>
       <button data-mode="mk:fuego" data-sc="estr" title="Foco del fuego (1)"><svg class="i" viewBox="0 0 24 24"><path d="M12 3c1 4 6 6 6 11a6 6 0 0 1-12 0c0-3 2-4 2-6 1.2 1 2 2.3 2 4 1.4-2 2.3-5.2 2-9z"/></svg>Foco</button>
       <button data-mode="mk:humo" data-sc="estr" title="Humo: clic o arrastra al mapa (U)"><svg class="i" viewBox="0 0 24 24"><path d="M5 17a4 4 0 0 1 1-7.9A5 5 0 0 1 15.6 8 3.5 3.5 0 0 1 19 14.5"/><path d="M4 20h15M7 13.5h9"/></svg>Humo</button>
@@ -681,6 +689,7 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
     <section id="panel"></section>
     <div id="hint"></div>
     <div id="trenes"></div>
+    <div id="curGhost"></div>
   </div>
 </div>
 
@@ -715,7 +724,7 @@ function waveTag(u){const w=waveOf(u.wave);return `<span class="wv w-${w?w[0]:'n
 function renderWaveSeg(){const cur=state.addWave||'D';const b=([v,t,l],lab)=>`<button data-addwave="${v}" class="${v===cur?'on':''}" title="${v==='0'?'Sin alarma: carro que sale solo al incidente, fuera de una alarma':l}">${lab||t}</button>`;
   $('#waveSeg').innerHTML=`<div class="wvg">${b(WAVES[0],'Despacho')}${b(WAVES[1],'Sin alarma')}</div><div class="wvg"><span class="wvl2">Alarma</span>${WAVES.slice(2).map(w=>b(w)).join('')}</div>`;}
 const XSVG='<svg class="xx" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3 3L97 97M97 3L3 97" stroke="#000" stroke-opacity=".8" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M3 3L97 97M97 3L3 97" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
-const MARK_LABEL={vent:'Ventilación',humo:'Humo',piton:'Pitón',victima:'Víctima',fuego:'Foco de fuego',pm:'Puesto de Comando (PC)',espera:'Zona de espera',acv:'Área de concentración de víctimas',pap:'Puesto de abastecimiento primario (PAP)',pas:'Puesto de abastecimiento secundario (PAS)',grifo:'Grifo',piscina:'Piscina (estanque)',mayday:'MAYDAY',rit:'RIT (Rapid Intervention Team)',escala:'Escala',byr:'Búsqueda y rescate (ByR)',div:'Conexión',remocion:'Remoción',usar:'USAR (búsqueda y rescate urbano)',hazmat:'HazMat (materiales peligrosos)',grimp:'GRIMP',texto:'Texto',lado:'Lado'};
+const MARK_LABEL={vent:'Ventilación',humo:'Humo',piton:'Pitón',victima:'Víctima',fuego:'Foco de fuego',pm:'Puesto de Comando (PC)',espera:'Zona de espera',acv:'Área de concentración de víctimas',pap:'Puesto de abastecimiento primario (PAP)',pas:'Puesto de abastecimiento secundario (PAS)',grifo:'Grifo',piscina:'Piscina (estanque)',mayday:'MAYDAY',rit:'RIT (Rapid Intervention Team)',escala:'Escala',byr:'Búsqueda y rescate (ByR)',div:'Conexión',remocion:'Remoción',poi:'Punto de interés',usar:'USAR (búsqueda y rescate urbano)',hazmat:'HazMat (materiales peligrosos)',grimp:'GRIMP',texto:'Texto',lado:'Lado'};
 const SHAPE_LABEL={estructura:'Estructura',fuego:'Área con fuego',colapso:'Zona de colapso',ataque:'Línea',trazo:'Trazo',humo:'Zona con humo',abast:'Línea de abastecimiento',acceso:'Acceso',corte:'Calle cortada',muro:'Muro con riesgo de colapso',zrm:'ZRM · Zona de resguardo de material mayor'};
 const POLY_KINDS=['estructura','fuego','colapso','humo','zrm'];
 const HOSE=new Set(['abast','ataque']);            // líneas de agua (se pueden conectar)
@@ -756,7 +765,7 @@ function normState(st){if(!st)return st;
 function distPolyM(p,cs){const P=localProj(p);let best=Infinity;for(let i=0;i<cs.length-1;i++){const a=P.to(cs[i]),b=P.to(cs[i+1]);const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;
   let u=L?-(a[0]*dx+a[1]*dy)/L:0;u=Math.max(0,Math.min(1,u));best=Math.min(best,Math.hypot(a[0]+u*dx,a[1]+u*dy));}return best;}
 /* ---- pisos: cada elemento de la vista Estructura puede llevar su piso ('1','2'…, 'S1'… subterráneos, 'T' techo) ---- */
-const FLOOR_MARKS=new Set(['victima','fuego','humo','vent','mayday','rit','texto','escala','byr','remocion','usar','hazmat','grimp']),FLOOR_SHAPES=new Set(['fuego','humo','colapso','muro','ataque','acceso']);
+const FLOOR_MARKS=new Set(['victima','fuego','humo','vent','mayday','rit','texto','escala','byr','remocion','usar','hazmat','grimp','poi']),FLOOR_SHAPES=new Set(['fuego','humo','colapso','muro','ataque','acceso']);
 const floorTag=f=>!f?'':f==='T'?'Techo':/^S/.test(f)?f:'P'+f;
 let floorSel=null;   // {sid, f}: piso elegido en la columna de pisos
 function inRing(pt,ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j];if((yi>pt[1])!==(yj>pt[1])&&pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)c=!c;}return c;}
@@ -778,7 +787,7 @@ function floorCols(){const out=[];
     const els=floorEls(st.id);if(!((+st.pisos||0)>=2||(+st.subt||0)>0||els.length))continue;
     const rows=floorsOf(st,els).map(f=>{const e=els.filter(o=>o.piso===f);
       const r={f,name:floorTag(f),fire:e.some(o=>o.kind==='fuego'&&o.fstate!=='extinto'),smoke:e.some(o=>o.kind==='humo'&&o.hstate!=='ventilado'),ext:e.some(o=>o.kind==='fuego'&&o.fstate==='extinto'),vtd:e.some(o=>o.kind==='humo'&&o.hstate==='ventilado'),may:e.some(o=>o.kind==='mayday'&&o.mstate!=='resuelto'),mayok:e.some(o=>o.kind==='mayday'&&o.mstate==='resuelto'),risk:e.some(o=>o.kind==='colapso'||o.kind==='muro'),
-        v:e.filter(o=>o.kind==='victima'&&o.vstate!=='rescatada').reduce((a,o)=>a+(o.n||1),0),ln:e.filter(o=>o.kind==='ataque').length,acc:e.filter(o=>o.kind==='acceso').length,eq:Object.fromEntries(['escala','byr','remocion','usar','hazmat','grimp'].map(k=>[k,e.filter(o=>o.kind===k).length])),
+        v:e.filter(o=>o.kind==='victima'&&o.vstate!=='rescatada').reduce((a,o)=>a+(o.n||1),0),ln:e.filter(o=>o.kind==='ataque').length,acc:e.filter(o=>o.kind==='acceso').length,poi:e.filter(o=>o.kind==='poi').length,eq:Object.fromEntries(['escala','byr','remocion','usar','hazmat','grimp'].map(k=>[k,e.filter(o=>o.kind===k).length])),
         ok:e.filter(o=>o.kind==='victima'&&o.vstate==='rescatada').reduce((a,o)=>a+(o.n||1),0),rit:e.some(o=>o.kind==='rit'),
         viny:e.filter(o=>o.kind==='vent'&&(o.vt||'iny')==='iny').length,vext:e.filter(o=>o.kind==='vent'&&o.vt==='ext').length,exu:e.some(o=>o.kind==='vent'&&o.vt==='exu'),
         notes:e.filter(o=>o.kind==='texto'&&o.text).map(o=>o.text),nota:e.some(o=>o.kind==='texto')};
@@ -791,6 +800,7 @@ const FIC={
   fuego:[{d:'M12 2.5c1 4 6.5 6 6.5 11.5a6.5 6.5 0 0 1-13 0c0-3.2 2-4.4 2-6.6 1.3 1.1 2.2 2.5 2.2 4.4 1.5-2.2 2.5-5.6 2.3-9.3z',f:'#ff4a1c',s:'#8a0000',w:1.4}],
   humo:[{d:'M6.5 19a4.5 4.5 0 0 1-.7-8.95A6 6 0 0 1 17.3 9a4.5 4.5 0 1 1 .7 10z',f:'#7b8290',s:'#2f343c',w:1.4}],
   victima:[{c:[12,12,10.4],f:'#fff',s:'#e00000',w:2.6},{c:[12,7.2,2],f:'#111'},{d:'M12 10v4.8M8.6 11.8h6.8M9.6 18.6l2.4-3.8 2.4 3.8',s:'#111',w:2}],
+  poi:[{d:'M12 2.5a9.5 9.5 0 1 1 0 19a9.5 9.5 0 1 1 0-19z',f:'#7b2ff7',s:'#fff',w:1.5},{d:'M12 10.5v6.5',s:'#fff',w:2.6},{d:'M12 6a1.5 1.5 0 1 1 0 3a1.5 1.5 0 1 1 0-3z',f:'#fff'}],
   acceso:[{d:'M4 21.5L15.5 10',s:'#fff',w:8},{d:'M2.6 20.1L14.1 8.6M5.4 22.9L16.9 11.4',s:'#111',w:1.8},{d:'M5.5 17.4l2.8 2.8M8.6 14.3l2.8 2.8M11.7 11.2l2.8 2.8',s:'#111',w:1.6},{d:'M21 3l-2.6 9.6-7-7z',f:'#111',s:'#fff',w:1.2}],
   linea:[{d:'M3.5 20.5L15 9',s:'#fff',w:6},{d:'M3.5 20.5L15 9',s:'#2f7bff',w:3.2},{d:'M20.5 3.5l-3 10-7-7z',f:'#2f7bff',s:'#fff',w:1.3}],
   victimaok:[{c:[12,12,10.4],f:'#fff',s:'#16a34a',w:2.6},{c:[12,7.2,2],f:'#111'},{d:'M12 10v4.8M8.6 11.8h6.8M9.6 18.6l2.4-3.8 2.4 3.8',s:'#111',w:2}],
@@ -805,8 +815,8 @@ const ficSVG=k=>typeof EQ_SVG!=='undefined'&&EQ_SVG[k]&&!FIC[k]?`<svg viewBox="0
 function ficDraw(g,k,x,y,sz){if(!FIC[k]&&EQ_SVG[k]){const im=eqImg(k);if(im.complete&&im.naturalWidth)g.drawImage(im,x,y,sz,sz);return;}g.save();g.translate(x,y);g.scale(sz/24,sz/24);g.lineCap='round';g.lineJoin='round';
   for(const q of FIC[k]){g.save();if(q.r){g.translate(12,12);g.rotate(q.r*Math.PI/180);g.translate(-12,-12);}const pth=q.c?(()=>{const P=new Path2D();P.arc(q.c[0],q.c[1],q.c[2],0,Math.PI*2);return P;})():new Path2D(q.d);if(q.f){g.fillStyle=q.f;g.fill(pth);}if(q.s){g.strokeStyle=q.s;g.lineWidth=q.w;g.stroke(pth);}g.restore();}g.restore();}
 /* íconos de una fila: [tipo, cantidad] en orden fijo */
-const rowIcons=r=>[r.may&&['mayday'],r.fire&&['fuego'],r.smoke&&['humo'],r.v&&['victima',r.v],r.ln&&['linea',r.ln],r.acc&&['acceso',r.acc],...['escala','byr','remocion','usar','hazmat','grimp'].map(k=>r.eq&&r.eq[k]&&[k,r.eq[k]]),r.viny&&['vent_iny',r.viny],r.vext&&['vent_ext',r.vext],r.exu&&['exu'],r.risk&&['riesgo'],r.ext&&['extinto'],r.vtd&&['ventilado'],r.rit&&['rit'],r.ok&&['victimaok',r.ok],r.mayok&&['mayok'],r.nota&&!(r.notes&&r.notes.length)&&['nota']].filter(Boolean);
-const rowTitle=r=>r.name+': '+([r.fire?'fuego':'',r.smoke?'humo':'',r.v?r.v+(r.v>1?' víctimas':' víctima'):'',r.ln?r.ln+(r.ln>1?' líneas':' línea'):'',r.acc?r.acc+(r.acc>1?' accesos':' acceso'):'',...Object.entries(r.eq||{}).filter(([k,n])=>n).map(([k,n])=>({escala:'escala',byr:'ByR',remocion:'remoción',usar:'USAR',hazmat:'HazMat',grimp:'GRIMP'}[k])+(n>1?' ×'+n:'')),r.viny?'ventilador inyectando aire':'',r.vext?'ventilador extrayendo humo':'',r.exu?'exutorio abierto':'',r.risk?'riesgo de colapso':'',r.ext?'fuego extinto':'',r.vtd?'humo ventilado':'',r.rit?'RIT':'',r.ok?r.ok+(r.ok>1?' rescatadas':' rescatada'):'',r.mayok?'MAYDAY resuelto':'',...(r.notes||[]),r.may?'MAYDAY':''].filter(Boolean).join(', ')+(r.base?' · piso fuego −2: conexión de la línea de ataque y RIT':'')||'sin novedad');
+const rowIcons=r=>[r.may&&['mayday'],r.fire&&['fuego'],r.smoke&&['humo'],r.v&&['victima',r.v],r.ln&&['linea',r.ln],r.acc&&['acceso',r.acc],r.poi&&['poi',r.poi],...['escala','byr','remocion','usar','hazmat','grimp'].map(k=>r.eq&&r.eq[k]&&[k,r.eq[k]]),r.viny&&['vent_iny',r.viny],r.vext&&['vent_ext',r.vext],r.exu&&['exu'],r.risk&&['riesgo'],r.ext&&['extinto'],r.vtd&&['ventilado'],r.rit&&['rit'],r.ok&&['victimaok',r.ok],r.mayok&&['mayok'],r.nota&&!(r.notes&&r.notes.length)&&['nota']].filter(Boolean);
+const rowTitle=r=>r.name+': '+([r.fire?'fuego':'',r.smoke?'humo':'',r.v?r.v+(r.v>1?' víctimas':' víctima'):'',r.ln?r.ln+(r.ln>1?' líneas':' línea'):'',r.acc?r.acc+(r.acc>1?' accesos':' acceso'):'',r.poi?r.poi+(r.poi>1?' puntos de interés':' punto de interés'):'',...Object.entries(r.eq||{}).filter(([k,n])=>n).map(([k,n])=>({escala:'escala',byr:'ByR',remocion:'remoción',usar:'USAR',hazmat:'HazMat',grimp:'GRIMP'}[k])+(n>1?' ×'+n:'')),r.viny?'ventilador inyectando aire':'',r.vext?'ventilador extrayendo humo':'',r.exu?'exutorio abierto':'',r.risk?'riesgo de colapso':'',r.ext?'fuego extinto':'',r.vtd?'humo ventilado':'',r.rit?'RIT':'',r.ok?r.ok+(r.ok>1?' rescatadas':' rescatada'):'',r.mayok?'MAYDAY resuelto':'',...(r.notes||[]),r.may?'MAYDAY':''].filter(Boolean).join(', ')+(r.base?' · piso fuego −2: conexión de la línea de ataque y RIT':'')||'sin novedad');
 /* filas visibles: todas, o solo los pisos con algo (con separadores ⋮ n) */
 function colRows(rows,collapsed,sel){if(!collapsed)return rows;const out=[];let n=0;for(const r of rows){if(!r.empty||r.base||sel===r.f){if(n&&out.length)out.push({gap:n});n=0;out.push(r);}else n++;}return out;}
 /* Posición de la columna respecto del edificio (no del mapa): a la derecha/izquierda/arriba/abajo a tantos px, o dentro en proporción.
@@ -870,6 +880,7 @@ function markLog(m){const t=m.text?' · '+m.text:'';
     case 'vent':return [({iny:'Ventilador inyectando aire',ext:'Ventilador extrayendo humo',exu:'Exutorio abierto'}[m.vt||'iny'])+fT(m)+t,'esc'];
     case 'escala':case 'byr':case 'remocion':case 'usar':case 'hazmat':case 'grimp':return [{escala:'Escala',byr:'Búsqueda y rescate',remocion:'Remoción',usar:'USAR',hazmat:'HazMat',grimp:'GRIMP'}[m.kind]+(m.text?' '+m.text:'')+fT(m),'esc'];
     case 'div':return ['Conexión'+(divT(m)?': '+DIV_T[divT(m)]:''),'esc'];
+    case 'poi':return ['Punto de interés'+(m.text?': '+m.text:'')+fT(m),'man'];
     case 'texto':return m.text?['Nota: '+m.text+fT(m),'man']:null;case 'grifo':return [m.seco?'Grifo sin agua':'Grifo en uso','esc'];
     default:return INST_LOG[m.kind]?[INST_LOG[m.kind]+t,'esc']:null;}}
 function shapeLog(x){const l=x.label?' · '+x.label:'';
@@ -1276,17 +1287,28 @@ function encodeGrifos(pts){
 function decodeGrifos(enc){
   let a=0,b=0;return enc.split(';').map(t=>{const [xy,e]=t.split(':');const [d1,d2]=xy.split(',');a+=parseInt(d1,36);b+=parseInt(d2,36);return [b/1e5,a/1e5,e?+e:1];});
 }
-function grifosGeo(pts){return {type:'FeatureCollection',features:pts.map(p=>({type:'Feature',properties:{e:p[2]},geometry:{type:'Point',coordinates:[p[0],p[1]]}}))};}
+function grifosGeo(pts){return {type:'FeatureCollection',features:pts.map((p,i)=>({type:'Feature',properties:{e:p[2],i},geometry:{type:'Point',coordinates:[p[0],p[1]]}}))};}
 function addGrifosLayer(){
   const s=64,cv=document.createElement('canvas');cv.width=cv.height=s;const g=cv.getContext('2d');
   g.beginPath();g.arc(s/2,s/2,s/2-4,0,Math.PI*2);g.fillStyle='#fff';g.fill();
   g.beginPath();g.arc(s/2,s/2,s/2-7,0,Math.PI*2);g.fillStyle='#ffd60a';g.fill();g.lineWidth=4;g.strokeStyle='#111';g.stroke();
   g.fillStyle='#111';g.font='bold 32px Arial, sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('G',s/2,s/2+2);
   if(!map.hasImage('grifo-auto'))map.addImage('grifo-auto',g.getImageData(0,0,s,s),{pixelRatio:2});
+  {const c2=document.createElement('canvas');c2.width=c2.height=s;const h=c2.getContext('2d');h.beginPath();h.arc(s/2,s/2,s/2-7,0,Math.PI*2);h.fillStyle='#adb5bd';h.fill();h.lineWidth=4;h.strokeStyle='#495057';h.stroke();
+   h.fillStyle='#495057';h.font='bold 32px Arial, sans-serif';h.textAlign='center';h.textBaseline='middle';h.fillText('G',s/2,s/2+2);if(!map.hasImage('grifo-ghost'))map.addImage('grifo-ghost',h.getImageData(0,0,s,s),{pixelRatio:2});}
   map.addSource('grifos',{type:'geojson',data:EMPTY});
   map.addLayer({id:'grifos',type:'symbol',source:'grifos',minzoom:14.5,layout:{'icon-image':'grifo-auto','icon-allow-overlap':true,'icon-ignore-placement':true,
     'icon-size':['interpolate',['linear'],['zoom'],14.5,0.42,16,0.62,18,0.85,20,1]}},'colapso-fill');
+  // grifo corregido de lugar: la posición original queda en gris, unida por una línea punteada a la nueva
+  map.addSource('gmoves',{type:'geojson',data:EMPTY});
+  map.addLayer({id:'gmove-line',type:'line',source:'gmoves',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#fff','line-width':2,'line-opacity':.75,'line-dasharray':[1.5,1.5]}},'colapso-fill');
+  map.addLayer({id:'gmove-pt',type:'symbol',source:'gmoves',filter:['==',['geometry-type'],'Point'],layout:{'icon-image':'grifo-ghost','icon-allow-overlap':true,'icon-ignore-placement':true,'icon-size':['interpolate',['linear'],['zoom'],14.5,0.42,16,0.62,18,0.85,20,1]},paint:{'icon-opacity':.5}},'colapso-fill');
 }
+function syncGrifoMoves(){if(!mapReady||!map.getLayer('grifos'))return;
+  const gs=state.marks.filter(m=>m.kind==='grifo'&&m.gi!=null);
+  map.setFilter('grifos',gs.length?['!',['in',['get','i'],['literal',gs.map(m=>m.gi)]]]:null);
+  const f=[];for(const m of gs)if(m.o&&m.pos&&distM(m.o,m.pos)>1){f.push({type:'Feature',properties:{},geometry:{type:'LineString',coordinates:[m.o,m.pos]}},{type:'Feature',properties:{},geometry:{type:'Point',coordinates:m.o}});}
+  map.getSource('gmoves').setData({type:'FeatureCollection',features:f});}
 function setGrifos(pts,t,src){
   grifosInfo={n:pts.length,t,src};
   if(mapReady)map.getSource('grifos').setData(grifosGeo(pts));
@@ -1373,13 +1395,13 @@ function snapAt(pt,exclude){if(!map)return null;let best=null,bd=17;const P=c=>m
   for(const x of state.shapes){if(!isHose(x)||x.id===exclude||!x.coords||x.coords.length<2)continue;
     tryC(x.coords[x.coords.length-1],{t:'h',id:x.id,end:'b'},2);tryC(x.coords[0],{t:'h',id:x.id,end:'a'},1);}
   if(!best&&map.getLayer('grifos')){const g=map.queryRenderedFeatures([[pt.x-14,pt.y-14],[pt.x+14,pt.y+14]],{layers:['grifos']});
-    if(g.length){const p=g[0].geometry.coordinates.slice();best={pos:p,ref:{t:'g',p}};}}
+    if(g.length){const p=g[0].geometry.coordinates.slice();best={pos:p,ref:{t:'g',p,gi:g[0].properties.i}};}}
   return best;}
 /* convierte lo que se tocó en una conexión real: un grifo de Aguas Andinas pasa a "en uso"; la punta de otra manguera pasa a ser un divisor */
 function resolveRef(r){if(!r)return null;
   if(r.t==='u'||r.t==='m')return refObj(r)?{t:r.t,id:r.id}:null;
   if(r.t==='g'){const g=state.marks.find(m=>m.kind==='grifo'&&distM(m.pos,r.p)<2.5);if(g)return {t:'m',id:g.id};
-    const m={id:uid(),kind:'grifo',pos:r.p.slice(),text:''};state.marks.push(m);return {t:'m',id:m.id};}
+    const m={id:uid(),kind:'grifo',pos:r.p.slice(),text:''};if(r.gi!=null){m.o=r.p.slice();m.gi=r.gi;}state.marks.push(m);return {t:'m',id:m.id};}
   if(r.t==='h'){const H=getShape(r.id);if(!H)return null;const k=r.end==='a'?0:H.coords.length-1;const ex=H.att&&H.att[k];
     if(ex&&refObj(ex))return {t:ex.t,id:ex.id};
     const d={id:uid(),kind:'div',pos:H.coords[k].slice(),text:'',auto:true};state.marks.push(d);H.att=H.att||{};H.att[k]={t:'m',id:d.id};return {t:'m',id:d.id};}
@@ -1618,6 +1640,16 @@ function initZonas(){const fz=$('#flyZonas');
   document.addEventListener('pointerdown',e=>{if(fz.classList.contains('open')&&!e.target.closest('#flyZonas,#btnZonas,#btnEquipos'))closeZonas(true);},true);
 }
 
+/* miniatura de lo que se va a poner, pegada al puntero mientras haya una herramienta elegida */
+let ghostKey='';
+function cursorGhost(){const g=$('#curGhost');if(!g)return;const k=mode;if(k===ghostKey)return;ghostKey=k;g.className='';g.innerHTML='';
+  if(!k||k==='select')return;
+  if(k.startsWith('mk:')){try{g.innerHTML=`<div class="mw">${markHTML({id:'_g',kind:k.slice(3),pos:[0,0],text:'',n:1,vstate:'confirmada',letter:'A',ptype:lastPiton,vt:lastVent,rot:0})}</div>`;g.className='mk';return;}catch(e){}}
+  const ic=(RADIAL.zonas.icons||{})[k]||EI[k]||(()=>{const b=document.querySelector(`#tools [data-mode="${k}"] svg`);return b?b.outerHTML:'';})();
+  if(ic){g.innerHTML=ic;g.className='tool';}}
+function initCursorGhost(){const mc=$('#map'),g=$('#curGhost');
+  mc.addEventListener('mousemove',e=>{if(!g.className){g.style.display='none';return;}const r=$('#mapwrap').getBoundingClientRect();g.style.left=(e.clientX-r.left)+'px';g.style.top=(e.clientY-r.top)+'px';g.style.display='block';});
+  mc.addEventListener('mouseleave',()=>{g.style.display='none';});}
 /* ---- menú radial del grifo: nodos que salen del grifo seleccionado ---- */
 const GI={
   conn:'<svg viewBox="0 0 32 32"><path d="M8 8.5a4 4 0 0 1 8 0z" fill="#ffd60a" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><rect x="9" y="8.5" width="6" height="15" fill="#ffd60a" stroke="#111" stroke-width="1.6"/><rect x="6.5" y="23.5" width="11" height="3.5" rx="1" fill="#ffd60a" stroke="#111" stroke-width="1.6"/><rect x="15" y="13" width="3" height="4.5" fill="#ffd60a" stroke="#111" stroke-width="1.6"/><path d="M18 15.2c5 0 6.5 2.5 6.5 6s2 6.3 6 6.3" fill="none" stroke="#111" stroke-width="5" stroke-linecap="round"/><path d="M18 15.2c5 0 6.5 2.5 6.5 6s2 6.3 6 6.3" fill="none" stroke="#1c7ed6" stroke-width="3" stroke-linecap="round"/></svg>',
@@ -1630,7 +1662,7 @@ let gMenu=null;
 // cualquier clic fuera del menú (mapa, otro carro o marca, paneles, barra) lo cierra
 document.addEventListener('pointerdown',e=>{if(gMenu&&!(e.target.closest&&e.target.closest('.gmenu')))closeGrifoMenu();},true);
 function closeGrifoMenu(){if(!gMenu)return;const g=gMenu;gMenu=null;g.el.classList.remove('open');setTimeout(()=>g.mk.remove(),140);}
-function openGrifoMenu(pos,markId){
+function openGrifoMenu(pos,markId,gi){
   closeGrifoMenu();if(!map)return;
   const m=markId?getMark(markId):null;const st=m?(m.seco?'seco':'uso'):'nada';
   const p=map.project(pos),c=map.getContainer(),W=c.clientWidth,H=c.clientHeight;
@@ -1653,17 +1685,17 @@ function openGrifoMenu(pos,markId){
   const mk=new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(pos).addTo(map);el.style.zIndex=400;
   el.addEventListener('mousedown',e=>e.stopPropagation());
   el.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('[data-g]');if(b)grifoAction(b.dataset.g);});
-  gMenu={mk,el,pos,markId};
+  gMenu={mk,el,pos,markId,gi};
   requestAnimationFrame(()=>requestAnimationFrame(()=>el.classList.add('open')));
 }
 function grifoAction(k){
-  if(!gMenu)return;const {pos,markId}=gMenu;const m=markId?getMark(markId):null;
+  if(!gMenu)return;const {pos,markId,gi}=gMenu;const nw=x=>Object.assign(x,gi!=null?{o:pos.slice(),gi}:{});const m=markId?getMark(markId):null;
   if(k==='x'){closeGrifoMenu();return;}
   if(k==='sv'){window.open(`https://www.google.com/maps/@?api=1&map_action=pano&viewpoint=${pos[1].toFixed(6)},${pos[0].toFixed(6)}`,'_blank','noopener');closeGrifoMenu();return;}
   const drop=()=>{state.marks=state.marks.filter(x=>x.id!==markId);};
-  if(k==='conn'){if(m)m.seco=false;else state.marks.push({id:uid(),kind:'grifo',pos:pos.slice(),text:''});}
+  if(k==='conn'){if(m)m.seco=false;else state.marks.push(nw({id:uid(),kind:'grifo',pos:pos.slice(),text:''}));}
   else if(k==='disc'){drop();toast('Grifo desconectado',[{label:'Deshacer',fn:undo}],5000);}
-  else if(k==='dry'){if(m&&m.seco)drop();else if(m)m.seco=true;else state.marks.push({id:uid(),kind:'grifo',pos:pos.slice(),text:'',seco:true});}
+  else if(k==='dry'){if(m&&m.seco)drop();else if(m)m.seco=true;else state.marks.push(nw({id:uid(),kind:'grifo',pos:pos.slice(),text:'',seco:true}));}
   closeGrifoMenu();commit();
 }
 
@@ -1700,12 +1732,13 @@ function markHTML(m){
     case 'rit':return `<div class="m-rit">RIT${m.text?`<span class="rt">${esc(m.text)}</span>`:''}</div>`;
     case 'escala':case 'byr':case 'remocion':case 'usar':case 'hazmat':case 'grimp':return `<div class="m-eq k-${m.kind}" title="${MARK_LABEL[m.kind]}">${eqIcon(m.kind)}${m.text?`<span class="pt">${esc(m.text)}</span>`:''}</div>`;
     case 'div':return `<div class="m-div" title="${esc(divLabel(m))}: clic para elegir el tipo"><span class="dn"></span><span class="dl">${esc(divLabel(m))}</span></div>`;
+    case 'poi':return `<div class="m-poi" title="Punto de interés">i</div>`+(m.text?`<span class="ipt">${esc(m.text)}</span>`:'');
     case 'texto':return `<div class="m-text">${esc(m.text||'TEXTO')}</div>`;
     case 'lado':return `<div class="m-side">${esc(m.letter)}</div>`;
   }
   return '<div>?</div>';
 }
-const MARK_Z={div:12,lado:3,texto:2,grifo:2,piscina:2,humo:4,fuego:5,vent:6,piton:20,victima:40,rit:30,escala:25,byr:25,remocion:25,usar:25,hazmat:25,grimp:25,pm:50,espera:50,acv:50,pap:50,pas:50,mayday:60};
+const MARK_Z={poi:30,div:12,lado:3,texto:2,grifo:2,piscina:2,humo:4,fuego:5,vent:6,piton:20,victima:40,rit:30,escala:25,byr:25,remocion:25,usar:25,hazmat:25,grimp:25,pm:50,espera:50,acv:50,pap:50,pas:50,mayday:60};
 function draftFromMarker(pos,ref){if(isDrawing()){draft.push(pos);draftAtt[draft.length-1]=isHoseMode()?ref||null:null;updateDraft();return true;}return false;}
 function makeDraggable(kind,id,el,m){
   m.on('dragstart',()=>{if(gMenu&&gMenu.markId===id)closeGrifoMenu();el.classList.add('dragging');el._drag=true;document.body.classList.add('dragging-mark');$('#flyInst').classList.remove('open');});
@@ -1789,6 +1822,8 @@ function syncCols(){
         if(ev.target.closest('[data-x]')){if(colExp.has(el._sid))colExp.delete(el._sid);else colExp.add(el._sid);el._auto=false;syncCols();return;}
         if(ev.target.closest('[data-c]')){if(colCol.has(el._sid))colCol.delete(el._sid);else colCol.add(el._sid);el._auto=false;syncCols();return;}
         const b=ev.target.closest('[data-f]');if(!b||ev.detail>1)return;const f=b.dataset.f;
+        // con un equipo o marcador elegido, clic en un piso lo pone en ese piso, al centro de la estructura
+        if(f&&mode.startsWith('mk:')&&FLOOR_MARKS.has(mode.slice(3))){const st=getShape(el._sid);if(st){placeMark(mode.slice(3),floorSpot(st),f);return;}}
         floorSel=!f||(floorSel&&floorSel.sid===el._sid&&floorSel.f===f)?null:{sid:el._sid,f};floorChanged();});
       for(const t of ['mousedown','pointerdown','touchstart','dblclick','contextmenu'])inn.addEventListener(t,ev=>ev.stopPropagation());
       inn.addEventListener('wheel',ev=>{const fl=inn.querySelector('.fl');if(fl&&fl.scrollHeight>fl.clientHeight+1)ev.stopPropagation();},{passive:true});
@@ -1934,6 +1969,7 @@ const HINTS={
   'mk:usar':'Clic donde trabaja el equipo <b>USAR</b>',
   'mk:hazmat':'Clic donde trabaja el equipo <b>HazMat</b>',
   'mk:grimp':'Clic donde trabaja el <b>GRIMP</b>',
+  'mk:poi':'Clic donde está el <b>punto de interés</b> (después escribe el detalle)',
   'mk:texto':'Clic en el mapa para poner un <b>texto</b>',
   'zrm':'',
   'pickA':'Haz clic en el borde de la estructura que es el <b>FRENTE (lado A)</b>'
@@ -1957,7 +1993,7 @@ function onHintClick(e){
   if(a==='cancel'){if(mode==='pickA')pendingFront=null;setMode('select');}
 }
 function setMode(m){
-  closeGrifoMenu();
+  closeGrifoMenu();setTimeout(cursorGhost,0);
   // al tomar otra herramienta se cierran el panel de lo seleccionado y los menús abiertos
   if(m!=='select'&&!m.startsWith('place:')&&selected){selected=null;editingId=null;render();}
   ['#flyInst','#menu','#shareMenu'].forEach(q=>{const e=$(q);if(e)e.classList.remove('open');});
@@ -2017,9 +2053,9 @@ function onMapClick(e){
     draft.push(p);draftAtt[draft.length-1]=r;updateDraft(p);return;
   }
   if(mode.startsWith('mk:')){const k=mode.slice(3);let pos=ll;
-    if(k==='grifo'&&map.getLayer('grifos')){const g=map.queryRenderedFeatures([[e.point.x-14,e.point.y-14],[e.point.x+14,e.point.y+14]],{layers:['grifos']});if(g.length)pos=g[0].geometry.coordinates.slice();}
+    let gi=null;if(k==='grifo'&&map.getLayer('grifos')){const g=map.queryRenderedFeatures([[e.point.x-14,e.point.y-14],[e.point.x+14,e.point.y+14]],{layers:['grifos']});if(g.length){pos=g[0].geometry.coordinates.slice();gi=g[0].properties.i;}}
     const m={id:uid(),kind:k,pos,text:''};if(k==='piton'){m.ptype=lastPiton;m.rot=pitonGuess(pos);}if(k==='victima'){m.n=1;m.vstate='confirmada';}autoFloor(m);
-    placeMark(k,pos);return;}
+    placeMark(k,pos);if(gi!=null){const nm=state.marks[state.marks.length-1];nm.o=pos.slice();nm.gi=gi;commit();}return;}
   if(mode==='sides'){const L='ABCD'[sideIdx];state.marks=state.marks.filter(m=>!(m.kind==='lado'&&m.letter===L));
     state.marks.push({id:uid(),kind:'lado',letter:L,pos:ll,shapeId:null});sideIdx++;commit();
     if(sideIdx>3){setMode('select');toast('Lados A–D ubicados',[{label:'Orientar con A abajo',fn:orientA}]);}else renderHint();return;}
@@ -2029,8 +2065,8 @@ function onMapClick(e){
   const pad=7;const b=[[e.point.x-pad,e.point.y-pad],[e.point.x+pad,e.point.y+pad]];
   const fs=map.queryRenderedFeatures(b,{layers:PICK_LAYERS.filter(l=>map.getLayer(l))});
   if(!fs.length&&map.getLayer('grifos')){const g=map.queryRenderedFeatures([[e.point.x-10,e.point.y-10],[e.point.x+10,e.point.y+10]],{layers:['grifos']});
-    if(g.length){const pos=g[0].geometry.coordinates.slice();const emp=['','Aguas Andinas','Aguas Cordillera','Aguas Manquehue'][g[0].properties.e]||'';
-      select(null);openGrifoMenu(pos,null);return;}}
+    if(g.length){const pos=g[0].geometry.coordinates.slice();const gi=g[0].properties.i;const emp=['','Aguas Andinas','Aguas Cordillera','Aguas Manquehue'][g[0].properties.e]||'';
+      select(null);openGrifoMenu(pos,null,gi);return;}}
   select(fs.length?{type:'shape',id:fs[0].properties.id}:null);
 }
 function onMapMove(e){if(isDrawing()&&draft.length)updateDraft([e.lngLat.lng,e.lngLat.lat]);if(mode==='zrm'&&zrmPts.length)zrmPreview([e.lngLat.lng,e.lngLat.lat]);}
@@ -2083,11 +2119,11 @@ function deleteSelected(){
    ========================================================= */
 function render(){
   TR=computeTrenes();
-  if(mapReady){syncUnits();syncMarks();pushShapes();syncLabels();syncCols();syncHandles();}
+  if(mapReady){syncGrifoMoves();syncUnits();syncMarks();pushShapes();syncLabels();syncCols();syncHandles();}
   renderLists();renderPanel();renderSummary();renderLegend();renderForkUI();renderLog();renderTrenes();
   const ti=$('#title');if(document.activeElement!==ti)ti.value=state.title||'';
 }
-function renderMapOnly(){TR=computeTrenes();if(mapReady){syncUnits();syncMarks();pushShapes();syncLabels();syncCols();}renderLists();renderSummary();renderLog();}
+function renderMapOnly(){TR=computeTrenes();if(mapReady){syncGrifoMoves();syncUnits();syncMarks();pushShapes();syncLabels();syncCols();}renderLists();renderSummary();renderLog();}
 function chipHTML(u){const t=typeOf(u.code);const x=u.pos&&XSTAT.includes(u.status);return `<span class="chip st-${u.status}" data-drag="${u.id}" style="--c:${t.color};--fg:${fg(t.color)}" title="${esc(t.name)}">${x?XSVG:''}<span class="cd">${esc(u.code)}</span></span>`;}
 function rowHTML(u){
   const extra=u.fn||'';
@@ -2133,6 +2169,7 @@ function renderPanel(){
   }else if(selected.type==='mark'){
     const m=o;
     h=`<div class="pn-h"><span class="ttl">${esc(m.kind==='lado'?'Lado '+m.letter:m.kind==='grifo'?(m.seco?'Grifo sin agua':'Grifo en uso'):MARK_LABEL[m.kind])}</span><button class="x" data-act="close">✕</button></div><div class="pn-b">`;
+    if(m.kind==='poi')h+=`<label class="l">Detalle</label><input id="pnText" type="text" value="${esc(m.text||'')}" placeholder="ej: estanque de gas en patio · perro suelto · acceso por pasaje">`;
     if(m.kind==='texto'){h+=`<label class="l">Texto</label><input id="pnText" type="text" value="${esc(m.text||'')}" placeholder="ej: red seca rota · RIT (19)">`;
       if(sidAt(m.pos))h+=`<div class="seg" style="margin-top:6px">${['Red seca rota','Conectado red seca','Ascensor bloqueado'].map(q=>`<button data-act="qtext" data-v="${q}" class="${m.text===q?'on':''}">${q}</button>`).join('')}</div>`;}
     if(m.kind==='mayday')h+=`<label class="l">Estado</label>${segBtns('mstate',[['activo','Activo'],['resuelto','✓ Resuelto (bombero fuera)']],m.mstate||'activo')}`;
@@ -2337,10 +2374,12 @@ let lastVent='iny';
 /* flecha del ventilador = hacia dónde va el aire: inyecta → hacia el edificio, extrae → hacia afuera */
 function ventGuess(pos,vt){const sid=sidAt(pos)||(()=>{let b=null,bd=80;for(const s of state.shapes){if(s.kind!=='estructura'||!s.coords||s.coords.length<3)continue;const d=distM(pos,polyCenter(s.coords));if(d<bd){bd=d;b=s.id;}}return b;})();
   const st=sid&&getShape(sid);if(!st)return 0;const c=polyCenter(st.coords);if(distM(pos,c)<3)return 0;const az=azimuth(pos,c);return (Math.round(((vt==='ext'?az+180:az)%360)/45)*45)%360;}
-function placeMark(k,pos){
-  const m={id:uid(),kind:k,pos,text:'',at:Date.now()};if(k==='victima'){m.n=1;m.vstate='confirmada';}if(k==='vent'){m.vt=lastVent;m.rot=ventGuess(pos,m.vt);}autoFloor(m);
+/* centro de la estructura; si ya hay algo ahí, se corre un poco en espiral para que no queden encima */
+function floorSpot(st){const c=polyCenter(st.coords),P=localProj(c);let n=0;while(n<40){const a=n*2.4,r=n?2.6*Math.sqrt(n):0,q=P.from([Math.cos(a)*r,Math.sin(a)*r]);if(!state.marks.some(m=>m.pos&&distM(m.pos,q)<1.6))return q;n++;}return c;}
+function placeMark(k,pos,piso){
+  const m={id:uid(),kind:k,pos,text:'',at:Date.now()};if(k==='victima'){m.n=1;m.vstate='confirmada';}if(k==='vent'){m.vt=lastVent;m.rot=ventGuess(pos,m.vt);}autoFloor(m);if(piso)m.piso=piso;
   state.marks.push(m);selected={type:'mark',id:m.id};setMode('select');commit();
-  if(k==='texto'||k==='rit')focusPanel('#pnText');}
+  if(k==='texto'||k==='rit'||k==='poi')focusPanel('#pnText');}
 /* Los botones de marcadores (foco, humo, víctima, MAYDAY, instalaciones…) también se pueden arrastrar al mapa, como los carros */
 function toolDrag(ev){const b=ev.target.closest('button[data-mode^="mk:"]');if(!b||ev.button>0||!map)return;
   const k=b.dataset.mode.slice(3);if(k==='grifo')return;const sx=ev.clientX,sy=ev.clientY;let g=null;
@@ -2564,6 +2603,7 @@ function drawMarkSnap(g,m,x,y){
       if(m.text)darkLabel(g,[m.text],x,y+d/2+4,13*tok);break;}
     case 'div':{const r=8*tok;g.beginPath();g.arc(x,y,r+2,0,Math.PI*2);g.fillStyle='#000';g.fill();g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,r*.45,0,Math.PI*2);g.fillStyle='#111';g.fill();
       const t=divLabel(m),fs=12*tok;g.font=FONT(800,fs);const w=g.measureText(t).width+fs*.8,h=fs*1.45,bx=x+r+5,by=y-h/2;rr(g,bx,by,w,h,4);g.fillStyle='rgba(15,15,15,.9)';g.fill();centerText(g,t,bx+w/2,y,FONT(800,fs),'#fff');break;}
+    case 'poi':{const r=15*tok;g.beginPath();g.arc(x,y,r+2.5,0,Math.PI*2);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle='#7b2ff7';g.fill();centerText(g,'i',x,y+1,'italic 900 '+Math.round(19*tok)+'px Georgia, serif','#fff');if(m.text)darkLabel(g,[m.text],x,y+r+6,13*tok);break;}
     case 'texto':{const fs=20*tok;centerText(g,(m.text||'TEXTO').toUpperCase(),x,y,FONT(800,fs),'#fff',{w:4,c:'#000'});break;}
   }
 }
@@ -3071,7 +3111,7 @@ function openHelp(){
     <tr><td><kbd>B</kbd></td><td>Línea de abastecimiento</td><td><kbd>Q</kbd></td><td>Calle cortada</td></tr>
     <tr><td><kbd>X</kbd></td><td>Víctima confirmada</td><td><kbd>W</kbd></td><td>Ventilación</td></tr>
     <tr><td><kbd>M</kbd></td><td>Muro con riesgo de colapso</td><td><kbd>R</kbd></td><td>ZRM (resguardo de material mayor)</td></tr>
-    <tr><td><kbd>1</kbd>–<kbd>0</kbd></td><td>1 Foco · 2 PC · 5 Mayday · 6 RIT · 7 Zona de espera · 8 ACV · 9 PAP · 0 PAS</td><td><kbd>T</kbd></td><td>Texto</td></tr>
+    <tr><td><kbd>1</kbd>–<kbd>0</kbd></td><td>1 Foco · 2 PC · 5 Mayday · 6 RIT · 7 Zona de espera · 8 ACV · 9 PAP · 0 PAS</td><td><kbd>T</kbd> / <kbd>I</kbd></td><td>Texto / Punto de interés</td></tr>
     <tr><td><kbd>A</kbd></td><td>Orientar con lado A abajo</td><td><kbd>N</kbd></td><td>Norte arriba</td></tr>
     <tr><td><kbd>S</kbd></td><td>Modo sol (alto contraste)</td><td><kbd>J</kbd></td><td>Trenes de abastecimiento</td></tr>
     <tr><td><kbd>Z</kbd></td><td>Encuadrar todo</td><td><kbd>P</kbd></td><td>Modo presentación</td></tr>
@@ -3133,7 +3173,7 @@ function bindUI(){
     const r=e.target.closest('.lg.pos');if(r&&map){const en=(state.log||[]).find(q=>q.id===r.dataset.id);if(en&&en.p)map.flyTo({center:en.p,zoom:Math.max(map.getZoom(),18)});}});
   $('#wind').addEventListener('click',openWind);
   $('#tools').addEventListener('click',onToolClick);$('#tools').addEventListener('pointerdown',toolDrag);$('#flyInst').addEventListener('pointerdown',toolDrag);$('#viewbar').addEventListener('click',onToolClick);
-  initZonas();
+  initZonas();initCursorGhost();
   $('#trenes').addEventListener('click',onTrenesClick);initTrenesDrag();
 
   // menú desplegable "Instalaciones": se abre al pasar el mouse (o con clic) y se cierra al salir
@@ -3215,7 +3255,7 @@ function onKey(e){
   if((e.key==='Delete'||e.key==='Backspace')&&selected){e.preventDefault();deleteSelected();return;}
   const k=e.key.toLowerCase();
   if(e.key==='Tab'&&!isDrawing()){e.preventDefault();setView(settings.view==='estr'?'terr':'estr',true);return;}
-  const modes={v:'select',r:'zrm',e:'poly:estructura',f:'poly:fuego',c:'poly:colapso',l:'line:ataque',k:'line:trazo',u:'mk:humo',w:'mk:vent',m:'line:muro',x:'mk:victima',b:'line:abast',q:'line:corte','1':'mk:fuego','2':'mk:pm','5':'mk:mayday','6':'mk:rit','7':'mk:espera','8':'mk:acv','9':'mk:pap','0':'mk:pas',t:'mk:texto'};
+  const modes={v:'select',i:'mk:poi',r:'zrm',e:'poly:estructura',f:'poly:fuego',c:'poly:colapso',l:'line:ataque',k:'line:trazo',u:'mk:humo',w:'mk:vent',m:'line:muro',x:'mk:victima',b:'line:abast',q:'line:corte','1':'mk:fuego','2':'mk:pm','5':'mk:mayday','6':'mk:rit','7':'mk:espera','8':'mk:acv','9':'mk:pap','0':'mk:pas',t:'mk:texto'};
   if(modes[k]){if(k==='v')select(null);setMode(modes[k]);return;}
   if(k==='a')orientA();
   if(k==='s')toggleSun();
