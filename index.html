@@ -1410,8 +1410,8 @@ ${fuegos}${zrms}${lados}</Document></kml>`;
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([kml],{type:'application/vnd.google-earth.kml+xml'}));a.download='estructura-croquis.kml';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}catch(e){}
 }
 function earthTip(){if(settings.earthTip===false)return;
-  openModal('Ancla en Google Earth',`<p style="margin-top:0">Se descargó <b>estructura-croquis.kml</b> con el perímetro de las estructuras (líneas finas amarillas, un poco por sobre su techo), las áreas con fuego (rojo), la ZRM si está marcada (roja, sobre la calle) y las letras de los lados.</p>
-  ${isCompact()?'<p>En el teléfono: abre <b>Descargas</b> (o <b>Archivos</b> en iPhone), toca <b>estructura-croquis.kml</b> y elige <b>Google Earth</b>.</p>':'<p>En Google Earth: <b>Archivo → Abrir archivo KML local</b> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) y elige ese archivo de tus descargas. La vista va sola al lado A con el perímetro marcado.</p>'}
+  openModal('',`<p style="margin-top:0">Se descargó <b>estructura-croquis.kml</b>.</p>
+  ${isCompact()?'<p>Abre <b>Descargas</b> (o <b>Archivos</b> en iPhone), toca el archivo y elige <b>Google Earth</b>.</p>':'<p>En Google Earth: <b>Archivo → Abrir archivo KML local</b> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) y elígelo en tus descargas.</p>'}
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="eTipOff"> No volver a mostrar</label>`,
   [{label:'Entendido',fn:()=>{if($('#eTipOff').checked){settings.earthTip=false;saveSettings();}}}]);}
 /* zona de humo: flecha tenue en su interior hacia donde va el humo (si no se indica, según el viento) */
