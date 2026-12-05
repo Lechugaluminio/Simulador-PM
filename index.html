@@ -1112,15 +1112,22 @@ function computeSides(coords,frontIdx){
   const azA=azOf(edges[frontIdx].n);
   const R=Math.max(...X.map(p=>Math.hypot(p[0]-cen[0],p[1]-cen[1])));
   const off=Math.max(5,Math.min(14,R*0.18));
-  const groups={A:[edges[frontIdx]],B:[],C:[],D:[]};
-  edges.forEach(e=>{if(e.i===frontIdx)return;const d=(azOf(e.n)-azA+360)%360;const k=Math.round(d/90)%4;if(k>0)groups['ABCD'[k]].push(e);});
+  /* las letras se proyectan desde el centro en sentido horario (A, B, C, D cada 90°), empezando por el frente:
+     cada una va donde ese rayo toca el perímetro, un poco hacia adentro; si no cabe, afuera */
+  const fm=edges[frontIdx].mid,a0=azOf([fm[0]-cen[0],fm[1]-cen[1]]);
+  const hits=(o,d)=>{const ts=[];for(let i=0;i<X.length;i++){const p=X[i],q=X[(i+1)%X.length],e=[q[0]-p[0],q[1]-p[1]];
+    const den=d[0]*e[1]-d[1]*e[0];if(Math.abs(den)<1e-9)continue;const w=[p[0]-o[0],p[1]-o[1]];const t=(w[0]*e[1]-w[1]*e[0])/den,u=(w[0]*d[1]-w[1]*d[0])/den;
+    if(t>1e-6&&u>=-1e-9&&u<=1+1e-9)ts.push(t);}return ts.sort((a,b)=>a-b);};
   const pos={};
-  'ABCD'.split('').forEach((L,k)=>{const g=groups[L];let p;
-    // la letra va dentro del perímetro, junto al lado; si no cabe (edificio muy angosto o cóncavo), afuera
-    if(g.length){const e=g.reduce((a,b)=>b.len>a.len?b:a);const dc=Math.hypot(e.mid[0]-cen[0],e.mid[1]-cen[1]);
-      for(const f of [Math.min(9,Math.max(3.5,dc*.32)),Math.min(5,dc*.5),dc*.6]){const q=[e.mid[0]-e.n[0]*f,e.mid[1]-e.n[1]*f];if(f>=1.5&&inRing(q,X)){p=q;break;}}
-      if(!p)p=[e.mid[0]+e.n[0]*off,e.mid[1]+e.n[1]*off];}
-    else{const a=(azA+90*k)*Math.PI/180;const q=[cen[0]+Math.sin(a)*R*.5,cen[1]+Math.cos(a)*R*.5];p=inRing(q,X)?q:[cen[0]+Math.sin(a)*(R+off),cen[1]+Math.cos(a)*(R+off)];}
+  'ABCD'.split('').forEach((L,k)=>{let p=null,out=null;
+    // si el rayo justo no cruza el edificio (formas en L o en U), se prueba girándolo de a poco
+    for(const dd of [0,8,-8,16,-16,25,-25,35,-35]){const a=(a0+90*k+dd)*Math.PI/180,d=[Math.sin(a),Math.cos(a)],at=t=>[cen[0]+d[0]*t,cen[1]+d[1]*t];
+      const ts=[0,...hits(cen,d)];if(!out)out=at((ts[ts.length-1]||R)+off);
+      // tramos del rayo que quedan dentro del edificio; la letra va en el más lejano, junto a su borde exterior
+      const segs=[];for(let i=0;i+1<ts.length;i++)if(ts[i+1]-ts[i]>=3&&inRing(at((ts[i]+ts[i+1])/2),X))segs.push([ts[i],ts[i+1]]);
+      const sg=segs[segs.length-1];
+      if(sg){const f=Math.min(9,Math.max(1.5,(sg[1]-sg[0])*.32));p=at(sg[1]-f);break;}}
+    if(!p)p=out;
     pos[L]=P.from(p);});
   return {azA,pos};
 }

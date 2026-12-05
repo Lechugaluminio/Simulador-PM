@@ -119,7 +119,7 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo, texto y 
 | Herramienta | Tecla | Vista | Qué dibuja |
 |---|---|---|---|
 | Mover | `V` | ambas | Seleccionar y mover piezas y marcadores |
-| Zonas → Estructura | `E` | ambas | Polígono del edificio con lados A–D automáticos, dentro del perímetro junto a cada lado. Para cambiar el frente: panel de la estructura → *Elegir frente (lado A)* |
+| Zonas → Estructura | `E` | ambas | Polígono del edificio con lados A–D automáticos: desde el centro se proyectan en sentido horario cada 90° (A al frente, luego B, C y D) y cada letra queda dentro del perímetro, donde ese rayo toca el borde. Para cambiar el frente: panel de la estructura → *Elegir frente (lado A)* |
 | Zonas → Área fuego | `F` | ambas | Zona con fuego, achurada en rojo |
 | Zonas → Humo | — | ambas | Zona de humo: polígono gris transparente con una flecha tenue que indica hacia dónde va el humo. Por defecto sigue al viento; en su panel se elige otra dirección |
 | Zonas → ZRM | `R` | ambas | Zona de resguardo de material mayor (ODD 093/2021, POE PMMA): roja semitransparente con borde rojo segmentado. Clic en los dos extremos de la fachada con riesgo de colapso y un tercer clic hacia la calle: la zona sale 1,5 veces la altura de la fachada y 45° hacia los costados. La altura y el lado se ajustan en el panel |
