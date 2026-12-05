@@ -1350,18 +1350,21 @@ function earthKml(st,c,hd,rg){
   const h=Math.max(4,(+st.pisos||1)*3+1),ring=[...st.coords,st.coords[0]].map(q=>`${q[0].toFixed(7)},${q[1].toFixed(7)},${h}`).join(' ');
   const xe=t=>String(t).replace(/[<&>]/g,m=>({'<':'&lt;','&':'&amp;','>':'&gt;'}[m]));
   const lados=state.marks.filter(m=>m.kind==='lado'&&(!m.shapeId||m.shapeId===st.id)).map(m=>`<Placemark><name>${xe(m.letter)}</name><styleUrl>#lado</styleUrl><Point><altitudeMode>relativeToGround</altitudeMode><coordinates>${m.pos[0].toFixed(7)},${m.pos[1].toFixed(7)},${h+2}</coordinates></Point></Placemark>`).join('');
+  // áreas con fuego: rojas, apenas sobre el techo para que se vean encima del modelo 3D
+  const fuegos=state.shapes.filter(x=>x.kind==='fuego'&&x.coords&&x.coords.length>=3).map(x=>`<Placemark><name>${xe('Área con fuego'+(x.piso?' · '+floorTag(x.piso):'')+(x.label?' · '+x.label:''))}</name><styleUrl>#fuego</styleUrl><Polygon><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${[...x.coords,x.coords[0]].map(q=>`${q[0].toFixed(7)},${q[1].toFixed(7)},${h+0.6}`).join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`).join('');
   const kml=`<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Croquis PM · ${xe(st.label||state.title||'Estructura')}</name>
 <Style id="est"><LineStyle><color>ff0ad6ff</color><width>4</width></LineStyle><PolyStyle><color>4d0ad6ff</color></PolyStyle></Style>
+<Style id="fuego"><LineStyle><color>ff2020ff</color><width>4</width></LineStyle><PolyStyle><color>662020ff</color></PolyStyle></Style>
 <Style id="lado"><IconStyle><scale>0.9</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>1.6</scale></LabelStyle></Style>
 <LookAt><longitude>${c[0].toFixed(7)}</longitude><latitude>${c[1].toFixed(7)}</latitude><altitude>0</altitude><heading>${Math.round(hd)}</heading><tilt>62</tilt><range>${Math.round(rg)}</range><altitudeMode>relativeToGround</altitudeMode></LookAt>
 <Placemark><name>${xe(st.label||'Estructura')}</name><description>Perímetro de la estructura del croquis${(+st.pisos||1)>1?' · '+st.pisos+' pisos':''} (altura aprox. ${h} m)</description><styleUrl>#est</styleUrl>
 <Polygon><extrude>1</extrude><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${ring}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
-${lados}</Document></kml>`;
+${fuegos}${lados}</Document></kml>`;
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([kml],{type:'application/vnd.google-earth.kml+xml'}));a.download='estructura-croquis.kml';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}catch(e){}
 }
 function earthTip(){if(settings.earthTip===false)return;
-  openModal('Ancla en Google Earth',`<p style="margin-top:0">Se descargó <b>estructura-croquis.kml</b> con el perímetro de la estructura (amarillo, a la altura del techo) y las letras de los lados.</p>
+  openModal('Ancla en Google Earth',`<p style="margin-top:0">Se descargó <b>estructura-croquis.kml</b> con el perímetro de la estructura (amarillo, a la altura del techo), las áreas con fuego (rojo) y las letras de los lados.</p>
   <p>En Google Earth: <b>Archivo → Abrir archivo KML local</b> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) y elige ese archivo de tus descargas. La vista va sola al lado A con el perímetro marcado.</p>
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="eTipOff"> No volver a mostrar</label>`,
   [{label:'Entendido',fn:()=>{if($('#eTipOff').checked){settings.earthTip=false;saveSettings();}}}]);}
