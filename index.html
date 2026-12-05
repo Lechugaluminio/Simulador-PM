@@ -1301,7 +1301,7 @@ function addShapeLayers(){
   L({id:'ataque-line',type:'line',source:'shapes',filter:K('ataque'),paint:{'line-color':['get','color'],'line-width':5,'line-opacity':D(1)},layout:{'line-cap':'round','line-join':'round'}});
   L({id:'tren-casing',type:'line',source:'shapes',filter:['has','tc'],paint:{'line-color':'#000','line-width':13,'line-opacity':D(.85)},layout:{'line-cap':'round','line-join':'round'}});
   L({id:'tren-line',type:'line',source:'shapes',filter:['has','tc'],paint:{'line-color':['get','tc'],'line-width':7,'line-opacity':D(1)},layout:{'line-cap':'round','line-join':'round'}});
-  L({id:'arrows',type:'symbol',source:'arrows',layout:{'icon-image':['get','icon'],'icon-rotate':['get','bearing'],'icon-rotation-alignment':'map','icon-allow-overlap':true,'icon-ignore-placement':true},paint:{'icon-opacity':D(1)}});
+  L({id:'arrows',type:'symbol',source:'arrows',layout:{'icon-image':['get','icon'],'icon-size':['case',['==',['get','acc'],1],1.5,1],'icon-rotate':['get','bearing'],'icon-rotation-alignment':'map','icon-allow-overlap':true,'icon-ignore-placement':true},paint:{'icon-opacity':D(1)}});
   map.addSource('ghosts',{type:'geojson',data:EMPTY});
   L({id:'ghost-casing',type:'line',source:'ghosts',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#000','line-width':5,'line-opacity':.55}});
   L({id:'ghost-line',type:'line',source:'ghosts',filter:['==',['geometry-type'],'LineString'],paint:{'line-color':'#fff','line-width':2.5,'line-dasharray':[2,1.5]}});
@@ -1338,7 +1338,7 @@ function arrowsGeo(){
   return {type:'FeatureCollection',features:state.shapes.filter(s=>(s.kind==='ataque'||s.kind==='abast'||s.kind==='acceso')&&s.coords.length>=2).map(s=>{
     const n=s.coords.length;const a=s.coords[n-2],b=s.coords[n-1];const tc=trenOn()&&TR&&TR.byShape.get(s.id);const col=tc?trenColor(tc):s.kind==='acceso'?ACC_TIP:s.kind==='abast'?ABAST_COLOR:(LINE_COLORS.includes(s.color)?s.color:LINE_COLORS[0]);
     const es=settings.view==='estr'&&s.kind==='ataque',pre=es&&s.pt==='monitor'?'mon':es&&s.pt==='espuma'?'esp':'arrow';
-    return {type:'Feature',properties:{id:s.id,kind:'ataque',bearing:azimuth(a,b),icon:pre+'-'+col.slice(1),dim:isDim(s)&&endInSel(s)?1:0},geometry:{type:'Point',coordinates:b}};})};
+    return {type:'Feature',properties:{id:s.id,kind:'ataque',bearing:azimuth(a,b),icon:pre+'-'+col.slice(1),acc:s.kind==='acceso'?1:0,dim:isDim(s)&&endInSel(s)?1:0},geometry:{type:'Point',coordinates:b}};})};
 }
 /* Google Earth web (o la app en el teléfono) apuntando a un lugar: heading = hacia dónde mira la cámara, tilt 0 = desde arriba */
 function openEarth(c,heading,range,tilt){const el=windData&&windData.elev!=null?Math.round(windData.elev):560;
@@ -3315,7 +3315,7 @@ function applySettings(){
     if(map.getLayer('poly-casing'))map.setPaintProperty('poly-casing','line-opacity',dimP(sun?.85:.55));
     if(map.getLayer('estructura-fill'))map.setPaintProperty('estructura-fill','fill-opacity',sun?.3:.2);
     if(map.getLayer('fuego-tint'))map.setPaintProperty('fuego-tint','fill-opacity',dimP(sun?.34:.22));
-    if(map.getLayer('arrows'))map.setLayoutProperty('arrows','icon-size',sun?1.4:1);
+    if(map.getLayer('arrows'))map.setLayoutProperty('arrows','icon-size',['case',['==',['get','acc'],1],sun?2.1:1.5,sun?1.4:1]);
     if(map.getLayer('grifos'))map.setLayoutProperty('grifos','icon-size',['interpolate',['linear'],['zoom'],14.5,sun?.55:.42,16,sun?.8:.62,18,sun?1.05:.85,20,sun?1.25:1]);
   }
 }
