@@ -120,7 +120,7 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo, texto y 
 |---|---|---|---|
 | Mover | `V` | ambas | Seleccionar y mover piezas y marcadores |
 | Zonas → Estructura | `E` | ambas | Polígono del edificio con lados A–D automáticos: desde el centro se proyectan en sentido horario cada 90° (A al frente, luego B, C y D) y cada letra queda dentro del perímetro, donde ese rayo toca el borde. Para cambiar el frente: panel de la estructura → *Elegir frente (lado A)* |
-| Estructura → Ver en 3D | — | ambas | En el panel de la estructura: abre **Google Earth** en 3D mirando la fachada del lado A, B, C o D (según el frente elegido) o desde arriba con el lado A abajo, para revisar techos, desniveles y patios de luz. En el menu ⋯, *Abrir esta zona en Google Earth (3D)* abre lo que se ve en el mapa |
+| Estructura → Ver en 3D | — | ambas | En el panel de la estructura, *Ver en 3D (Google Earth)* abre Google Earth en 3D mirando la fachada del lado A, para revisar techos, desniveles y patios de luz. En el menú ⋯, *Abrir esta zona en Google Earth (3D)* abre lo que se ve en el mapa |
 | Zonas → Área fuego | `F` | ambas | Zona con fuego, achurada en rojo |
 | Zonas → Humo | — | ambas | Zona de humo: polígono gris transparente con una flecha tenue que indica hacia dónde va el humo. Por defecto sigue al viento; en su panel se elige otra dirección |
 | Zonas → ZRM | `R` | ambas | Zona de resguardo de material mayor (ODD 093/2021, POE PMMA): roja semitransparente con borde rojo segmentado. Clic en los dos extremos de la fachada con riesgo de colapso y un tercer clic hacia la calle: la zona sale 1,5 veces la altura de la fachada y 45° hacia los costados. La altura y el lado se ajustan en el panel |
