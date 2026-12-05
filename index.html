@@ -873,7 +873,7 @@ const DEFAULT_SETTINGS={
     {prefix:'X',name:'Telecomunicaciones, logística e investigación de incendios',color:'#64748b'},
     {prefix:'S',name:'Ambulancia',color:'#f8fafc'}
   ],
-  fnV:3,functions:['Ataque','Corte de propagación','Abastecimiento','ByR','Ventilación','Acceso','Escalas / altura','Iluminación','Puesto de aire','RIT','Apoyo','Hazmat']
+  fnV:4,functions:['Ataque','Corte de propagación','Abastecimiento','ByR','Ventilación','Acceso','Escalas / altura','Iluminación','Puesto de aire','RIT','Hazmat']
 };
 const FLAME_SVG='<svg viewBox="0 0 24 24"><path d="M12 1.8c.9 3.7 5.8 5.9 5.8 11.4A5.8 5.8 0 0 1 12 19a5.8 5.8 0 0 1-5.8-5.8c0-2.7 1.7-4 2-6.1 1.3 1 2 2.5 2 4 1.5-1.7 2.4-5.1 1.8-9.3z" fill="#ff3b1f" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 19c-1.9 0-3.1-1.3-3.1-3.1 0-2 1.7-2.7 2.2-4.4 1.5 1.1 4 2.4 4 4.6 0 1.7-1.3 2.9-3.1 2.9z" fill="#ffd166"/></svg>';
 
@@ -909,7 +909,7 @@ function shapeLog(x){const l=x.label?' · '+x.label:'';
     case 'zrm':return ['ZRM (resguardo de material mayor)'+(x.h?' · fachada '+x.h+' m, zona '+fmtM(x.h*1.5)+' m':'')+l,'crit'];
     case 'corte':return ['Calle cortada'+l,'esc'];case 'humo':return ['Humo'+fT(x)+l,'esc'];default:return null;}}
 /* funciones que solo se ofrecen a ciertos tipos de carro (las demás, a todos) */
-const FN_ONLY={'Puesto de aire':['H','RH'],'RIT':['R','RH'],'Corte de propagación':['B','BX','Q','BM','M'],'Hazmat':['H'],'Abastecimiento':['Z','B','BX','BT'],'Escalas / altura':['Q','BM','M'],'Acceso':['Q','M','BM']};
+const FN_ONLY={'Ataque':['B','BX','BM','M','Q'],'Iluminación':['Q','M','BM'],'Puesto de aire':['H','RH'],'RIT':['R','RH'],'Corte de propagación':['B','BX','Q','BM','M'],'Hazmat':['H'],'Abastecimiento':['Z','B','BX','BT'],'Escalas / altura':['Q','BM','M'],'Acceso':['Q','M','BM']};
 const unitPrefix=u=>(String(u&&u.code||'').toUpperCase().match(/^[A-Z]+/)||[''])[0];
 const fnFor=u=>settings.functions.filter(f=>!FN_ONLY[f]||FN_ONLY[f].includes(unitPrefix(u)));
 const fnList=u=>(u&&u.fn||'').split(' · ').filter(Boolean);   // un carro puede cumplir varias funciones a la vez
@@ -2208,6 +2208,10 @@ function renderPanel(){
       <label class="l">Estado</label>${segBtns('status',[['lugar','✕ Sin función'],['trabajando','Trabajando'],['nocumple','✕ No puede cumplir'],['retirandose','◯ Retirándose'],['retirado','Retirado']],u.status)}
       <label class="l">Función <span style="text-transform:none;letter-spacing:0;font-weight:500">(puede tener varias)</span></label><div class="seg">${[['','Sin función'],...[...fnFor(u),...fnList(u).filter(f=>!fnFor(u).includes(f))].map(f=>[f,f])].map(([v,l])=>`<button data-act="fn" data-v="${esc(v)}" class="${v?(hasFn(u,v)?'on':''):(fnList(u).length?'':'on')}">${esc(l)}</button>`).join('')}</div>
       <div style="display:flex;gap:6px;margin-top:6px"><input id="pnFnOther" type="text" placeholder="Otra función (escribe y Enter)" style="flex:1"><button data-act="fnother">Agregar</button></div>
+      <label class="l">A cargo</label><input id="pnCargo" type="text" value="${esc(u.cargo||'')}" placeholder="ej: Teniente 1° · 7ª Cía.">
+      <label class="l">Dotación (bomberos en el carro)</label><div style="display:flex;gap:10px;align-items:center;flex-wrap:wrap">
+        <label style="display:flex;gap:6px;align-items:center;font-weight:600">Inicio <input id="pnDot0" type="number" min="0" max="30" step="1" inputmode="numeric" value="${u.dot0??''}" style="width:68px"></label>
+        <label style="display:flex;gap:6px;align-items:center;font-weight:600">Final <input id="pnDot1" type="number" min="0" max="30" step="1" inputmode="numeric" value="${u.dot1??''}" style="width:68px"></label></div>
       <label class="l">Nota (se muestra bajo el carro)</label><input id="pnNote" type="text" value="${esc(u.note)}" placeholder="ej: piso 2 · línea 70 mm · techo">
       ${(()=>{const c=TR&&TR.byUnit.get(u.id);return c?`<div class="meta"><span class="sw" style="background:${c.color}"></span> <b>Tren ${c.n}</b> · ${esc(trenSummary(c).src)}${c.units.length>1?' · con '+c.units.filter(x=>x.id!==u.id).map(x=>esc(x.code)).join(', '):''}</div>`:'';})()}
       <div class="meta">${u.arrivedAt?'Ubicado en escena: <b>'+hhmm(u.arrivedAt)+'</b>':'Aún no ubicado en el mapa'} · agregado ${hhmm(u.addedAt)}</div>
@@ -2278,7 +2282,7 @@ function onPanelClick(ev){
   if(!o)return;
   switch(act){
     case 'status':o.status=v;if(v==='lugar')o.fn='';commit();break;   // "sin función" deja el carro sin función asignada
-    case 'fnother':case 'fn':{let val=v;if(act==='fnother'){val=($('#pnFnOther').value||'').trim().replace(/\s*·\s*/g,' ');if(!val)break;}   /* "Otra función": se suma como una más */
+    case 'fnother':case 'fn':{let val=v;if(act==='fnother'){val=($('#pnFnOther').value||'').trim().replace(/\s*·\s*/g,' ');if(!val)break;const k=settings.functions.find(f=>f.toLowerCase()===val.toLowerCase());if(k)val=k;}   /* "Otra función": se suma como una más */
       let w=val;if(w){const L=fnList(o);const ord=f=>{const i=settings.functions.indexOf(f);return i<0?99:i;};w=(L.includes(val)&&act==='fn'?L.filter(f=>f!==val):L.includes(val)?L:[...L,val]).sort((a,b)=>ord(a)-ord(b)).join(' · ');}o.fn=w;if(w&&o.status==='lugar')o.status='trabajando';if(!w&&(o.status==='trabajando'||o.status==='nocumple'))o.status='lugar';commit();break;}
     case 'unplace':o.pos=null;selected=null;commit();break;
     case 'placeMode':setMode('place:'+o.id);break;
@@ -2314,6 +2318,8 @@ function onPanelClick(ev){
 function onPanelInput(ev){
   const o=getSel();if(!o)return;const id=ev.target.id;
   if(id==='pnNote'){o.note=ev.target.value;renderMapOnly();}
+  if(id==='pnCargo')o.cargo=ev.target.value;
+  if(id==='pnDot0'||id==='pnDot1'){const n=ev.target.value===''?null:Math.max(0,Math.round(+ev.target.value));const k=id==='pnDot0'?'dot0':'dot1';if(n==null)delete o[k];else o[k]=n;}
   if(id==='pnText'){o.text=ev.target.value;renderMapOnly();}
   if(id==='pnLabel'){o.label=ev.target.value;if(mapReady)syncLabels();}
 }
@@ -2323,7 +2329,7 @@ function onPanelChange(ev){
     if(!c){toast('Código no válido (ej: B-21)');ev.target.value=o.code;return;}
     if(c!==o.code&&state.units.some(u=>u.code===c)){toast(c+' ya existe');ev.target.value=o.code;return;}
     o.code=c;commit();return;}
-  if(['pnNote','pnText','pnLabel'].includes(id))commit();
+  if(['pnNote','pnText','pnLabel','pnCargo','pnDot0','pnDot1'].includes(id))commit();
 }
 
 /* =========================================================
