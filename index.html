@@ -1364,7 +1364,7 @@ function splitByRing(coords,ring){const P=localProj(coords[0]),R=ring.map(P.to),
   return out.map(x=>({ins:x.ins,coords:x.pts.map(P.from)}));}
 const LINE_SPLIT=new Set(['ataque','abast','acceso','trazo']);
 /* tonos de las estructuras: dentro de una zona contigua cada una lleva un amarillo/naranjo levemente distinto */
-const EST_TONES=['#ffb703','#fff07a','#ff8c1a','#ffd6a5','#e9b949','#ffe14d','#f77f00','#fcd581'];
+const EST_TONES=['#ffb703','#ffc53d','#f5a300','#ffcf5c','#ffad14','#ffbd2e','#f0a500','#ffc94d'];
 function estTones(st){const m=new Map();for(const g of structClusters(st))g.forEach((s,i)=>m.set(s.id,EST_TONES[i%EST_TONES.length]));return m;}
 function shapesGeo(){const fs=[];const ET=estTones();
   for(const s of state.shapes){if(!s.coords||s.coords.length<2)continue;
@@ -1390,10 +1390,10 @@ function openEarth(c,heading,range,tilt){const el=windData&&windData.elev!=null?
    (bordes amarillos, caras semitransparentes) y las letras de los lados; se abre en Earth con "Abrir archivo KML local" */
 function earthKml(st,c,hd,rg){
   const xe=t=>String(t).replace(/[<&>]/g,m=>({'<':'&lt;','&':'&amp;','>':'&gt;'}[m]));
-  const hOf=x=>Math.max(4,(+x.pisos||1)*3+1),ET=estTones(),abgr=(hx,a)=>a+hx.slice(5,7)+hx.slice(3,5)+hx.slice(1,3);
+  const hOf=x=>Math.max(7,(+x.pisos||1)*3+4),ET=estTones(),abgr=(hx,a)=>a+hx.slice(5,7)+hx.slice(3,5)+hx.slice(1,3);
   const ests=state.shapes.filter(x=>x.kind==='estructura'&&x.coords&&x.coords.length>=3),h=hOf(st);
   // todas las estructuras, cada una con su altura y su tono (la elegida, con borde más grueso)
-  const estr=ests.map(x=>{const hx=hOf(x),col=ET.get(x.id)||'#ffb703';return `<Placemark><name>${xe(x.label||'Estructura')}</name><description>Estructura del croquis${(+x.pisos||1)>1?' · '+x.pisos+' pisos':''} (altura aprox. ${hx} m)</description><Style><LineStyle><color>${abgr(col,'ff')}</color><width>${x===st?5:3}</width></LineStyle><PolyStyle><color>${abgr(col,'4d')}</color></PolyStyle></Style><Polygon><extrude>1</extrude><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${[...x.coords,x.coords[0]].map(q=>`${q[0].toFixed(7)},${q[1].toFixed(7)},${hx}`).join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`;}).join('\n');
+  const estr=ests.map(x=>{const hx=hOf(x),col=ET.get(x.id)||'#ffb703';return `<Placemark><name>${xe(x.label||'Estructura')}</name><description>Estructura del croquis${(+x.pisos||1)>1?' · '+x.pisos+' pisos':''} (altura aprox. ${hx} m)</description><Style><LineStyle><color>${abgr(col,'ff')}</color><width>${x===st?6:4}</width></LineStyle><PolyStyle><color>${abgr(col,'33')}</color></PolyStyle></Style><Polygon><extrude>1</extrude><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${[...x.coords,x.coords[0]].map(q=>`${q[0].toFixed(7)},${q[1].toFixed(7)},${hx}`).join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`;}).join('\n');
   const lados=state.marks.filter(m=>m.kind==='lado').map(m=>{const o=m.shapeId&&getShape(m.shapeId),hl=o?Math.max(...clusterOf(o).map(hOf)):h;return `<Placemark><name>${xe(m.letter)}</name><styleUrl>#lado</styleUrl><Point><altitudeMode>relativeToGround</altitudeMode><coordinates>${m.pos[0].toFixed(7)},${m.pos[1].toFixed(7)},${hl+2}</coordinates></Point></Placemark>`;}).join('');
   // áreas con fuego: rojas, apenas sobre el techo para que se vean encima del modelo 3D
   const fuegos=state.shapes.filter(x=>x.kind==='fuego'&&x.coords&&x.coords.length>=3).map(x=>{const o=ests.find(e=>inRing(polyCenter(x.coords),e.coords));const hf=(o?hOf(o):h)+0.6;return `<Placemark><name>${xe('Área con fuego'+(x.piso?' · '+floorTag(x.piso):'')+(x.label?' · '+x.label:''))}</name><styleUrl>#fuego</styleUrl><Polygon><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${[...x.coords,x.coords[0]].map(q=>`${q[0].toFixed(7)},${q[1].toFixed(7)},${hf}`).join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`;}).join('');
@@ -1410,7 +1410,7 @@ ${fuegos}${zrms}${lados}</Document></kml>`;
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([kml],{type:'application/vnd.google-earth.kml+xml'}));a.download='estructura-croquis.kml';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}catch(e){}
 }
 function earthTip(){if(settings.earthTip===false)return;
-  openModal('Ancla en Google Earth',`<p style="margin-top:0">Se descargó <b>estructura-croquis.kml</b> con el perímetro de las estructuras (a la altura de su techo), las áreas con fuego (rojo), la ZRM si está marcada (roja, sobre la calle) y las letras de los lados.</p>
+  openModal('Ancla en Google Earth',`<p style="margin-top:0">Se descargó <b>estructura-croquis.kml</b> con el perímetro de las estructuras (un poco por sobre su techo), las áreas con fuego (rojo), la ZRM si está marcada (roja, sobre la calle) y las letras de los lados.</p>
   ${isCompact()?'<p>En el teléfono: abre <b>Descargas</b> (o <b>Archivos</b> en iPhone), toca <b>estructura-croquis.kml</b> y elige <b>Google Earth</b>.</p>':'<p>En Google Earth: <b>Archivo → Abrir archivo KML local</b> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) y elige ese archivo de tus descargas. La vista va sola al lado A con el perímetro marcado.</p>'}
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="eTipOff"> No volver a mostrar</label>`,
   [{label:'Entendido',fn:()=>{if($('#eTipOff').checked){settings.earthTip=false;saveSettings();}}}]);}
