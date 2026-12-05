@@ -860,7 +860,7 @@ const ACC_COLOR='#111111';   // accesos: flecha cuyo cuerpo es una escala
 const ACC_T={mano:'Escala de mano',telesc:'Escala telescópica',brazo:'Brazo + ascensor'};
 const ABAST_COLOR='#0a3a8c';   // azul oscuro: se distingue del azul de las líneas de ataque
 const DEFAULT_SETTINGS={
-  theme:'light',base:'sat',view:'terr',labels:true,grifos:true,dim:0,tok:1.15,hideRetired:true,legend:true,typesV:5,
+  theme:'light',base:'sat',view:'terr',labels:true,grifos:true,dim:0,tok:1.15,hideRetired:true,legend:true,typesV:6,
   types:[
     {prefix:'B',name:'Bomba',color:'#d62828'},
     {prefix:'BX',name:'Bomba 4x4',color:'#f15b2a'},
@@ -869,6 +869,7 @@ const DEFAULT_SETTINGS={
     {prefix:'Q',name:'Porta escala',color:'#f2a900'},
     {prefix:'M',name:'Escala mecánica',color:'#b45309'},
     {prefix:'R',name:'Rescate',color:'#1d4ed8'},
+    {prefix:'QR',name:'Porta escala y rescate',color:'#e3a008'},
     {prefix:'RX',name:'Rescate especializado',color:'#4f8ff7'},
     {prefix:'H',name:'Hazmat',color:'#15803d'},
     {prefix:'UD',name:'Unidad de descontaminación masiva',color:'#65a30d'},
@@ -879,7 +880,7 @@ const DEFAULT_SETTINGS={
     {prefix:'X',name:'Telecomunicaciones, logística e investigación de incendios',color:'#64748b'},
     {prefix:'S',name:'Ambulancia',color:'#f8fafc'}
   ],
-  fnV:5,functions:['Ataque','Corte de propagación','Abastecimiento','PAP','PAS','ByR','Evacuación','Ventilación','Acceso','Escalas / altura','Iluminación','Puesto de aire','RIT','Hazmat','Atendiendo','Comunicaciones','Transporte','Logística']
+  fnV:6,functions:['Ataque','Corte de propagación','Red seca','Abastecimiento','PAP','PAS','ByR','Evacuación','Ventilación','Acceso','Escalas / altura','Iluminación','Puesto de aire','RIT','Hazmat','Atendiendo','Comunicaciones','Transporte','Logística']
 };
 const FLAME_SVG='<svg viewBox="0 0 24 24"><path d="M12 1.8c.9 3.7 5.8 5.9 5.8 11.4A5.8 5.8 0 0 1 12 19a5.8 5.8 0 0 1-5.8-5.8c0-2.7 1.7-4 2-6.1 1.3 1 2 2.5 2 4 1.5-1.7 2.4-5.1 1.8-9.3z" fill="#ff3b1f" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 19c-1.9 0-3.1-1.3-3.1-3.1 0-2 1.7-2.7 2.2-4.4 1.5 1.1 4 2.4 4 4.6 0 1.7-1.3 2.9-3.1 2.9z" fill="#ffd166"/></svg>';
 
@@ -915,11 +916,12 @@ function shapeLog(x){const l=x.label?' · '+x.label:'';
     case 'zrm':return ['ZRM (resguardo de material mayor)'+(x.h?' · fachada '+x.h+' m, zona '+fmtM(x.h*1.5)+' m':'')+l,'crit'];
     case 'zhumo':return ['Zona de humo'+l+' · hacia el '+dirName(zhDir(x)),'esc'];case 'corte':return ['Calle cortada'+l,'esc'];case 'humo':return ['Humo'+fT(x)+l,'esc'];default:return null;}}
 /* funciones que solo se ofrecen a ciertos tipos de carro (las demás, a todos) */
-const FN_ONLY={'Ataque':['B','BX','BM','M','Q'],'Iluminación':['Q','M','BM'],'Puesto de aire':['H','RH'],'RIT':['R','RH'],'Corte de propagación':['B','BX','Q','BM','M'],'Hazmat':['H'],'Abastecimiento':['Z','B','BX','BT'],'PAP':['BT','Z'],'PAS':['BT','Z'],'ByR':['Q','B','BM','BX','R','RH','M'],'Evacuación':['M'],'Escalas / altura':['Q','BM','M'],'Acceso':['Q','M','BM'],'Atendiendo':['S'],'Comunicaciones':['K','J'],'Transporte':['K','J'],'Logística':['K','J']};
+const FN_ONLY={'Ataque':['B','BX','BM','M','Q'],'Iluminación':['Q','M','BM'],'Puesto de aire':['H','RH'],'RIT':['R','RH'],'Corte de propagación':['B','BX','Q','BM','M'],'Hazmat':['H'],'Red seca':['B'],'Abastecimiento':['Z','B','BX','BT'],'PAP':['BT','Z'],'PAS':['BT','Z'],'ByR':['Q','B','BM','BX','R','RH','M'],'Evacuación':['M'],'Escalas / altura':['Q','BM','M'],'Acceso':['Q','M','BM'],'Atendiendo':['S'],'Comunicaciones':['K','J'],'Transporte':['K','J'],'Logística':['K','J']};
 const FN_EXCL=new Set(['S','K','J']);          // estos carros solo tienen sus funciones propias (no las generales como Ventilación)
 const FN_ALIAS={UD:'H'};                        // la UD (descontaminación masiva) se trata como H
+const FN_MULTI={QR:['Q','R']};                  // la QR reúne las funciones de la Q y de la R
 const unitPrefix=u=>{const p=(String(u&&u.code||'').toUpperCase().match(/^[A-Z]+/)||[''])[0];return FN_ALIAS[p]||p;};
-const fnFor=u=>{const p=unitPrefix(u);return settings.functions.filter(f=>FN_ONLY[f]?FN_ONLY[f].includes(p):!FN_EXCL.has(p));};
+const fnFor=u=>{const p=unitPrefix(u),ps=FN_MULTI[p]||[p];return settings.functions.filter(f=>FN_ONLY[f]?ps.some(x=>FN_ONLY[f].includes(x)):!ps.every(x=>FN_EXCL.has(x)));};
 /* función PAP / PAS: pone la pastilla junto al carro si no hay una cerca; si se quita la función, se va la que se puso sola */
 const FN_MARK={'PAP':'pap','PAS':'pas'};
 function syncFnMarks(u,before){
@@ -2343,7 +2345,7 @@ function onPanelClick(ev){
     case 'vn':o.n=Math.max(1,(o.n||1)+(+v));commit();break;
     case 'vstate':o.vstate=v;commit();break;
     case 'earth':{const c=polyCenter(o.coords),P=localProj(c),r=Math.max(...o.coords.map(q=>Math.hypot(...P.to(q)))),az=o.azA!=null?o.azA:180,k='ABCD'.indexOf(v);
-      if(v==='top')openEarth(c,(az+180)%360,Math.max(150,r*4.5),0);else openEarth(c,k>=0?(az+90*k+180)%360:0,Math.max(90,r*3.2),62);break;}
+      if(v==='top')openEarth(c,(az+180)%360,Math.max(150,r*4.5),0);else openEarth(c,k>=0?(az+90*k+180)%360:0,Math.max(120,r*3.2),62);break;}
     case 'hdir':if(v==='')delete o.hdir;else o.hdir=+v;commit();break;
     case 'fstate':if(v==='extinto')o.fstate=v;else delete o.fstate;commit();break;
     case 'hstate':if(v==='ventilado')o.hstate=v;else delete o.hstate;commit();break;
