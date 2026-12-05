@@ -599,6 +599,7 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
     <button data-menu="discard" class="fork-only" style="display:none">Descartar esta copia…</button>
     <hr>
     <button data-menu="gmaps">Abrir esta zona en Google Maps</button>
+    <button data-menu="gearth">Abrir esta zona en Google Earth (3D)</button>
     <button data-menu="grifos">Actualizar grifos desde Aguas Andinas</button>
     <button data-menu="localupd" style="display:none">Actualizar mapa y grifos sin conexión</button>
     <button data-menu="offline">Descargar versión sin conexión (Windows)…</button>
@@ -1336,6 +1337,9 @@ function arrowsGeo(){
     const es=settings.view==='estr'&&s.kind==='ataque',pre=es&&s.pt==='monitor'?'mon':es&&s.pt==='espuma'?'esp':'arrow';
     return {type:'Feature',properties:{id:s.id,kind:'ataque',bearing:azimuth(a,b),icon:pre+'-'+col.slice(1),dim:isDim(s)&&endInSel(s)?1:0},geometry:{type:'Point',coordinates:b}};})};
 }
+/* Google Earth web (o la app en el teléfono) apuntando a un lugar: heading = hacia dónde mira la cámara, tilt 0 = desde arriba */
+function openEarth(c,heading,range,tilt){const el=windData&&windData.elev!=null?Math.round(windData.elev):560;
+  window.open(`https://earth.google.com/web/@${c[1].toFixed(6)},${c[0].toFixed(6)},${el}a,${Math.round(range)}d,35y,${Math.round(((heading%360)+360)%360)}h,${Math.round(tilt)}t,0r`,'_blank','noopener');}
 /* zona de humo: flecha tenue en su interior hacia donde va el humo (si no se indica, según el viento) */
 function zhDir(x){if(x&&x.hdir!=null)return x.hdir;const w=windShown();return w?(w.dir+180)%360:0;}
 function zhArrowGeo(){const fs=[];
@@ -2311,6 +2315,7 @@ function renderPanel(){
       <div class="meta">Zona de resguardo: <b>${fmtM(s.h*1.5)} m</b> hacia afuera (1,5 × altura) y 45° hacia los costados. El material mayor y sus estabilizadores quedan fuera de la ZRM (ODD 093/2021, POE PMMA).</div>
       <div class="acts" style="margin-top:6px"><button data-act="zrmside">Cambiar de lado</button></div>`;}
     if(s.kind==='estructura')h+=`<div style="display:flex;gap:22px;flex-wrap:wrap"><div><label class="l">Pisos</label><div class="cnt"><button data-act="pisos" data-v="-1">−</button><b>${s.pisos||1}</b><button data-act="pisos" data-v="1">+</button></div></div><div><label class="l">Subterráneos</label><div class="cnt"><button data-act="subt" data-v="-1">−</button><b>${s.subt||0}</b><button data-act="subt" data-v="1">+</button></div></div></div>`;
+    if(s.kind==='estructura'&&s.coords.length>=3)h+=`<label class="l">Ver en 3D · Google Earth</label><div class="seg">${s.azA!=null?'ABCD'.split('').map(L=>`<button data-act="earth" data-v="${L}" title="Abre Google Earth mirando la fachada del lado ${L}">Lado ${L}</button>`).join(''):'<button data-act="earth" data-v="N" title="Abre Google Earth inclinado, mirando hacia el norte">Inclinado</button>'}<button data-act="earth" data-v="top" title="Abre Google Earth mirando desde arriba${s.azA!=null?', con el lado A abajo':''}">Desde arriba</button></div>`;
     h+=`<div class="meta">${poly?'Superficie aprox.: <b>'+Math.round(areaM2(s.coords)).toLocaleString('es-CL')+' m²</b>':'Largo aprox.: <b>'+Math.round(lengthM(s.coords))+' m</b>'}</div><div class="acts">
       ${s.kind==='zrm'?'':`<button data-act="verts" class="${editingId===s.id?'pri':''}">${editingId===s.id?'Terminar edición':'Editar puntos'}</button>`}
       ${s.kind==='estructura'?'<button data-act="front">Elegir frente (lado A)</button><button data-act="orient">A abajo</button>':''}
@@ -2337,6 +2342,8 @@ function onPanelClick(ev){
     case 'prot':o.rot=+v;commit();break;
     case 'vn':o.n=Math.max(1,(o.n||1)+(+v));commit();break;
     case 'vstate':o.vstate=v;commit();break;
+    case 'earth':{const c=polyCenter(o.coords),P=localProj(c),r=Math.max(...o.coords.map(q=>Math.hypot(...P.to(q)))),az=o.azA!=null?o.azA:180,k='ABCD'.indexOf(v);
+      if(v==='top')openEarth(c,(az+180)%360,Math.max(150,r*4.5),0);else openEarth(c,k>=0?(az+90*k+180)%360:0,Math.max(90,r*3.2),62);break;}
     case 'hdir':if(v==='')delete o.hdir;else o.hdir=+v;commit();break;
     case 'fstate':if(v==='extinto')o.fstate=v;else delete o.fstate;commit();break;
     case 'hstate':if(v==='ventilado')o.hstate=v;else delete o.hstate;commit();break;
@@ -2504,7 +2511,7 @@ async function loadWind(force){
   try{const r=await fetch(u);if(!r.ok)throw new Error(r.status);const j=await r.json();const cu=j.current;if(!cu||cu.wind_speed_10m==null)throw new Error('sin datos');
     const ht=(j.hourly&&j.hourly.time)||[];let hi=0;ht.forEach((t,i)=>{if(t<=cu.time)hi=i;});
     const alt={};for(const h of [80,120,180]){const sp=j.hourly&&j.hourly['wind_speed_'+h+'m'],dr=j.hourly&&j.hourly['wind_direction_'+h+'m'];if(sp&&sp[hi]!=null&&dr&&dr[hi]!=null)alt[h]=[sp[hi],dr[hi]];}
-    windData={t:Date.now(),time:cu.time,kmh:cu.wind_speed_10m,dir:cu.wind_direction_10m,gust:cu.wind_gusts_10m,alt};windErr=false;
+    windData={t:Date.now(),time:cu.time,kmh:cu.wind_speed_10m,dir:cu.wind_direction_10m,gust:cu.wind_gusts_10m,alt,elev:j.elevation};windErr=false;
     if(!fork&&(state.address||state.center)&&!(state.log||[]).some(e=>/^Viento/.test(e.x))){addLog({c:'esc',x:`Viento (modelo Open-Meteo): del ${dirName(windData.dir)}, ${Math.round(windData.kmh)} km/h, ráfagas ${Math.round(windData.gust)}`});commit();}
   }catch(e){windErr=true;}
   renderWind();}
@@ -3369,6 +3376,7 @@ function bindUI(){
     if(k==='settings')openSettings();if(k==='help')openHelp();if(k==='grifos'&&mapReady)initGrifos(true);if(k==='offline')openOffline();if(k==='localupd'){if(localInfo&&localInfo.updating)return;fetch('/local/update',{method:'POST'}).then(()=>{toast('Actualizando mapa y grifos en segundo plano. Puedes seguir trabajando.');refreshLocalInfo().then(watchLocalUpdate);}).catch(()=>toast('El programa local no responde.'));}if(k==='present')togglePresent();if(k==='street')$('#btnStreet').click();if(k==='full')$('#btnFull').click();if(k==='discard')discardFork();
     if(k==='theme'){settings.theme=settings.theme==='light'?'dark':'light';saveSettings();applySettings();}
     if(k==='sun')toggleSun();
+    if(k==='gearth'&&map){const c=map.getCenter();openEarth([c.lng,c.lat],map.getBearing(),Math.max(120,Math.min(3000,280*Math.pow(2,18-map.getZoom()))),60);}
     if(k==='gmaps'){const c=map?map.getCenter():{lat:-33.44,lng:-70.65};window.open(`https://www.google.com/maps/@?api=1&map_action=map&center=${c.lat.toFixed(6)},${c.lng.toFixed(6)}&zoom=19&basemap=satellite`,'_blank','noopener');}});
   $('#fileImport').addEventListener('change',e=>{const f=e.target.files[0];if(f)importJSON(f);e.target.value='';});
   const shareMenu=$('#shareMenu');
