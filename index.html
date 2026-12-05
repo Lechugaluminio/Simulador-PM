@@ -241,7 +241,7 @@ body:not(.view-terr) .sumb{display:none}
 #tools .grp .chev{position:absolute;right:3px;top:12px;font-size:10px;opacity:.7}
 .m-grifo{width:calc(30px * var(--tok));height:calc(30px * var(--tok));border-radius:50%;background:#ffd60a;color:#111;font-family:var(--fc);font-weight:800;display:grid;place-items:center;font-size:calc(18px * var(--tok));border:2.5px solid #111;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.45)}
 .m-eq{position:relative;width:calc(38px * var(--tok));height:calc(38px * var(--tok));border-radius:7px;background:#f1f3f5;border:2.5px solid #111;box-shadow:0 0 0 2px #fff,0 2px 6px rgba(0,0,0,.45);display:grid;place-items:center}
-.m-eq.k-escala{background:#ced4da}.m-eq>svg{width:86%;height:86%}
+.m-eq.k-escala{background:#ced4da}.m-eq.k-evac{background:#fff}.m-eq>svg{width:86%;height:86%}
 .mw .ipt{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);font-family:var(--fc);font-weight:800;font-size:calc(13px * var(--tok));line-height:1;background:rgba(17,17,17,.9);color:#fff;padding:3px 6px;border-radius:4px;white-space:nowrap;pointer-events:none}
 .m-eq .pt{position:absolute;top:calc(100% + 5px);left:50%;transform:translateX(-50%);font-family:var(--fc);font-weight:800;font-size:calc(13px * var(--tok));line-height:1;background:rgba(17,17,17,.9);color:#fff;padding:3px 6px;border-radius:4px;white-space:nowrap}
 .m-pisc{width:calc(40px * var(--tok));height:calc(26px * var(--tok));border-radius:6px;background:#0b84d8;border:2.5px solid #fff;box-shadow:0 0 0 1.5px #000,0 2px 6px rgba(0,0,0,.4);display:grid;place-items:center}
@@ -737,7 +737,7 @@ function waveTag(u){const w=waveOf(u.wave);return `<span class="wv w-${w?w[0]:'n
 function renderWaveSeg(){const cur=state.addWave||'D';const b=([v,t,l],lab)=>`<button data-addwave="${v}" class="${v===cur?'on':''}" title="${v==='0'?'Sin alarma: carro que sale solo al incidente, fuera de una alarma':l}">${lab||t}</button>`;
   $('#waveSeg').innerHTML=`<div class="wvg">${b(WAVES[0],'Despacho')}${b(WAVES[1],'Sin alarma')}</div><div class="wvg"><span class="wvl2">Alarma</span>${WAVES.slice(2).map(w=>b(w)).join('')}</div>`;}
 const XSVG='<svg class="xx" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3 3L97 97M97 3L3 97" stroke="#000" stroke-opacity=".8" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M3 3L97 97M97 3L3 97" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
-const MARK_LABEL={vent:'Ventilación',humo:'Humo',piton:'Pitón',victima:'Víctima',fuego:'Foco de fuego',pm:'Puesto de Comando (PC)',espera:'Zona de espera',acv:'Área de concentración de víctimas',pap:'Puesto de abastecimiento primario (PAP)',pas:'Puesto de abastecimiento secundario (PAS)',grifo:'Grifo',piscina:'Piscina (estanque)',mayday:'MAYDAY',rit:'RIT (Rapid Intervention Team)',escala:'Escala',byr:'Búsqueda y rescate (ByR)',div:'Conexión',remocion:'Remoción',poi:'Punto de interés',usar:'USAR (búsqueda y rescate urbano)',hazmat:'HazMat (materiales peligrosos)',grimp:'GRIMP',texto:'Texto',lado:'Lado'};
+const MARK_LABEL={vent:'Ventilación',humo:'Humo',piton:'Pitón',victima:'Víctima',fuego:'Foco de fuego',pm:'Puesto de Comando (PC)',espera:'Zona de espera',acv:'Área de concentración de víctimas',pap:'Puesto de abastecimiento primario (PAP)',pas:'Puesto de abastecimiento secundario (PAS)',grifo:'Grifo',piscina:'Piscina (estanque)',mayday:'MAYDAY',rit:'RIT (Rapid Intervention Team)',escala:'Escala',byr:'Búsqueda y rescate (ByR)',evac:'Evacuación',div:'Conexión',remocion:'Remoción',poi:'Punto de interés',usar:'USAR (búsqueda y rescate urbano)',hazmat:'HazMat (materiales peligrosos)',grimp:'GRIMP',texto:'Texto',lado:'Lado'};
 const SHAPE_LABEL={estructura:'Estructura',fuego:'Área con fuego',colapso:'Zona de colapso',ataque:'Línea',trazo:'Trazo',humo:'Zona con humo',zhumo:'Zona de humo',abast:'Línea de abastecimiento',acceso:'Acceso',corte:'Calle cortada',muro:'Muro con riesgo de colapso',zrm:'ZRM · Zona de resguardo de material mayor'};
 const POLY_KINDS=['estructura','fuego','colapso','humo','zrm','zhumo'];
 const HOSE=new Set(['abast','ataque']);            // líneas de agua (se pueden conectar)
@@ -745,7 +745,7 @@ const isHose=s=>!!s&&HOSE.has(s.kind);
 const CONN_MARKS=new Set(['grifo','pap','pas','piscina','div']);   // marcas a las que se conecta una manguera
 /* escala de cada elemento: 'terr' (urbana), 'estr' (edificio) o ambas */
 const SC_TERR=new Set(['pm','espera','acv','pap','pas','piscina','grifo','abast','corte']);
-const SC_ESTR=new Set(['piton','humo','muro','vent','escala','byr','remocion','usar','hazmat','grimp']);
+const SC_ESTR=new Set(['piton','humo','muro','vent','escala','byr','evac','remocion','usar','hazmat','grimp']);
 const scaleOf=k=>SC_TERR.has(k)?'terr':SC_ESTR.has(k)?'estr':'both';
 const PITON_TYPES=['38 mm','45 mm','52 mm','70 mm','Monitor','Espuma'];
 const ATAQUE_MM=['38 mm','45 mm','52 mm','70 mm'],ABAST_MM=['75 mm','110 mm'];
@@ -779,7 +779,7 @@ function normState(st){if(!st)return st;
 function distPolyM(p,cs){const P=localProj(p);let best=Infinity;for(let i=0;i<cs.length-1;i++){const a=P.to(cs[i]),b=P.to(cs[i+1]);const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;
   let u=L?-(a[0]*dx+a[1]*dy)/L:0;u=Math.max(0,Math.min(1,u));best=Math.min(best,Math.hypot(a[0]+u*dx,a[1]+u*dy));}return best;}
 /* ---- pisos: cada elemento de la vista Estructura puede llevar su piso ('1','2'…, 'S1'… subterráneos, 'T' techo) ---- */
-const FLOOR_MARKS=new Set(['victima','fuego','humo','vent','mayday','rit','texto','escala','byr','remocion','usar','hazmat','grimp','poi']),FLOOR_SHAPES=new Set(['fuego','humo','colapso','muro','ataque','acceso']);
+const FLOOR_MARKS=new Set(['victima','fuego','humo','vent','mayday','rit','texto','escala','byr','evac','remocion','usar','hazmat','grimp','poi']),FLOOR_SHAPES=new Set(['fuego','humo','colapso','muro','ataque','acceso']);
 const floorTag=f=>!f?'':f==='T'?'Techo':/^S/.test(f)?f:'P'+f;
 let floorSel=null;   // {sid, f}: piso elegido en la columna de pisos
 function inRing(pt,ring){let c=false;for(let i=0,j=ring.length-1;i<ring.length;j=i++){const [xi,yi]=ring[i],[xj,yj]=ring[j];if((yi>pt[1])!==(yj>pt[1])&&pt[0]<(xj-xi)*(pt[1]-yi)/(yj-yi)+xi)c=!c;}return c;}
@@ -809,7 +809,7 @@ function floorCols(){const out=[];
     const els=floorEls(st.id);if(!((+st.pisos||0)>=2||(+st.subt||0)>0||els.length))continue;
     const rows=floorsOf(st,els).map(f=>{const e=els.filter(o=>o.piso===f);
       const r={f,name:floorTag(f),fire:e.some(o=>o.kind==='fuego'&&o.fstate!=='extinto'),smoke:e.some(o=>o.kind==='humo'&&o.hstate!=='ventilado'),ext:e.some(o=>o.kind==='fuego'&&o.fstate==='extinto'),vtd:e.some(o=>o.kind==='humo'&&o.hstate==='ventilado'),may:e.some(o=>o.kind==='mayday'&&o.mstate!=='resuelto'),mayok:e.some(o=>o.kind==='mayday'&&o.mstate==='resuelto'),risk:e.some(o=>o.kind==='colapso'||o.kind==='muro'),
-        v:e.filter(o=>o.kind==='victima'&&o.vstate!=='rescatada').reduce((a,o)=>a+(o.n||1),0),ln:e.filter(o=>o.kind==='ataque').length,acc:e.filter(o=>o.kind==='acceso').length,poi:e.filter(o=>o.kind==='poi').length,eq:Object.fromEntries(['escala','byr','remocion','usar','hazmat','grimp'].map(k=>[k,e.filter(o=>o.kind===k).length])),
+        v:e.filter(o=>o.kind==='victima'&&o.vstate!=='rescatada').reduce((a,o)=>a+(o.n||1),0),ln:e.filter(o=>o.kind==='ataque').length,acc:e.filter(o=>o.kind==='acceso').length,poi:e.filter(o=>o.kind==='poi').length,eq:Object.fromEntries(['escala','byr','evac','remocion','usar','hazmat','grimp'].map(k=>[k,e.filter(o=>o.kind===k).length])),
         ok:e.filter(o=>o.kind==='victima'&&o.vstate==='rescatada').reduce((a,o)=>a+(o.n||1),0),rit:e.some(o=>o.kind==='rit'),
         viny:e.filter(o=>o.kind==='vent'&&(o.vt||'iny')==='iny').length,vext:e.filter(o=>o.kind==='vent'&&o.vt==='ext').length,exu:e.some(o=>o.kind==='vent'&&o.vt==='exu'),
         notes:e.filter(o=>o.kind==='texto'&&o.text).map(o=>o.text),nota:e.some(o=>o.kind==='texto')};
@@ -837,8 +837,8 @@ const ficSVG=k=>typeof EQ_SVG!=='undefined'&&EQ_SVG[k]&&!FIC[k]?`<svg viewBox="0
 function ficDraw(g,k,x,y,sz){if(!FIC[k]&&EQ_SVG[k]){const im=eqImg(k);if(im.complete&&im.naturalWidth)g.drawImage(im,x,y,sz,sz);return;}g.save();g.translate(x,y);g.scale(sz/24,sz/24);g.lineCap='round';g.lineJoin='round';
   for(const q of FIC[k]){g.save();if(q.r){g.translate(12,12);g.rotate(q.r*Math.PI/180);g.translate(-12,-12);}const pth=q.c?(()=>{const P=new Path2D();P.arc(q.c[0],q.c[1],q.c[2],0,Math.PI*2);return P;})():new Path2D(q.d);if(q.f){g.fillStyle=q.f;g.fill(pth);}if(q.s){g.strokeStyle=q.s;g.lineWidth=q.w;g.stroke(pth);}g.restore();}g.restore();}
 /* íconos de una fila: [tipo, cantidad] en orden fijo */
-const rowIcons=r=>[r.may&&['mayday'],r.fire&&['fuego'],r.smoke&&['humo'],r.v&&['victima',r.v],r.ln&&['pitonl',r.ln],r.acc&&['acceso',r.acc],r.poi&&['poi',r.poi],...['escala','byr','remocion','usar','hazmat','grimp'].map(k=>r.eq&&r.eq[k]&&[k,r.eq[k]]),r.viny&&['vent_iny',r.viny],r.vext&&['vent_ext',r.vext],r.exu&&['exu'],r.risk&&['riesgo'],r.ext&&['extinto'],r.vtd&&['ventilado'],r.rit&&['rit'],r.ok&&['victimaok',r.ok],r.mayok&&['mayok'],r.nota&&!(r.notes&&r.notes.length)&&['nota']].filter(Boolean);
-const rowTitle=r=>r.name+': '+([r.fire?'fuego':'',r.smoke?'humo':'',r.v?r.v+(r.v>1?' víctimas':' víctima'):'',r.ln?r.ln+(r.ln>1?' pitones':' pitón'):'',r.acc?r.acc+(r.acc>1?' accesos':' acceso'):'',r.poi?r.poi+(r.poi>1?' puntos de interés':' punto de interés'):'',...Object.entries(r.eq||{}).filter(([k,n])=>n).map(([k,n])=>({escala:'escala',byr:'ByR',remocion:'remoción',usar:'USAR',hazmat:'HazMat',grimp:'GRIMP'}[k])+(n>1?' ×'+n:'')),r.viny?'ventilador inyectando aire':'',r.vext?'ventilador extrayendo humo':'',r.exu?'exutorio abierto':'',r.risk?'riesgo de colapso':'',r.ext?'fuego extinto':'',r.vtd?'humo ventilado':'',r.rit?'RIT':'',r.ok?r.ok+(r.ok>1?' rescatadas':' rescatada'):'',r.mayok?'MAYDAY resuelto':'',...(r.notes||[]),r.may?'MAYDAY':''].filter(Boolean).join(', ')+(r.base?' · piso fuego −2: conexión de la línea de ataque y RIT':'')||'sin novedad');
+const rowIcons=r=>[r.may&&['mayday'],r.fire&&['fuego'],r.smoke&&['humo'],r.v&&['victima',r.v],r.ln&&['pitonl',r.ln],r.acc&&['acceso',r.acc],r.poi&&['poi',r.poi],...['escala','byr','evac','remocion','usar','hazmat','grimp'].map(k=>r.eq&&r.eq[k]&&[k,r.eq[k]]),r.viny&&['vent_iny',r.viny],r.vext&&['vent_ext',r.vext],r.exu&&['exu'],r.risk&&['riesgo'],r.ext&&['extinto'],r.vtd&&['ventilado'],r.rit&&['rit'],r.ok&&['victimaok',r.ok],r.mayok&&['mayok'],r.nota&&!(r.notes&&r.notes.length)&&['nota']].filter(Boolean);
+const rowTitle=r=>r.name+': '+([r.fire?'fuego':'',r.smoke?'humo':'',r.v?r.v+(r.v>1?' víctimas':' víctima'):'',r.ln?r.ln+(r.ln>1?' pitones':' pitón'):'',r.acc?r.acc+(r.acc>1?' accesos':' acceso'):'',r.poi?r.poi+(r.poi>1?' puntos de interés':' punto de interés'):'',...Object.entries(r.eq||{}).filter(([k,n])=>n).map(([k,n])=>({escala:'escala',byr:'ByR',evac:'evacuación',remocion:'remoción',usar:'USAR',hazmat:'HazMat',grimp:'GRIMP'}[k])+(n>1?' ×'+n:'')),r.viny?'ventilador inyectando aire':'',r.vext?'ventilador extrayendo humo':'',r.exu?'exutorio abierto':'',r.risk?'riesgo de colapso':'',r.ext?'fuego extinto':'',r.vtd?'humo ventilado':'',r.rit?'RIT':'',r.ok?r.ok+(r.ok>1?' rescatadas':' rescatada'):'',r.mayok?'MAYDAY resuelto':'',...(r.notes||[]),r.may?'MAYDAY':''].filter(Boolean).join(', ')+(r.base?' · piso fuego −2: conexión de la línea de ataque y RIT':'')||'sin novedad');
 /* filas visibles: todas, o solo los pisos con algo (con separadores ⋮ n) */
 function colRows(rows,collapsed,sel){if(!collapsed)return rows;const out=[];let n=0;for(const r of rows){if(!r.empty||r.base||sel===r.f){if(n&&out.length)out.push({gap:n});n=0;out.push(r);}else n++;}return out;}
 /* Posición de la columna respecto del edificio (no del mapa): a la derecha/izquierda/arriba/abajo a tantos px, o dentro en proporción.
@@ -904,7 +904,7 @@ function markLog(m){const t=m.text?' · '+m.text:'';
     case 'victima':return [((m.n||1)>1?m.n+' víctimas confirmadas':'Víctima confirmada')+fT(m)+t,'crit'];
     case 'mayday':return ['MAYDAY'+fT(m)+t,'crit'];case 'rit':return ['RIT'+(m.text?' '+m.text:'')+fT(m),'esc'];
     case 'vent':return [({iny:'Ventilador inyectando aire',ext:'Ventilador extrayendo humo',exu:'Exutorio abierto'}[m.vt||'iny'])+fT(m)+t,'esc'];
-    case 'escala':case 'byr':case 'remocion':case 'usar':case 'hazmat':case 'grimp':return [{escala:'Escala',byr:'Búsqueda y rescate',remocion:'Remoción',usar:'USAR',hazmat:'HazMat',grimp:'GRIMP'}[m.kind]+(m.text?' '+m.text:'')+fT(m),'esc'];
+    case 'escala':case 'byr':case 'evac':case 'remocion':case 'usar':case 'hazmat':case 'grimp':return [{escala:'Escala',byr:'Búsqueda y rescate',evac:'Evacuación',remocion:'Remoción',usar:'USAR',hazmat:'HazMat',grimp:'GRIMP'}[m.kind]+(m.text?' '+m.text:'')+fT(m),'esc'];
     case 'div':return ['Conexión'+(divT(m)?': '+DIV_T[divT(m)]:''),'esc'];
     case 'poi':return ['Punto de interés'+(m.text?': '+m.text:'')+fT(m),'man'];
     case 'texto':return m.text?['Nota: '+m.text+fT(m),'man']:null;case 'grifo':return [m.seco?'Grifo sin agua':'Grifo en uso','esc'];
@@ -1657,12 +1657,13 @@ const EQ_SVG={
   byr:'<path d="M24.5 28.5L8.5 6" stroke="#111" stroke-width="4.6" stroke-linecap="round"/><path d="M24.5 28.5L8.5 6" stroke="#adb5bd" stroke-width="2.2" stroke-linecap="round"/><path d="M5 9.5l2.8-6.8 3.4 2.6zM9.6 3.2l4.6 1.4-3.3 3.2z" fill="#495057" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><path d="M23.4 30.5l-.6-4.2M26.7 29.6l-2.3-3.6" stroke="#111" stroke-width="1.8" stroke-linecap="round"/>'+
       '<path d="M7.5 29L22.5 8" stroke="#111" stroke-width="4.4" stroke-linecap="round"/><path d="M7.5 29L22.5 8" stroke="#c98a3e" stroke-width="2.2" stroke-linecap="round"/><path d="M20 5.2l3.4-3 6.6 7.3-3.6 2.4q-1.4-4-6.4-6.7z" fill="#e03131" stroke="#111" stroke-width="1.4" stroke-linejoin="round"/><path d="M20.6 6.6l-4.4-1.7 2.2 4z" fill="#495057" stroke="#111" stroke-width="1.2" stroke-linejoin="round"/>',
   remocion:'<path d="M7 29.5L22 7" stroke="#111" stroke-width="4.4" stroke-linecap="round"/><path d="M7 29.5L22 7" stroke="#c98a3e" stroke-width="2.2" stroke-linecap="round"/><path d="M21.5 7.8l4.3-6" stroke="#111" stroke-width="2.6" stroke-linecap="round"/><path d="M23.6 4.9c3.4-.3 5.6 2 4.4 5.6l-2.6-1.3" fill="none" stroke="#111" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><circle cx="21.3" cy="8.2" r="1.7" fill="#495057" stroke="#111" stroke-width="1"/>'};
+EQ_SVG.evac='<path d="M21.5 3.5h7v25h-7" fill="none" stroke="#2b8a3e" stroke-width="2.2" stroke-linejoin="round"/><circle cx="14.6" cy="5.6" r="3" fill="#2b8a3e"/><path d="M13.2 10.4l-2.4 8.4M6 13.6l4.2-3.4 5.6.4 3.6 4.6M10.8 18.8l5.4 3.4-1 6.4M10.8 18.8l-3.6 5.2H2.6" fill="none" stroke="#2b8a3e" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/>';   // figura verde corriendo hacia la puerta (como el letrero de salida)
 const eqIcon=k=>`<svg viewBox="0 0 32 32" fill="none">${EQ_SVG[k]}</svg>`;
 EQ_SVG.usar='<path d="M4 21.5h24v3H4z" fill="#ffd60a" stroke="#111" stroke-width="1.6" stroke-linejoin="round"/><path d="M6 21.5c0-7 4.4-12 10-12s10 5 10 12" fill="#ffd60a" stroke="#111" stroke-width="1.8"/><path d="M13 9.8v6.5M19 9.8v6.5" stroke="#111" stroke-width="1.5"/><path d="M14.2 7.2h3.6v3h-3.6z" fill="#ffd60a" stroke="#111" stroke-width="1.4"/>';
 EQ_SVG.hazmat='<path d="M16 2.5l13.5 13.5L16 29.5 2.5 16z" fill="#fff" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 3.8l5.9 5.9L16 15.6l-5.9-5.9z" fill="#e03131"/><path d="M3.8 16l5.9-5.9 5.9 5.9-5.9 5.9z" fill="#1c7ed6"/><path d="M28.2 16l-5.9-5.9-5.9 5.9 5.9 5.9z" fill="#ffd60a"/><path d="M16 2.5l13.5 13.5L16 29.5 2.5 16z" fill="none" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M9.7 9.7l12.6 12.6M22.3 9.7L9.7 22.3" stroke="#111" stroke-width="1.1"/>';
 EQ_SVG.grimp='<ellipse cx="9" cy="15" rx="5.2" ry="11" fill="none" stroke="#111" stroke-width="4"/><ellipse cx="9" cy="15" rx="5.2" ry="11" fill="none" stroke="#f08c00" stroke-width="2.2"/><ellipse cx="14" cy="15" rx="5.2" ry="11" fill="none" stroke="#111" stroke-width="4"/><ellipse cx="14" cy="15" rx="5.2" ry="11" fill="none" stroke="#f08c00" stroke-width="2.2"/><ellipse cx="19" cy="15" rx="5.2" ry="11" fill="none" stroke="#111" stroke-width="4"/><ellipse cx="19" cy="15" rx="5.2" ry="11" fill="none" stroke="#f08c00" stroke-width="2.2"/><path d="M24 22c3 2 4 5 3 8" fill="none" stroke="#111" stroke-width="4" stroke-linecap="round"/><path d="M24 22c3 2 4 5 3 8" fill="none" stroke="#f08c00" stroke-width="2.2" stroke-linecap="round"/>';
 EQ_SVG.pitonl='<path d="M3 29c3-6 7-9 12-11" stroke="#111" stroke-width="6.4" stroke-linecap="round"/><path d="M3 29c3-6 7-9 12-11" stroke="#1c7ed6" stroke-width="4" stroke-linecap="round"/><g transform="rotate(-28 18 16)"><rect x="12.5" y="12.6" width="3.4" height="7.6" rx=".8" fill="#868e96" stroke="#111" stroke-width="1.3"/><rect x="15.6" y="13.4" width="8.6" height="6" rx="1" fill="#ced4da" stroke="#111" stroke-width="1.3"/><path d="M24 12.6l5.6-1.6v11l-5.6-1.6z" fill="#495057" stroke="#111" stroke-width="1.3" stroke-linejoin="round"/><path d="M17.6 13.4l2.4-6.2 4.6 1.2" stroke="#111" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/><path d="M17.6 13.4l2.4-6.2 4.6 1.2" stroke="#e03131" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></g>';   // manguera con pitón tipo Acron (menú Equipos y columna de pisos)
-const EQ_KINDS=['escala','byr','remocion','usar','hazmat','grimp'];
+const EQ_KINDS=['escala','byr','evac','remocion','usar','hazmat','grimp'];
 const EQ_IMG={};function eqImg(k){if(!EQ_IMG[k]){const im=new Image();im.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" width="64" height="64" fill="none">${EQ_SVG[k]}</svg>`);EQ_IMG[k]=im;}return EQ_IMG[k];}
 EQ_KINDS.forEach(eqImg);
 const EI={
@@ -1672,10 +1673,11 @@ const EI={
   'mk:escala':`<svg viewBox="0 0 32 32"><rect x="2" y="2" width="28" height="28" rx="6" fill="#ced4da"/>${EQ_SVG.escala}</svg>`,
   'mk:byr':`<svg viewBox="0 0 32 32" fill="none">${EQ_SVG.byr}</svg>`,
   'mk:remocion':`<svg viewBox="0 0 32 32" fill="none">${EQ_SVG.remocion}</svg>`,
+  'mk:evac':`<svg viewBox="0 0 32 32"><rect x="1.5" y="1.5" width="29" height="29" rx="5" fill="#fff" stroke="#2b8a3e" stroke-width="1.6"/>${EQ_SVG.evac}</svg>`,
   esp:'<svg viewBox="0 0 32 32"><path d="M16 3l3.9 8.2 8.9 1.1-6.6 6.1 1.7 8.8L16 22.8l-7.9 4.4 1.7-8.8-6.6-6.1 8.9-1.1z" fill="#ffd60a" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>',
   'mk:usar':`<svg viewBox="0 0 32 32" fill="none">${EQ_SVG.usar}</svg>`,'mk:hazmat':`<svg viewBox="0 0 32 32" fill="none">${EQ_SVG.hazmat}</svg>`,'mk:grimp':`<svg viewBox="0 0 32 32" fill="none">${EQ_SVG.grimp}</svg>`};
 const EQN=[['line:ataque','Pitones','Pitones: línea del carro al pitón (L)'],['mk:rit','RIT','Equipo de intervención rápida (6)'],['mk:vent','Ventiladores','Ventilador o exutorio (W)'],
-  ['mk:escala','Escalas','Escala (de mano o del material mayor) apoyada en la estructura'],['mk:byr','ByR','Búsqueda y rescate'],['mk:remocion','Remoción','Remoción de escombros y desarme (gancho)'],['esp','Especialidades','Especialidades: USAR, HazMat, GRIMP']];
+  ['mk:escala','Escalas','Escala (de mano o del material mayor) apoyada en la estructura'],['mk:byr','ByR','Búsqueda y rescate'],['mk:evac','Evacuación','Evacuación: van a un lugar ya conocido solo a ayudar a salir a las personas'],['mk:remocion','Remoción','Remoción de escombros y desarme (gancho)'],['esp','Especialidades','Especialidades: USAR, HazMat, GRIMP']];
 const ESPN=[['mk:usar','USAR','USAR: búsqueda y rescate urbano (Urban Search and Rescue)'],['mk:hazmat','HazMat','HazMat: materiales peligrosos (Hazardous Materials)'],['mk:grimp','GRIMP','GRIMP: Grupo de Reconocimiento e Intervención en Medios Peligrosos']];
 const EQ_MODES=[...EQN.map(x=>x[0]),...ESPN.map(x=>x[0])];
 RADIAL.equipos={btn:'#btnEquipos',icons:EI,items:EQN};
@@ -1819,7 +1821,7 @@ function markHTML(m){
     case 'piscina':return `<div class="m-pisc"><svg viewBox="0 0 24 14"><path d="M3 5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></div>`+instTxt(m);
     case 'mayday':return m.mstate==='resuelto'?`<div class="m-mayday ok" title="MAYDAY resuelto">✓ MAYDAY</div>`:`<div class="m-mayday">MAYDAY${m.text?`<span class="t">${esc(m.text)}</span>`:''}</div>`;
     case 'rit':return `<div class="m-rit">RIT${m.text?`<span class="rt">${esc(m.text)}</span>`:''}</div>`;
-    case 'escala':case 'byr':case 'remocion':case 'usar':case 'hazmat':case 'grimp':return `<div class="m-eq k-${m.kind}" title="${MARK_LABEL[m.kind]}">${eqIcon(m.kind)}${m.text?`<span class="pt">${esc(m.text)}</span>`:''}</div>`;
+    case 'escala':case 'byr':case 'evac':case 'remocion':case 'usar':case 'hazmat':case 'grimp':return `<div class="m-eq k-${m.kind}" title="${MARK_LABEL[m.kind]}">${eqIcon(m.kind)}${m.text?`<span class="pt">${esc(m.text)}</span>`:''}</div>`;
     case 'div':return `<div class="m-div" title="${esc(divLabel(m))}: clic para elegir el tipo"><span class="dn"></span><span class="dl">${esc(divLabel(m))}</span></div>`;
     case 'poi':return `<div class="m-poi" title="Punto de interés">i</div>`+(m.text?`<span class="ipt">${esc(m.text)}</span>`:'');
     case 'texto':return `<div class="m-text">${esc(m.text||'TEXTO')}</div>`;
@@ -1827,7 +1829,7 @@ function markHTML(m){
   }
   return '<div>?</div>';
 }
-const MARK_Z={poi:30,div:12,lado:3,texto:2,grifo:2,piscina:2,humo:4,fuego:5,vent:6,piton:20,victima:40,rit:30,escala:25,byr:25,remocion:25,usar:25,hazmat:25,grimp:25,pm:50,espera:50,acv:50,pap:50,pas:50,mayday:60};
+const MARK_Z={poi:30,div:12,lado:3,texto:2,grifo:2,piscina:2,humo:4,fuego:5,vent:6,piton:20,victima:40,rit:30,escala:25,byr:25,evac:25,remocion:25,usar:25,hazmat:25,grimp:25,pm:50,espera:50,acv:50,pap:50,pas:50,mayday:60};
 function draftFromMarker(pos,ref){if(isDrawing()){draft.push(pos);draftAtt[draft.length-1]=isHoseMode()?ref||null:null;updateDraft();return true;}return false;}
 function makeDraggable(kind,id,el,m){
   m.on('dragstart',()=>{if(gMenu&&gMenu.markId===id)closeGrifoMenu();el.classList.add('dragging');el._drag=true;document.body.classList.add('dragging-mark');$('#flyInst').classList.remove('open');});
@@ -2059,6 +2061,7 @@ const HINTS={
   'mk:escala':'Clic donde está apoyada la <b>escala</b> (o arrastra el botón al mapa)',
   'mk:byr':'Clic donde trabaja el equipo de <b>búsqueda y rescate</b>',
   'mk:remocion':'Clic donde se hace <b>remoción</b>',
+  'mk:evac':'Clic donde trabaja el equipo de <b>evacuación</b> (lugar ya conocido: ayudar a salir a las personas)',
   'mk:usar':'Clic donde trabaja el equipo <b>USAR</b>',
   'mk:hazmat':'Clic donde trabaja el equipo <b>HazMat</b>',
   'mk:grimp':'Clic donde trabaja el <b>GRIMP</b>',
@@ -2708,8 +2711,8 @@ function drawMarkSnap(g,m,x,y){
       const bx=pillBox(g,x,y,'RIT',{fs,h:fs*1.5,padX:1.6,bg:'#66ff1a',border:'#0b0b0b',outer:'#fff',extraW:w2});
       const rx=bx.x+fs*.8;g.textAlign='left';g.textBaseline='middle';g.fillStyle='#0b0b0b';g.font=FONT(800,fs);g.fillText('RIT',rx,y+fs*.05);
       if(t2){const sx=rx+g.measureText('RIT').width+fs*.4;g.fillStyle='rgba(0,0,0,.55)';g.fillRect(sx,y-fs*.5,2,fs);g.fillStyle='#0b0b0b';g.fillText(t2,sx+fs*.4,y+fs*.05);}break;}
-    case 'escala':case 'byr':case 'remocion':case 'usar':case 'hazmat':case 'grimp':{const d=38*tok;rr(g,x-d/2-2,y-d/2-2,d+4,d+4,9);g.fillStyle='#fff';g.fill();rr(g,x-d/2,y-d/2,d,d,7);g.fillStyle='#111';g.fill();
-      rr(g,x-d/2+2.5,y-d/2+2.5,d-5,d-5,5);g.fillStyle=m.kind==='escala'?'#ced4da':'#f1f3f5';g.fill();const im=eqImg(m.kind);if(im.complete&&im.naturalWidth)g.drawImage(im,x-d*.42,y-d*.42,d*.84,d*.84);
+    case 'escala':case 'byr':case 'evac':case 'remocion':case 'usar':case 'hazmat':case 'grimp':{const d=38*tok;rr(g,x-d/2-2,y-d/2-2,d+4,d+4,9);g.fillStyle='#fff';g.fill();rr(g,x-d/2,y-d/2,d,d,7);g.fillStyle='#111';g.fill();
+      rr(g,x-d/2+2.5,y-d/2+2.5,d-5,d-5,5);g.fillStyle=m.kind==='escala'?'#ced4da':m.kind==='evac'?'#fff':'#f1f3f5';g.fill();const im=eqImg(m.kind);if(im.complete&&im.naturalWidth)g.drawImage(im,x-d*.42,y-d*.42,d*.84,d*.84);
       if(m.text)darkLabel(g,[m.text],x,y+d/2+4,13*tok);break;}
     case 'div':{const r=8*tok;g.beginPath();g.arc(x,y,r+2,0,Math.PI*2);g.fillStyle='#000';g.fill();g.beginPath();g.arc(x,y,r,0,Math.PI*2);g.fillStyle='#fff';g.fill();g.beginPath();g.arc(x,y,r*.45,0,Math.PI*2);g.fillStyle='#111';g.fill();
       const t=divLabel(m),fs=12*tok;g.font=FONT(800,fs);const w=g.measureText(t).width+fs*.8,h=fs*1.45,bx=x+r+5,by=y-h/2;rr(g,bx,by,w,h,4);g.fillStyle='rgba(15,15,15,.9)';g.fill();centerText(g,t,bx+w/2,y,FONT(800,fs),'#fff');break;}

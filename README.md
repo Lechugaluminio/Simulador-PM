@@ -92,7 +92,7 @@ La barra superior resume la escena: cuántos están en escena, trabajando, sin f
 | | Territorio (escala urbana) | Estructura (escala del edificio) |
 |---|---|---|
 | Para qué | Despliegue en la manzana: dónde está cada carro y cómo llega el agua | Qué pasa dentro del edificio afectado |
-| Herramientas | Zonas, instalaciones (PC, E, ACV, PAP, PAS, piscina), accesos, pitones, abastecimiento, calle cortada | Zonas (con colapso y muro con riesgo), humo, foco, equipos (pitones, RIT, ventiladores, escalas, ByR, remoción), víctima, MAYDAY |
+| Herramientas | Zonas, instalaciones (PC, E, ACV, PAP, PAS, piscina), accesos, pitones, abastecimiento, calle cortada | Zonas (con colapso y muro con riesgo), humo, foco, equipos (pitones, RIT, ventiladores, escalas, ByR, evacuación, remoción), víctima, MAYDAY |
 | Lo de la otra vista | Oculto, incluidos el foco, el RIT, las notas y el MAYDAY resuelto que están dentro del edificio o asignados a un piso (afuera se siguen viendo; el MAYDAY activo y las víctimas confirmadas se ven siempre) | Atenuado (carros e instalaciones al fondo) |
 | Zoom | Se aleja solo para ver la manzana | Se acerca solo a la estructura |
 
@@ -136,6 +136,7 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo, texto y 
 | Equipos → RIT | `6` | Estructura | Pastilla verde con la compañía a cargo (se escribe) y piso |
 | Equipos → Escalas | — | Estructura | Escala negra sobre fondo gris donde está apoyada; lleva compañía o carro y piso |
 | Equipos → ByR | — | Estructura | Búsqueda y rescate: hacha y halligan cruzados; lleva compañía y piso |
+| Equipos → Evacuación | — | Estructura | Figura humana verde sobre fondo blanco, como el letrero de salida de emergencia. A diferencia de ByR, el equipo va a un lugar ya conocido y solo ayuda a salir a las personas; lleva compañía y piso |
 | Equipos → Remoción | — | Estructura | Remoción (gancho tipo New York hook); lleva compañía y piso |
 | Equipos → ★ Especialidades | — | Estructura | **USAR** (búsqueda y rescate urbano: casco amarillo), **HazMat** (materiales peligrosos: rombo de colores) y **GRIMP** (Grupo de Reconocimiento e Intervención en Medios Peligrosos: rollo de cuerda); llevan compañía y piso |
 | Puesto de Comando | `2` | Territorio | Rectángulo naranja con **PC** (estándar SCI) |
