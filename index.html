@@ -734,8 +734,8 @@ function renderWaveSeg(){const cur=state.addWave||'D';const b=([v,t,l],lab)=>`<b
   $('#waveSeg').innerHTML=`<div class="wvg">${b(WAVES[0],'Despacho')}${b(WAVES[1],'Sin alarma')}</div><div class="wvg"><span class="wvl2">Alarma</span>${WAVES.slice(2).map(w=>b(w)).join('')}</div>`;}
 const XSVG='<svg class="xx" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3 3L97 97M97 3L3 97" stroke="#000" stroke-opacity=".8" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M3 3L97 97M97 3L3 97" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
 const MARK_LABEL={vent:'Ventilación',humo:'Humo',piton:'Pitón',victima:'Víctima',fuego:'Foco de fuego',pm:'Puesto de Comando (PC)',espera:'Zona de espera',acv:'Área de concentración de víctimas',pap:'Puesto de abastecimiento primario (PAP)',pas:'Puesto de abastecimiento secundario (PAS)',grifo:'Grifo',piscina:'Piscina (estanque)',mayday:'MAYDAY',rit:'RIT (Rapid Intervention Team)',escala:'Escala',byr:'Búsqueda y rescate (ByR)',div:'Conexión',remocion:'Remoción',poi:'Punto de interés',usar:'USAR (búsqueda y rescate urbano)',hazmat:'HazMat (materiales peligrosos)',grimp:'GRIMP',texto:'Texto',lado:'Lado'};
-const SHAPE_LABEL={estructura:'Estructura',fuego:'Área con fuego',colapso:'Zona de colapso',ataque:'Línea',trazo:'Trazo',humo:'Zona con humo',abast:'Línea de abastecimiento',acceso:'Acceso',corte:'Calle cortada',muro:'Muro con riesgo de colapso',zrm:'ZRM · Zona de resguardo de material mayor'};
-const POLY_KINDS=['estructura','fuego','colapso','humo','zrm'];
+const SHAPE_LABEL={estructura:'Estructura',fuego:'Área con fuego',colapso:'Zona de colapso',ataque:'Línea',trazo:'Trazo',humo:'Zona con humo',zhumo:'Zona de humo',abast:'Línea de abastecimiento',acceso:'Acceso',corte:'Calle cortada',muro:'Muro con riesgo de colapso',zrm:'ZRM · Zona de resguardo de material mayor'};
+const POLY_KINDS=['estructura','fuego','colapso','humo','zrm','zhumo'];
 const HOSE=new Set(['abast','ataque']);            // líneas de agua (se pueden conectar)
 const isHose=s=>!!s&&HOSE.has(s.kind);
 const CONN_MARKS=new Set(['grifo','pap','pas','piscina','div']);   // marcas a las que se conecta una manguera
@@ -789,7 +789,7 @@ function posOf(o){if(o.pos)return o.pos;const c=o.coords;return o.kind==='ataque
 const canFloor=o=>(o.pos?FLOOR_MARKS:FLOOR_SHAPES).has(o.kind);
 /* Con un piso elegido en la vista Estructura, todo lo que está dentro del perímetro de esa estructura y no es de ese piso
    queda transparente, también lo que no tiene piso (pitones, mangueras, accesos). Lo de afuera y la vista Territorio no cambian. */
-const NODIM=new Set(['estructura','lado','zrm','corte','colapso','muro']);
+const NODIM=new Set(['estructura','lado','zrm','corte','colapso','muro','zhumo']);
 function isDim(o){if(!floorSel||settings.view!=='estr'||!o||NODIM.has(o.kind))return false;
   if(o.kind==='mayday'&&!o.piso&&o.mstate!=='resuelto')return false;   // un MAYDAY activo sin piso nunca se atenúa
   const sid=floorSel.sid;
@@ -856,7 +856,7 @@ const ACC_COLOR='#111111';   // accesos: flecha cuyo cuerpo es una escala
 const ACC_T={mano:'Escala de mano',telesc:'Escala telescópica',brazo:'Brazo + ascensor'};
 const ABAST_COLOR='#0a3a8c';   // azul oscuro: se distingue del azul de las líneas de ataque
 const DEFAULT_SETTINGS={
-  theme:'light',base:'sat',view:'terr',labels:true,grifos:true,dim:0,tok:1.15,hideRetired:true,legend:true,typesV:4,
+  theme:'light',base:'sat',view:'terr',labels:true,grifos:true,dim:0,tok:1.15,hideRetired:true,legend:true,typesV:5,
   types:[
     {prefix:'B',name:'Bomba',color:'#d62828'},
     {prefix:'BX',name:'Bomba 4x4',color:'#f15b2a'},
@@ -867,13 +867,15 @@ const DEFAULT_SETTINGS={
     {prefix:'R',name:'Rescate',color:'#1d4ed8'},
     {prefix:'RX',name:'Rescate especializado',color:'#4f8ff7'},
     {prefix:'H',name:'Hazmat',color:'#15803d'},
+    {prefix:'UD',name:'Unidad de descontaminación masiva',color:'#65a30d'},
     {prefix:'Z',name:'Camión cisterna',color:'#0e7490'},
     {prefix:'K',name:'Comandancia',color:'#6d28d9'},
     {prefix:'K-3',name:'Puesto de mando móvil',color:'#ffd60a'},
+    {prefix:'J',name:'Comandancia',color:'#7c3aed'},
     {prefix:'X',name:'Telecomunicaciones, logística e investigación de incendios',color:'#64748b'},
     {prefix:'S',name:'Ambulancia',color:'#f8fafc'}
   ],
-  fnV:4,functions:['Ataque','Corte de propagación','Abastecimiento','ByR','Ventilación','Acceso','Escalas / altura','Iluminación','Puesto de aire','RIT','Hazmat']
+  fnV:5,functions:['Ataque','Corte de propagación','Abastecimiento','PAP','PAS','ByR','Evacuación','Ventilación','Acceso','Escalas / altura','Iluminación','Puesto de aire','RIT','Hazmat','Atendiendo','Comunicaciones','Transporte','Logística']
 };
 const FLAME_SVG='<svg viewBox="0 0 24 24"><path d="M12 1.8c.9 3.7 5.8 5.9 5.8 11.4A5.8 5.8 0 0 1 12 19a5.8 5.8 0 0 1-5.8-5.8c0-2.7 1.7-4 2-6.1 1.3 1 2 2.5 2 4 1.5-1.7 2.4-5.1 1.8-9.3z" fill="#ff3b1f" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 19c-1.9 0-3.1-1.3-3.1-3.1 0-2 1.7-2.7 2.2-4.4 1.5 1.1 4 2.4 4 4.6 0 1.7-1.3 2.9-3.1 2.9z" fill="#ffd166"/></svg>';
 
@@ -907,11 +909,23 @@ function shapeLog(x){const l=x.label?' · '+x.label:'';
     case 'acceso':{const u=x.att&&x.att[0]&&refObj(x.att[0]);return ['Acceso'+(u&&u.code?' desde '+u.code:'')+l+fT(x),'esc'];}
     case 'ataque':{const rt=routeOf(x);return ['Línea de ataque'+l+fT(x)+(x.pt?' · pitón '+x.pt:'')+(rt?' · desde '+rt:''),'esc'];}case 'abast':{const rt=routeOf(x);return ['Línea de abastecimiento'+l+(rt?' · '+rt:''),'esc'];}
     case 'zrm':return ['ZRM (resguardo de material mayor)'+(x.h?' · fachada '+x.h+' m, zona '+fmtM(x.h*1.5)+' m':'')+l,'crit'];
-    case 'corte':return ['Calle cortada'+l,'esc'];case 'humo':return ['Humo'+fT(x)+l,'esc'];default:return null;}}
+    case 'zhumo':return ['Zona de humo'+l+' · hacia el '+dirName(zhDir(x)),'esc'];case 'corte':return ['Calle cortada'+l,'esc'];case 'humo':return ['Humo'+fT(x)+l,'esc'];default:return null;}}
 /* funciones que solo se ofrecen a ciertos tipos de carro (las demás, a todos) */
-const FN_ONLY={'Ataque':['B','BX','BM','M','Q'],'Iluminación':['Q','M','BM'],'Puesto de aire':['H','RH'],'RIT':['R','RH'],'Corte de propagación':['B','BX','Q','BM','M'],'Hazmat':['H'],'Abastecimiento':['Z','B','BX','BT'],'Escalas / altura':['Q','BM','M'],'Acceso':['Q','M','BM']};
-const unitPrefix=u=>(String(u&&u.code||'').toUpperCase().match(/^[A-Z]+/)||[''])[0];
-const fnFor=u=>settings.functions.filter(f=>!FN_ONLY[f]||FN_ONLY[f].includes(unitPrefix(u)));
+const FN_ONLY={'Ataque':['B','BX','BM','M','Q'],'Iluminación':['Q','M','BM'],'Puesto de aire':['H','RH'],'RIT':['R','RH'],'Corte de propagación':['B','BX','Q','BM','M'],'Hazmat':['H'],'Abastecimiento':['Z','B','BX','BT'],'PAP':['BT','Z'],'PAS':['BT','Z'],'ByR':['Q','B','BM','BX','R','RH','M'],'Evacuación':['M'],'Escalas / altura':['Q','BM','M'],'Acceso':['Q','M','BM'],'Atendiendo':['S'],'Comunicaciones':['K','J'],'Transporte':['K','J'],'Logística':['K','J']};
+const FN_EXCL=new Set(['S','K','J']);          // estos carros solo tienen sus funciones propias (no las generales como Ventilación)
+const FN_ALIAS={UD:'H'};                        // la UD (descontaminación masiva) se trata como H
+const unitPrefix=u=>{const p=(String(u&&u.code||'').toUpperCase().match(/^[A-Z]+/)||[''])[0];return FN_ALIAS[p]||p;};
+const fnFor=u=>{const p=unitPrefix(u);return settings.functions.filter(f=>FN_ONLY[f]?FN_ONLY[f].includes(p):!FN_EXCL.has(p));};
+/* función PAP / PAS: pone la pastilla junto al carro si no hay una cerca; si se quita la función, se va la que se puso sola */
+const FN_MARK={'PAP':'pap','PAS':'pas'};
+function syncFnMarks(u,before){
+  const L=fnList(u);
+  for(const [f,k] of Object.entries(FN_MARK)){
+    if(L.includes(f)&&!before.includes(f)&&u.pos){
+      if(!state.marks.some(m=>m.kind===k&&m.pos&&distM(m.pos,u.pos)<30)){
+        const dy=12/111320,dx=12/(111320*Math.cos(u.pos[1]*Math.PI/180)),side=k==='pap'?1:-1;
+        state.marks.push({id:uid(),kind:k,pos:[u.pos[0]+side*dx,u.pos[1]+dy],text:'',at:Date.now(),fnU:u.id});}}
+    else if(!L.includes(f)&&before.includes(f))state.marks=state.marks.filter(m=>!(m.kind===k&&m.fnU===u.id));}}
 const fnList=u=>(u&&u.fn||'').split(' · ').filter(Boolean);   // un carro puede cumplir varias funciones a la vez
 const hasFn=(u,f)=>fnList(u).includes(f);
 const unitLog=u=>u.code+': '+(STATUS_LABEL[u.status]||u.status)+(u.fn&&u.status==='trabajando'?' · '+u.fn:'');
@@ -977,7 +991,7 @@ function loadState(){
 }
 function loadSettings(){
   const d=JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-  try{const s=JSON.parse(LS.get(KEY_SET)||'null');if(s){if((s.typesV||1)<d.typesV){delete s.types;s.typesV=d.typesV;}if((s.fnV||1)<d.fnV){delete s.functions;s.fnV=d.fnV;}return Object.assign(d,s);}}catch(e){}
+  try{const s=JSON.parse(LS.get(KEY_SET)||'null');if(s){if((s.typesV||1)<d.typesV){if((s.typesV||1)<4||!Array.isArray(s.types))delete s.types;else for(const t of d.types)if(!s.types.some(x=>x.prefix===t.prefix))s.types.push(t);s.typesV=d.typesV;}if((s.fnV||1)<d.fnV){if((s.fnV||1)<4||!Array.isArray(s.functions))delete s.functions;else{s.functions=s.functions.filter(f=>f!=='Apoyo');d.functions.forEach((f,i)=>{if(!s.functions.includes(f)){const a=d.functions.slice(0,i).reverse().find(x=>s.functions.includes(x));s.functions.splice(a?s.functions.indexOf(a)+1:s.functions.length,0,f);}});}s.fnV=d.fnV;}return Object.assign(d,s);}}catch(e){}
   return d;
 }
 let settings=loadSettings();
@@ -1230,12 +1244,13 @@ function addImages(){
     map.addImage(id,g.getImageData(0,0,64,64),{pixelRatio:2});}
 }
 const EMPTY={type:'FeatureCollection',features:[]};
-const PICK_LAYERS=['zrm-line','zrm-fill','acceso-casing','arrows','ataque-line','trazo-line','abast-line','corte-line','muro-line','fuego-line','colapso-line','humo-line','estructura-line','fuego-tint','humo-fill','estructura-fill','colapso-fill'];
+const PICK_LAYERS=['zrm-line','zrm-fill','acceso-casing','arrows','ataque-line','trazo-line','abast-line','corte-line','muro-line','fuego-line','colapso-line','humo-line','zhumo-line','estructura-line','fuego-tint','humo-fill','zhumo-fill','estructura-fill','colapso-fill'];
 const dimP=v=>['case',['==',['get','dim'],1],+(v*.15).toFixed(3),v];
 function addShapeLayers(){
   map.addSource('shapes',{type:'geojson',data:EMPTY});
   map.addSource('arrows',{type:'geojson',data:EMPTY});
   map.addSource('draft',{type:'geojson',data:EMPTY});
+  map.addSource('zharrow',{type:'geojson',data:EMPTY});
   const K=k=>['==',['get','kind'],k];
   const L=l=>map.addLayer(l);
   const D=v=>dimP(v);
@@ -1243,12 +1258,15 @@ function addShapeLayers(){
   L({id:'zrm-fill',type:'fill',source:'shapes',filter:K('zrm'),paint:{'fill-color':'#ff2a2a','fill-opacity':0.26}});
   L({id:'estructura-fill',type:'fill',source:'shapes',filter:K('estructura'),paint:{'fill-color':'#ffb703','fill-opacity':0.2}});
   L({id:'humo-fill',type:'fill',source:'shapes',filter:K('humo'),paint:{'fill-color':'#3f4652','fill-opacity':D(0.42)}});
+  L({id:'zhumo-fill',type:'fill',source:'shapes',filter:K('zhumo'),paint:{'fill-color':'#7d8590','fill-opacity':0.34}});
+  L({id:'zhumo-arrow',type:'line',source:'zharrow',paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],15,3,19,7],'line-opacity':0.5},layout:{'line-cap':'round','line-join':'round'}});
   L({id:'fuego-tint',type:'fill',source:'shapes',filter:K('fuego'),paint:{'fill-color':'#ff1e1e','fill-opacity':D(0.22)}});
   L({id:'fuego-hatch',type:'fill',source:'shapes',filter:K('fuego'),paint:{'fill-pattern':'hatch','fill-opacity':D(1)}});
   L({id:'poly-casing',type:'line',source:'shapes',filter:['in',['get','kind'],['literal',POLY_KINDS]],paint:{'line-color':'#000','line-width':6.5,'line-opacity':D(0.55)},layout:{'line-join':'round'}});
   L({id:'zrm-line',type:'line',source:'shapes',filter:K('zrm'),paint:{'line-color':'#ff1f1f','line-width':3.5,'line-dasharray':[2.2,1.6]},layout:{'line-join':'round'}});
   L({id:'humo-line',type:'line',source:'shapes',filter:K('humo'),paint:{'line-color':'#c9ced6','line-width':3,'line-dasharray':[1,1.2],'line-opacity':D(1)}});
   L({id:'colapso-line',type:'line',source:'shapes',filter:K('colapso'),paint:{'line-color':'#ffd60a','line-width':3.5,'line-dasharray':[2,1.5],'line-opacity':D(1)}});
+  L({id:'zhumo-line',type:'line',source:'shapes',filter:K('zhumo'),paint:{'line-color':'#ced4da','line-width':3.5},layout:{'line-join':'round'}});
   L({id:'estructura-line',type:'line',source:'shapes',filter:K('estructura'),paint:{'line-color':'#ffffff','line-width':3.5},layout:{'line-join':'round'}});
   L({id:'fuego-line',type:'line',source:'shapes',filter:K('fuego'),paint:{'line-color':'#ff2020','line-width':3.5,'line-opacity':D(1)},layout:{'line-join':'round'}});
   L({id:'trazo-casing',type:'line',source:'shapes',filter:K('trazo'),paint:{'line-color':'#000','line-width':6,'line-opacity':D(0.5)},layout:{'line-cap':'round','line-join':'round'}});
@@ -1308,10 +1326,21 @@ function arrowsGeo(){
     const es=settings.view==='estr'&&s.kind==='ataque',pre=es&&s.pt==='monitor'?'mon':es&&s.pt==='espuma'?'esp':'arrow';
     return {type:'Feature',properties:{id:s.id,kind:'ataque',bearing:azimuth(a,b),icon:pre+'-'+col.slice(1),dim:isDim(s)&&endInSel(s)?1:0},geometry:{type:'Point',coordinates:b}};})};
 }
+/* zona de humo: flecha tenue en su interior hacia donde va el humo (si no se indica, según el viento) */
+function zhDir(x){if(x&&x.hdir!=null)return x.hdir;const w=windShown();return w?(w.dir+180)%360:0;}
+function zhArrowGeo(){const fs=[];
+  for(const x of state.shapes){if(x.kind!=='zhumo'||!x.coords||x.coords.length<3)continue;
+    const c=polyCenter(x.coords),P=localProj(c),pts=x.coords.map(P.to);
+    let a=0;for(let i=0;i<pts.length;i++){const p=pts[i],q=pts[(i+1)%pts.length];a+=p[0]*q[1]-q[0]*p[1];}
+    const r=Math.max(4,Math.min(60,Math.sqrt(Math.abs(a)/2)*0.45)),t=zhDir(x)*Math.PI/180,ux=Math.sin(t),uy=Math.cos(t),h=r*0.45;
+    const tip=[ux*r,uy*r],tail=[-ux*r,-uy*r],L=[tip[0]-h*(ux*.8+uy*.6),tip[1]-h*(uy*.8-ux*.6)],Rr=[tip[0]-h*(ux*.8-uy*.6),tip[1]-h*(uy*.8+ux*.6)];
+    fs.push({type:'Feature',properties:{id:x.id},geometry:{type:'MultiLineString',coordinates:[[tail,tip].map(P.from),[L,tip,Rr].map(P.from)]}});}
+  return {type:'FeatureCollection',features:fs};}
 function pushShapes(){
   if(!mapReady)return;
   map.getSource('shapes').setData(shapesGeo());
   map.getSource('arrows').setData(arrowsGeo());
+  if(map.getSource('zharrow'))map.getSource('zharrow').setData(zhArrowGeo());
   map.setFilter('sel',['==',['get','id'],selected&&selected.type==='shape'?selected.id:'__none']);
 }
 
@@ -1594,15 +1623,16 @@ function zrmClick(ll){
 
 /* ---- menú "Zonas": nodos que salen del botón de la barra lateral ---- */
 const RADIAL={};
-const ZONE_MODES=['poly:estructura','poly:fuego','zrm','poly:colapso','line:muro'];
+const ZONE_MODES=['poly:estructura','poly:fuego','poly:zhumo','zrm','poly:colapso','line:muro'];
 const ZI={
   'poly:estructura':'<svg viewBox="0 0 32 32"><path d="M5 11l10-6 12 5-2.5 14L7 26z" fill="#ffd166" fill-opacity=".55" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/></svg>',
   'poly:fuego':'<svg viewBox="0 0 32 32"><defs><clipPath id="zic"><rect x="5" y="5" width="22" height="22" rx="1.5"/></clipPath></defs><rect x="5" y="5" width="22" height="22" rx="1.5" fill="#ff3b30" fill-opacity=".28"/><g clip-path="url(#zic)" stroke="#e00000" stroke-width="2.2"><path d="M-2 16L16-2M-2 26L26-2M4 32L32 4M14 32L32 14M24 32L32 24"/></g><rect x="5" y="5" width="22" height="22" rx="1.5" fill="none" stroke="#e00000" stroke-width="2.6"/></svg>',
   'poly:colapso':'<svg viewBox="0 0 32 32"><rect x="4" y="4" width="24" height="24" rx="2" fill="#ffd60a" fill-opacity=".35" stroke="#111" stroke-width="2.4" stroke-dasharray="4 3"/><path d="M16 10v8" stroke="#111" stroke-width="3" stroke-linecap="round"/><circle cx="16" cy="22.5" r="1.8" fill="#111"/></svg>',
   'line:muro':'<svg viewBox="0 0 32 32"><path d="M3 24h26" stroke="#111" stroke-width="8" stroke-linecap="round"/><path d="M3 24h26" stroke="#ffd60a" stroke-width="5" stroke-linecap="butt"/><path d="M6 24h3M13 24h3M20 24h3" stroke="#111" stroke-width="5"/><path d="M8 20V9l5-3 5 3v11M18 20v-7l5-3 5 3v7" fill="none" stroke="#111" stroke-width="2" stroke-linejoin="round"/></svg>',
+  'poly:zhumo':'<svg viewBox="0 0 32 32"><path d="M4 10l11-6 13 6-3 15-17 3z" fill="#7d8590" fill-opacity=".45" stroke="#111" stroke-width="2.4" stroke-linejoin="round"/><path d="M10 20l11-8M16 11.5l5 .5-1.5 4.8" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/></svg>',
   'zrm':'<svg viewBox="0 0 32 32"><rect x="9" y="3" width="14" height="9" fill="#dee2e6" stroke="#111" stroke-width="1.8"/><path d="M9 12h14l7 15H2z" fill="#ff2a2a" fill-opacity=".3" stroke="#e00000" stroke-width="2.2" stroke-dasharray="3 2" stroke-linejoin="round"/><text x="16" y="23.5" text-anchor="middle" font-family="Arial,sans-serif" font-weight="900" font-size="8" fill="#e00000">ZRM</text></svg>'};
 RADIAL.zonas={btn:'#btnZonas',icons:null,items:null};
-const ZN=[['poly:estructura','Estructura','Estructura / manzana afectada (E)'],['poly:fuego','Área fuego','Área con fuego, achurada (F)'],['zrm','ZRM','ZRM: zona de resguardo de material mayor. Riesgo de colapso: nadie en la proyección de escombros (R)'],['poly:colapso','Colapso','Zona de colapso / peligro (C)'],['line:muro','Muro riesgo','Muro con riesgo de colapso: dibújalo sobre el muro (M)']];
+const ZN=[['poly:estructura','Estructura','Estructura / manzana afectada (E)'],['poly:fuego','Área fuego','Área con fuego, achurada (F)'],['poly:zhumo','Humo','Zona de humo: área cubierta por el humo, con flecha de su dirección'],['zrm','ZRM','ZRM: zona de resguardo de material mayor. Riesgo de colapso: nadie en la proyección de escombros (R)'],['poly:colapso','Colapso','Zona de colapso / peligro (C)'],['line:muro','Muro riesgo','Muro con riesgo de colapso: dibújalo sobre el muro (M)']];
 RADIAL.zonas.icons=ZI;RADIAL.zonas.items=ZN;
 /* Equipos (escala Estructura): agua, RIT, ventiladores, escalas, búsqueda y rescate, remoción */
 const EQ_SVG={
@@ -1828,7 +1858,7 @@ function syncMarks(){
   for(const [id,r] of mkMarks)if(!seen.has(id)){r.m.remove();mkMarks.delete(id);}
   syncSummaries();
 }
-const ZONE_C={fuego:'#ff3b30',humo:'#aab1bc',colapso:'#ffd60a'};
+const ZONE_C={fuego:'#ff3b30',humo:'#aab1bc',zhumo:'#ced4da',colapso:'#ffd60a'};
 /* Dónde va el rótulo de una figura, en pantalla (P: lngLat → [x,y]).
    Estructura: encima del borde superior (como el nombre en un plano).
    Zonas (fuego, humo, colapso): en su esquina superior izquierda, por dentro.
@@ -1985,6 +2015,7 @@ const isDrawing=()=>mode.startsWith('poly:')||mode.startsWith('line:');
 const sideHint=()=>'Clic en el mapa para ubicar el lado <b>'+'ABCD'[sideIdx]+'</b>';
 const HINTS={
   'poly:estructura':'<b>Estructura:</b> clic en cada esquina · doble clic o clic en el primer punto para cerrar',
+  'poly:zhumo':'<b>Zona de humo:</b> clic en cada esquina · doble clic o clic en el primer punto para cerrar. La flecha sigue al viento; cámbiala en su panel',
   'poly:fuego':'<b>Área con fuego:</b> clic en cada esquina · doble clic o clic en el primer punto para cerrar',
   'poly:colapso':'<b>Zona de colapso:</b> clic en cada esquina · doble clic o clic en el primer punto para cerrar',
   'poly:humo':'<b>Zona con humo:</b> clic en cada esquina · doble clic o clic en el primer punto para cerrar',
@@ -2251,7 +2282,7 @@ function renderPanel(){
   }else{
     const s=o;const poly=POLY_KINDS.includes(s.kind);
     h=`<div class="pn-h"><span class="ttl">${esc(SHAPE_LABEL[s.kind]||'Forma')}</span><button class="x" data-act="close">✕</button></div><div class="pn-b">
-      <label class="l">Rótulo</label><input id="pnLabel" type="text" value="${esc(s.label||'')}" placeholder="${({ataque:'ej: 52 mm · B-1 (carro o compañía)',abast:'ej: 75 mm · grifo → Z-3 → B-1',corte:'ej: cortada por Carabineros',muro:'ej: muro lado C · 2 pisos',humo:'ej: humo denso piso 2'})[s.kind]||'ej: Casa 2 pisos · bodega'}">`;
+      <label class="l">Rótulo</label><input id="pnLabel" type="text" value="${esc(s.label||'')}" placeholder="${({ataque:'ej: 52 mm · B-1 (carro o compañía)',abast:'ej: 75 mm · grifo → Z-3 → B-1',corte:'ej: cortada por Carabineros',muro:'ej: muro lado C · 2 pisos',humo:'ej: humo denso piso 2',zhumo:'ej: humo negro denso'})[s.kind]||'ej: Casa 2 pisos · bodega'}">`;
     if(s.kind==='ataque'||s.kind==='abast'){const cur=((s.label||'').match(/\b\d{2,3}\s?mm\b/)||[''])[0].replace(/\s?mm/,' mm');
       h+=`<label class="l">Diámetro</label><div class="seg">${(s.kind==='abast'?ABAST_MM:ATAQUE_MM).map(q=>`<button data-act="quick" data-v="${esc(q)}" class="${q===cur?'on':''}">${esc(q)}</button>`).join('')}</div>`;}
     if(s.kind==='ataque'){
@@ -2263,6 +2294,8 @@ function renderPanel(){
     if(isHose(s)){const c=TR&&TR.byShape.get(s.id);
       h+=`<label class="l">Conexiones</label><div class="conn">${esc(routeOf(s,true))}</div>`+(c?`<div class="meta"><span class="sw" style="background:${c.color}"></span> Tren ${c.n} · ${esc(trenSummary(c).src)}${c.units.length?' · '+c.units.map(u=>esc(u.code)).join(', '):''}</div>`:'')+
         `<div class="meta">Para conectar: <b>Editar puntos</b> y arrastra la punta sobre el carro, grifo, PAP/PAS o la punta de otra manguera.</div>`;}
+    if(s.kind==='zhumo'){const d=s.hdir==null?'':String(Math.round(s.hdir/45)*45%360),AR='↑↗→↘↓↙←↖';
+      h+=`<label class="l">Dirección del humo (hacia dónde va)</label>${segBtns('hdir',[['','Según viento'],...[0,45,90,135,180,225,270,315].map((a,i)=>[String(a),AR[i]+' '+dirName(a)])],d)}`;}
     if(FLOOR_SHAPES.has(s.kind))h+=floorField(s);
     if(s.kind==='zrm'){zrmFix(s);h+=`<label class="l">Altura de la fachada</label><div class="cnt"><button data-act="zrmh" data-v="-1">−</button><b>${s.h} m</b><button data-act="zrmh" data-v="1">+</button></div>
       <div class="meta">Zona de resguardo: <b>${fmtM(s.h*1.5)} m</b> hacia afuera (1,5 × altura) y 45° hacia los costados. El material mayor y sus estabilizadores quedan fuera de la ZRM (ODD 093/2021, POE PMMA).</div>
@@ -2281,9 +2314,9 @@ function onPanelClick(ev){
   if(act==='close'){select(null);return;}
   if(!o)return;
   switch(act){
-    case 'status':o.status=v;if(v==='lugar')o.fn='';commit();break;   // "sin función" deja el carro sin función asignada
+    case 'status':{const before=fnList(o);o.status=v;if(v==='lugar'){o.fn='';syncFnMarks(o,before);}commit();break;}   // "sin función" deja el carro sin función asignada
     case 'fnother':case 'fn':{let val=v;if(act==='fnother'){val=($('#pnFnOther').value||'').trim().replace(/\s*·\s*/g,' ');if(!val)break;const k=settings.functions.find(f=>f.toLowerCase()===val.toLowerCase());if(k)val=k;}   /* "Otra función": se suma como una más */
-      let w=val;if(w){const L=fnList(o);const ord=f=>{const i=settings.functions.indexOf(f);return i<0?99:i;};w=(L.includes(val)&&act==='fn'?L.filter(f=>f!==val):L.includes(val)?L:[...L,val]).sort((a,b)=>ord(a)-ord(b)).join(' · ');}o.fn=w;if(w&&o.status==='lugar')o.status='trabajando';if(!w&&(o.status==='trabajando'||o.status==='nocumple'))o.status='lugar';commit();break;}
+      const before=fnList(o);let w=val;if(w){const L=fnList(o);const ord=f=>{const i=settings.functions.indexOf(f);return i<0?99:i;};w=(L.includes(val)&&act==='fn'?L.filter(f=>f!==val):L.includes(val)?L:[...L,val]).sort((a,b)=>ord(a)-ord(b)).join(' · ');}o.fn=w;if(w&&o.status==='lugar')o.status='trabajando';if(!w&&(o.status==='trabajando'||o.status==='nocumple'))o.status='lugar';syncFnMarks(o,before);commit();break;}
     case 'unplace':o.pos=null;selected=null;commit();break;
     case 'placeMode':setMode('place:'+o.id);break;
     case 'delete':deleteSelected();break;
@@ -2294,6 +2327,7 @@ function onPanelClick(ev){
     case 'prot':o.rot=+v;commit();break;
     case 'vn':o.n=Math.max(1,(o.n||1)+(+v));commit();break;
     case 'vstate':o.vstate=v;commit();break;
+    case 'hdir':if(v==='')delete o.hdir;else o.hdir=+v;commit();break;
     case 'fstate':if(v==='extinto')o.fstate=v;else delete o.fstate;commit();break;
     case 'hstate':if(v==='ventilado')o.hstate=v;else delete o.hstate;commit();break;
     case 'mstate':if(v==='resuelto')o.mstate=v;else delete o.mstate;commit();break;
@@ -2791,7 +2825,7 @@ async function openExport(){
    parte "#" del enlace, que el navegador nunca envía al servidor.
    ========================================================= */
 const ST_KEYS=['lugar','trabajando','nocumple','retirandose','retirado'];
-const SH_KEYS=['estructura','fuego','colapso','ataque','trazo','humo','abast','corte','muro','zrm','acceso'];
+const SH_KEYS=['estructura','fuego','colapso','ataque','trazo','humo','abast','corte','muro','zrm','acceso','zhumo'];
 const b64u={enc:u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');},
   dec:t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const b=atob(t);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}};
 async function zip(u8,mode){const cs=mode==='c'?new CompressionStream('deflate-raw'):new DecompressionStream('deflate-raw');const r=new Response(new Blob([u8]).stream().pipeThrough(cs));return new Uint8Array(await r.arrayBuffer());}
@@ -2803,7 +2837,7 @@ async function packState(){
   const o={v:1,t:state.title||'',a:state.address||'',s:state.startedAt,x:Date.now(),r:r0,b:map?Math.round(map.getBearing()):0,
     u:state.units.filter(u=>u.status!=='retirado').map(u=>{const a=[u.code,ST_KEYS.indexOf(u.status),u.fn||'',u.side||'',u.note||'',u.wave||''];if(u.pos)a.push(...P(u.pos));return a;}),
     m:state.marks.map(m=>{const a=[m.kind,...P(m.pos),m.kind==='lado'?m.letter:(m.text||'')];const x={};if(m.seco)x.s=1;if(m.ptype)x.t=m.ptype;if(m.rot)x.r=m.rot;if(m.n>1)x.n=m.n;if(m.vstate==='rescatada')x.v=1;if(m.piso)x.f=m.piso;if(m.vt)x.w=m.vt;if(m.mstate==='resuelto')x.q=1;if((m.kind==='fuego'&&m.fstate==='extinto')||(m.kind==='humo'&&m.hstate==='ventilado'))x.e=1;if(m.dtype)x.d=m.dtype;if(m.auto)x.a=1;if(Object.keys(x).length)a.push(x);return a;}),
-    g:state.shapes.filter(s=>s.coords&&s.coords.length>=2).map(s=>[SH_KEYS.indexOf(s.kind),s.kind==='ataque'?Math.max(0,LINE_COLORS.indexOf(s.color||LINE_COLORS[0]))+10*(s.pt==='monitor'?1:s.pt==='espuma'?2:0):s.kind==='acceso'?Math.max(0,Object.keys(ACC_T).indexOf(s.at||'mano')):(s.kind==='estructura'&&s.front!=null?s.front+1:0),s.label||'',...flat(s.coords)]),
+    g:state.shapes.filter(s=>s.coords&&s.coords.length>=2).map(s=>[SH_KEYS.indexOf(s.kind),s.kind==='ataque'?Math.max(0,LINE_COLORS.indexOf(s.color||LINE_COLORS[0]))+10*(s.pt==='monitor'?1:s.pt==='espuma'?2:0):s.kind==='acceso'?Math.max(0,Object.keys(ACC_T).indexOf(s.at||'mano')):(s.kind==='estructura'&&s.front!=null?s.front+1:s.kind==='zhumo'&&s.hdir!=null?Math.round(s.hdir)+1:0),s.label||'',...flat(s.coords)]),
     e:state.shapes.filter(s=>s.coords&&s.coords.length>=2).map((s,i)=>[i,s.piso||'',+s.pisos||0,+s.subt||0]).filter(a=>a[1]||a[2]||a[3]),
     y:settings.types.map(t=>[t.prefix,t.color.replace('#','')])};
   {const ui=new Map(state.units.filter(u=>u.status!=='retirado').map((u,i)=>[u.id,i])),mi=new Map(state.marks.map((m,i)=>[m.id,i]));const k=[];
@@ -2818,7 +2852,7 @@ async function unpackState(txt){
   st.marks=o.m.map((a,i)=>{const m={id:'m'+i,kind:a[0],pos:L(a[1],a[2]),text:''};if(a[0]==='lado')m.letter=a[3];else m.text=a[3];
     const x=a[4]||{};if(x.d)m.dtype=x.d;if(x.a)m.auto=true;if(x.s)m.seco=true;if(x.t)m.ptype=x.t;if(x.r)m.rot=x.r;if(x.f)m.piso=x.f;if(x.w)m.vt=x.w;if(x.q)m.mstate='resuelto';if(x.e){if(m.kind==='fuego')m.fstate='extinto';if(m.kind==='humo')m.hstate='ventilado';}if(m.kind==='victima'){m.n=x.n||1;m.vstate=x.v?'rescatada':'confirmada';}return m;});
   st.shapes=o.g.map((a,i)=>{const cs=[];let x=0,y=0;for(let k=3;k<a.length;k+=2){x+=a[k];y+=a[k+1];cs.push(L(x,y));}
-    const s={id:'s'+i,kind:SH_KEYS[a[0]]||'trazo',coords:cs,label:a[2]};if(s.kind==='acceso')s.at=Object.keys(ACC_T)[a[1]]||'mano';if(s.kind==='ataque'){s.color=LINE_COLORS[a[1]%10]||LINE_COLORS[0];const q=Math.floor(a[1]/10);if(q===1)s.pt='monitor';if(q===2)s.pt='espuma';}
+    const s={id:'s'+i,kind:SH_KEYS[a[0]]||'trazo',coords:cs,label:a[2]};if(s.kind==='acceso')s.at=Object.keys(ACC_T)[a[1]]||'mano';if(s.kind==='zhumo'&&a[1]>0)s.hdir=a[1]-1;if(s.kind==='ataque'){s.color=LINE_COLORS[a[1]%10]||LINE_COLORS[0];const q=Math.floor(a[1]/10);if(q===1)s.pt='monitor';if(q===2)s.pt='espuma';}
     if(s.kind==='estructura'&&a[1]>0&&a[1]-1<cs.length){s.front=a[1]-1;s.azA=computeSides(cs,s.front).azA;}return s;});
   for(const [i,f,n,b] of o.e||[]){const x=st.shapes[i];if(!x)continue;if(f)x.piso=f;if(n)x.pisos=n;if(b)x.subt=b;}
   for(const [si,vi,t,j] of o.k||[]){const x=st.shapes[si];if(!x)continue;x.att=x.att||{};x.att[vi]={t:t?'m':'u',id:(t?'m':'u')+j};}
