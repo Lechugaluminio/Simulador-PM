@@ -750,6 +750,7 @@ const INCH_RE=/(^|[^\d])(1\s?½|1\s1\/2|1\s?¾|1\s3\/4|2\s?½|2\s1\/2|1|2|3|4)\s
 const INCH_MM={'1':'25','1½':'38','11/2':'38','1¾':'45','13/4':'45','2':'52','2½':'70','21/2':'70','3':'75','4':'110'};
 function toMM(t){if(typeof t!=='string')return t;return t.replace(INCH_RE,(all,p1,a,p2,b)=>{const k=(a||b).replace(/\s/g,'');const mm=INCH_MM[k];return mm?(p1!=null?p1:p2||'')+mm+' mm':all;});}
 function normState(st){if(!st)return st;
+  for(const u of st.units||[])if(u.fn)u.fn=u.fn.replace(/Búsqueda y rescate/g,'ByR');
   // 1) pulgadas → mm
   for(const m of st.marks||[]){if(m.ptype)m.ptype=toMM(m.ptype);if(m.kind==='piton'&&m.text)m.text=toMM(m.text);}
   for(const x of st.shapes||[])if(x.label&&['ataque','abast','trazo'].includes(x.kind))x.label=toMM(x.label);
@@ -872,7 +873,7 @@ const DEFAULT_SETTINGS={
     {prefix:'X',name:'Telecomunicaciones, logística e investigación de incendios',color:'#64748b'},
     {prefix:'S',name:'Ambulancia',color:'#f8fafc'}
   ],
-  fnV:2,functions:['Ataque','Corte de propagación','Abastecimiento','Búsqueda y rescate','Ventilación','Acceso','Escalas / altura','Iluminación','Puesto de aire','RIT','Apoyo','Hazmat']
+  fnV:3,functions:['Ataque','Corte de propagación','Abastecimiento','ByR','Ventilación','Acceso','Escalas / altura','Iluminación','Puesto de aire','RIT','Apoyo','Hazmat']
 };
 const FLAME_SVG='<svg viewBox="0 0 24 24"><path d="M12 1.8c.9 3.7 5.8 5.9 5.8 11.4A5.8 5.8 0 0 1 12 19a5.8 5.8 0 0 1-5.8-5.8c0-2.7 1.7-4 2-6.1 1.3 1 2 2.5 2 4 1.5-1.7 2.4-5.1 1.8-9.3z" fill="#ff3b1f" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 19c-1.9 0-3.1-1.3-3.1-3.1 0-2 1.7-2.7 2.2-4.4 1.5 1.1 4 2.4 4 4.6 0 1.7-1.3 2.9-3.1 2.9z" fill="#ffd166"/></svg>';
 
@@ -907,6 +908,10 @@ function shapeLog(x){const l=x.label?' · '+x.label:'';
     case 'ataque':{const rt=routeOf(x);return ['Línea de ataque'+l+fT(x)+(x.pt?' · pitón '+x.pt:'')+(rt?' · desde '+rt:''),'esc'];}case 'abast':{const rt=routeOf(x);return ['Línea de abastecimiento'+l+(rt?' · '+rt:''),'esc'];}
     case 'zrm':return ['ZRM (resguardo de material mayor)'+(x.h?' · fachada '+x.h+' m, zona '+fmtM(x.h*1.5)+' m':'')+l,'crit'];
     case 'corte':return ['Calle cortada'+l,'esc'];case 'humo':return ['Humo'+fT(x)+l,'esc'];default:return null;}}
+/* funciones que solo se ofrecen a ciertos tipos de carro (las demás, a todos) */
+const FN_ONLY={'Puesto de aire':['H','RH'],'RIT':['R','RH'],'Corte de propagación':['B','BX','Q','BM','M'],'Hazmat':['H'],'Abastecimiento':['Z','B','BX','BT'],'Escalas / altura':['Q','BM','M'],'Acceso':['Q','M','BM']};
+const unitPrefix=u=>(String(u&&u.code||'').toUpperCase().match(/^[A-Z]+/)||[''])[0];
+const fnFor=u=>settings.functions.filter(f=>!FN_ONLY[f]||FN_ONLY[f].includes(unitPrefix(u)));
 const fnList=u=>(u&&u.fn||'').split(' · ').filter(Boolean);   // un carro puede cumplir varias funciones a la vez
 const hasFn=(u,f)=>fnList(u).includes(f);
 const unitLog=u=>u.code+': '+(STATUS_LABEL[u.status]||u.status)+(u.fn&&u.status==='trabajando'?' · '+u.fn:'');
@@ -2201,7 +2206,8 @@ function renderPanel(){
     h=`<div class="pn-h"><input id="pnCode" type="text" value="${esc(u.code)}" title="Código del carro"><span class="ttl" style="font-size:15px;color:var(--muted)">${esc(t.name)}</span><button class="x" data-act="close" title="Cerrar (Esc)">✕</button></div><div class="pn-b">
 
       <label class="l">Estado</label>${segBtns('status',[['lugar','✕ Sin función'],['trabajando','Trabajando'],['nocumple','✕ No puede cumplir'],['retirandose','◯ Retirándose'],['retirado','Retirado']],u.status)}
-      <label class="l">Función <span style="text-transform:none;letter-spacing:0;font-weight:500">(puede tener varias)</span></label><div class="seg">${[['','Sin función'],...settings.functions.map(f=>[f,f])].map(([v,l])=>`<button data-act="fn" data-v="${esc(v)}" class="${v?(hasFn(u,v)?'on':''):(fnList(u).length?'':'on')}">${esc(l)}</button>`).join('')}</div>
+      <label class="l">Función <span style="text-transform:none;letter-spacing:0;font-weight:500">(puede tener varias)</span></label><div class="seg">${[['','Sin función'],...[...fnFor(u),...fnList(u).filter(f=>!fnFor(u).includes(f))].map(f=>[f,f])].map(([v,l])=>`<button data-act="fn" data-v="${esc(v)}" class="${v?(hasFn(u,v)?'on':''):(fnList(u).length?'':'on')}">${esc(l)}</button>`).join('')}</div>
+      <div style="display:flex;gap:6px;margin-top:6px"><input id="pnFnOther" type="text" placeholder="Otra función (escribe y Enter)" style="flex:1"><button data-act="fnother">Agregar</button></div>
       <label class="l">Nota (se muestra bajo el carro)</label><input id="pnNote" type="text" value="${esc(u.note)}" placeholder="ej: piso 2 · línea 70 mm · techo">
       ${(()=>{const c=TR&&TR.byUnit.get(u.id);return c?`<div class="meta"><span class="sw" style="background:${c.color}"></span> <b>Tren ${c.n}</b> · ${esc(trenSummary(c).src)}${c.units.length>1?' · con '+c.units.filter(x=>x.id!==u.id).map(x=>esc(x.code)).join(', '):''}</div>`:'';})()}
       <div class="meta">${u.arrivedAt?'Ubicado en escena: <b>'+hhmm(u.arrivedAt)+'</b>':'Aún no ubicado en el mapa'} · agregado ${hhmm(u.addedAt)}</div>
@@ -2272,7 +2278,8 @@ function onPanelClick(ev){
   if(!o)return;
   switch(act){
     case 'status':o.status=v;if(v==='lugar')o.fn='';commit();break;   // "sin función" deja el carro sin función asignada
-    case 'fn':{let w=v;if(w){const L=fnList(o);w=(L.includes(v)?L.filter(f=>f!==v):[...L,v]).sort((a,b)=>settings.functions.indexOf(a)-settings.functions.indexOf(b)).join(' · ');}o.fn=w;if(w&&o.status==='lugar')o.status='trabajando';if(!w&&(o.status==='trabajando'||o.status==='nocumple'))o.status='lugar';commit();break;}
+    case 'fnother':case 'fn':{let val=v;if(act==='fnother'){val=($('#pnFnOther').value||'').trim().replace(/\s*·\s*/g,' ');if(!val)break;}   /* "Otra función": se suma como una más */
+      let w=val;if(w){const L=fnList(o);const ord=f=>{const i=settings.functions.indexOf(f);return i<0?99:i;};w=(L.includes(val)&&act==='fn'?L.filter(f=>f!==val):L.includes(val)?L:[...L,val]).sort((a,b)=>ord(a)-ord(b)).join(' · ');}o.fn=w;if(w&&o.status==='lugar')o.status='trabajando';if(!w&&(o.status==='trabajando'||o.status==='nocumple'))o.status='lugar';commit();break;}
     case 'unplace':o.pos=null;selected=null;commit();break;
     case 'placeMode':setMode('place:'+o.id);break;
     case 'delete':deleteSelected();break;
@@ -3295,6 +3302,7 @@ function bindUI(){
   window.addEventListener('pointermove',onPointerMove);
   window.addEventListener('pointerup',onPointerUp);
   $('#panel').addEventListener('click',onPanelClick);
+  $('#panel').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='pnFnOther'){e.preventDefault();const b=$('#panel [data-act=fnother]');if(b)b.click();}});
   $('#hint').addEventListener('click',onHintClick);
   $('#panel').addEventListener('input',onPanelInput);
   $('#panel').addEventListener('change',onPanelChange);
