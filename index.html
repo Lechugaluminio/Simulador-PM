@@ -529,6 +529,9 @@ body.present #exitPresent{display:inline-flex!important}
 #wind .ws small{font-size:13px;font-weight:700}
 #wind .wd{font-size:13px;font-weight:700;color:var(--muted);line-height:1.2}
 #wind .wh{font-size:12px;font-weight:800;color:var(--ink);margin-top:2px}
+/* Compartir: en el computador no aparece "Pasar al computador" y en el teléfono no aparece "Recibir desde un teléfono" */
+@media (min-width:901px){#shareMenu [data-share=qrsend]{display:none}}
+@media (max-width:900px){#shareMenu [data-share=qrrecv]{display:none}}
 @media (max-width:900px){#wind{right:8px;bottom:134px;transform:scale(.68);transform-origin:bottom right;min-width:0}}
 #wind .wsrc{font-family:var(--fb);font-size:10px;color:var(--muted);margin-top:2px}
 #wind.obs .wsrc{color:#0b84d8;font-weight:700}
