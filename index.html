@@ -1028,7 +1028,7 @@ const isCompact=()=>window.matchMedia('(max-width:900px)').matches;
 function saveFork(){LS.set(KEY_FORK,JSON.stringify({fid:forkFid,at:forkAt,base:forkBase,state,view:forkView,types:settings.types}));}
 function saveSettings(){LS.set(KEY_SET,JSON.stringify(settings));}
 function commit(opts){
-  syncAtt();
+  syncAtt();try{refreshSides();}catch(e){console.warn('lados',e);}
   let s=JSON.stringify(state);
   const sk=skipLog;skipLog=false;
   if(s!==lastSaved){if(!sk)try{logDiff(JSON.parse(lastSaved),state);s=JSON.stringify(state);}catch(e){console.warn('bitácora',e);}
@@ -1111,19 +1111,24 @@ function alongLine(coords,frac){
 }
 function polyCenter(coords){const P=localProj(coords[0]);return P.from(centroidXY(coords.map(P.to)));}
 function distPtSeg(p,a,b){const dx=b.x-a.x,dy=b.y-a.y;const L=dx*dx+dy*dy;let t=L?((p.x-a.x)*dx+(p.y-a.y)*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p.x-(a.x+t*dx),p.y-(a.y+t*dy));}
-/* Lados A-D: A = borde elegido como frente; B, C, D siguen en sentido horario visto desde arriba */
-function computeSides(coords,frontIdx){
-  const P=localProj(coords[0]);const X=coords.map(P.to);const cen=centroidXY(X);
+/* Lados A-D: A = borde elegido como frente; B, C, D siguen en sentido horario visto desde arriba.
+   rings: polígonos de todas las estructuras contiguas (la zona de trabajo comparte los lados) */
+function computeSides(coords,frontIdx,rings){
+  const P=localProj(coords[0]);const X=coords.map(P.to);const RS=(rings&&rings.length?rings:[coords]).map(r=>r.map(P.to));
+  // centro de la zona: centroide ponderado por superficie de todas las estructuras
+  let ax=0,ay=0,aw=0;for(const r of RS){let a=0;for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length];a+=p[0]*q[1]-q[0]*p[1];}a=Math.abs(a/2)||1e-6;const c=centroidXY(r);ax+=c[0]*a;ay+=c[1]*a;aw+=a;}
+  const cen=[ax/aw,ay/aw],own=centroidXY(X);
   const edges=X.map((p,i)=>{const q=X[(i+1)%X.length];const mid=[(p[0]+q[0])/2,(p[1]+q[1])/2];
     let n=[q[1]-p[1],-(q[0]-p[0])];const len=Math.hypot(n[0],n[1])||1;n=[n[0]/len,n[1]/len];
-    if((mid[0]-cen[0])*n[0]+(mid[1]-cen[1])*n[1]<0)n=[-n[0],-n[1]];return {i,mid,n,len};});
+    if((mid[0]-own[0])*n[0]+(mid[1]-own[1])*n[1]<0)n=[-n[0],-n[1]];return {i,mid,n,len};});
   const azA=azOf(edges[frontIdx].n);
-  const R=Math.max(...X.map(p=>Math.hypot(p[0]-cen[0],p[1]-cen[1])));
+  const R=Math.max(...RS.flat().map(p=>Math.hypot(p[0]-cen[0],p[1]-cen[1])));
   const off=Math.max(5,Math.min(14,R*0.18));
+  const inAny=q=>RS.some(r=>inRing(q,r));
   /* las letras se proyectan desde el centro en sentido horario (A, B, C, D cada 90°), empezando por el frente:
      cada una va donde ese rayo toca el perímetro, un poco hacia adentro; si no cabe, afuera */
-  const fm=edges[frontIdx].mid,a0=azOf([fm[0]-cen[0],fm[1]-cen[1]]);
-  const hits=(o,d)=>{const ts=[];for(let i=0;i<X.length;i++){const p=X[i],q=X[(i+1)%X.length],e=[q[0]-p[0],q[1]-p[1]];
+  const fm=edges[frontIdx].mid,a0=RS.length>1?azA:azOf([fm[0]-cen[0],fm[1]-cen[1]]);
+  const hits=(o,d)=>{const ts=[];for(const r of RS)for(let i=0;i<r.length;i++){const p=r[i],q=r[(i+1)%r.length],e=[q[0]-p[0],q[1]-p[1]];
     const den=d[0]*e[1]-d[1]*e[0];if(Math.abs(den)<1e-9)continue;const w=[p[0]-o[0],p[1]-o[1]];const t=(w[0]*e[1]-w[1]*e[0])/den,u=(w[0]*d[1]-w[1]*d[0])/den;
     if(t>1e-6&&u>=-1e-9&&u<=1+1e-9)ts.push(t);}return ts.sort((a,b)=>a-b);};
   const pos={};
@@ -1131,18 +1136,52 @@ function computeSides(coords,frontIdx){
     // si el rayo justo no cruza el edificio (formas en L o en U), se prueba girándolo de a poco
     for(const dd of [0,8,-8,16,-16,25,-25,35,-35]){const a=(a0+90*k+dd)*Math.PI/180,d=[Math.sin(a),Math.cos(a)],at=t=>[cen[0]+d[0]*t,cen[1]+d[1]*t];
       const ts=[0,...hits(cen,d)];if(!out)out=at((ts[ts.length-1]||R)+off);
-      // tramos del rayo que quedan dentro del edificio; la letra va en el más lejano, junto a su borde exterior
-      const segs=[];for(let i=0;i+1<ts.length;i++)if(ts[i+1]-ts[i]>=3&&inRing(at((ts[i]+ts[i+1])/2),X))segs.push([ts[i],ts[i+1]]);
+      // tramos del rayo que quedan dentro de alguna estructura; la letra va en el más lejano, junto a su borde exterior
+      const segs=[];for(let i=0;i+1<ts.length;i++)if(ts[i+1]-ts[i]>=3&&inAny(at((ts[i]+ts[i+1])/2)))segs.push([ts[i],ts[i+1]]);
       const sg=segs[segs.length-1];
       if(sg){const f=Math.min(9,Math.max(1.5,(sg[1]-sg[0])*.32));p=at(sg[1]-f);break;}}
     if(!p)p=out;
     pos[L]=P.from(p);});
   return {azA,pos};
 }
+/* estructuras contiguas: se tocan, se cruzan o quedan a menos de 2 m (ej: las casas de una manzana) */
+function structClusters(st){
+  const S=((st||state).shapes||[]).filter(x=>x.kind==='estructura'&&x.coords&&x.coords.length>=3);if(!S.length)return [];
+  const P=localProj(S[0].coords[0]),X=S.map(s=>s.coords.map(P.to));
+  const bb=X.map(r=>[Math.min(...r.map(p=>p[0])),Math.min(...r.map(p=>p[1])),Math.max(...r.map(p=>p[0])),Math.max(...r.map(p=>p[1]))]);
+  const dPS=(p,a,b)=>{const dx=b[0]-a[0],dy=b[1]-a[1],L=dx*dx+dy*dy;let t=L?((p[0]-a[0])*dx+(p[1]-a[1])*dy)/L:0;t=Math.max(0,Math.min(1,t));return Math.hypot(p[0]-a[0]-t*dx,p[1]-a[1]-t*dy);};
+  const near=(A,B)=>{for(const p of A){if(inRing(p,B))return true;for(let k=0;k<B.length;k++)if(dPS(p,B[k],B[(k+1)%B.length])<2)return true;}return false;};
+  const par=S.map((_,i)=>i),f=i=>par[i]===i?i:(par[i]=f(par[i]));
+  for(let i=0;i<S.length;i++)for(let j=i+1;j<S.length;j++){const a=bb[i],b=bb[j];if(a[0]>b[2]+2||b[0]>a[2]+2||a[1]>b[3]+2||b[1]>a[3]+2)continue;if(f(i)!==f(j)&&(near(X[i],X[j])||near(X[j],X[i])))par[f(i)]=f(j);}
+  const g=new Map();S.forEach((s,i)=>{const r=f(i);if(!g.has(r))g.set(r,[]);g.get(r).push(s);});return [...g.values()];
+}
+const clusterOf=(s,st)=>structClusters(st).find(g=>g.includes(s))||[s];
+/* lados de cada zona de estructuras contiguas: uno solo por zona, puesto por la estructura donde se eligió el frente.
+   Solo se recalculan si cambia la forma de la zona o el frente (así no se pierde una letra movida a mano) */
+function refreshSides(st){st=st||state;const keep=new Set();
+  for(const g of structClusters(st)){
+    let F=g.filter(s=>s.front!=null&&s.front<s.coords.length).sort((a,b)=>(b.frontAt||0)-(a.frontAt||0));
+    // si se borró la estructura que tenía el frente (o la zona se separó), otra de la zona lo hereda: el borde que mira más hacia el lado A que había
+    if(!F.length){const h=g.find(s=>s.azA!=null);if(h){const P=localProj(h.coords[0]),X=h.coords.map(P.to),o=centroidXY(X);let bi=0,bd=999;
+      X.forEach((p,i)=>{const q=X[(i+1)%X.length],m=[(p[0]+q[0])/2,(p[1]+q[1])/2];let n=[q[1]-p[1],-(q[0]-p[0])];if((m[0]-o[0])*n[0]+(m[1]-o[1])*n[1]<0)n=[-n[0],-n[1]];const d=Math.abs(((azOf(n)-h.azA+540)%360)-180);if(d<bd){bd=d;bi=i;}});
+      h.front=bi;h.frontAt=Date.now();delete h.sideSig;F=[h];}}
+    const f=F[0];
+    for(const s of F.slice(1)){delete s.front;delete s.frontAt;delete s.sideSig;}
+    if(!f){for(const s of g)delete s.azA;continue;}
+    keep.add(f.id);
+    const sig=f.front+'|'+g.map(s=>s.id+':'+s.coords.map(c=>c[0].toFixed(6)+','+c[1].toFixed(6)).join(';')).sort().join('/');
+    if(f.sideSig===sig&&g.every(s=>s.azA!=null))continue;
+    const r=computeSides(f.coords,f.front,g.length>1?g.map(s=>s.coords):null);
+    for(const s of g)s.azA=r.azA;
+    if(f.sideSig!==sig){st.marks=st.marks.filter(m=>!(m.kind==='lado'&&m.shapeId===f.id));'ABCD'.split('').forEach(L=>st.marks.push({id:uid(),kind:'lado',letter:L,pos:r.pos[L],shapeId:f.id}));f.sideSig=sig;}
+  }
+  st.marks=st.marks.filter(m=>m.kind!=='lado'||!m.shapeId||keep.has(m.shapeId));
+}
 function applyFront(s,idx){
-  s.front=idx;const r=computeSides(s.coords,idx);s.azA=r.azA;
-  state.marks=state.marks.filter(m=>m.kind!=='lado');
-  'ABCD'.split('').forEach(L=>state.marks.push({id:uid(),kind:'lado',letter:L,pos:r.pos[L],shapeId:s.id}));
+  for(const x of clusterOf(s))if(x!==s){delete x.front;delete x.frontAt;delete x.sideSig;}
+  s.front=idx;s.frontAt=Date.now();delete s.sideSig;
+  state.marks=state.marks.filter(m=>!(m.kind==='lado'&&!m.shapeId));   // las letras puestas a mano se reemplazan
+  refreshSides();
 }
 
 /* =========================================================
@@ -1271,7 +1310,7 @@ function addShapeLayers(){
   const D=v=>dimP(v);
   L({id:'colapso-fill',type:'fill',source:'shapes',filter:K('colapso'),paint:{'fill-color':'#ffd60a','fill-opacity':D(0.13)}});
   L({id:'zrm-fill',type:'fill',source:'shapes',filter:K('zrm'),paint:{'fill-color':'#ff2a2a','fill-opacity':0.26}});
-  L({id:'estructura-fill',type:'fill',source:'shapes',filter:K('estructura'),paint:{'fill-color':'#ffb703','fill-opacity':0.2}});
+  L({id:'estructura-fill',type:'fill',source:'shapes',filter:K('estructura'),paint:{'fill-color':['coalesce',['get','ec'],'#ffb703'],'fill-opacity':0.2}});
   L({id:'humo-fill',type:'fill',source:'shapes',filter:K('humo'),paint:{'fill-color':'#3f4652','fill-opacity':D(0.42)}});
   L({id:'zhumo-fill',type:'fill',source:'shapes',filter:K('zhumo'),paint:{'fill-color':'#7d8590','fill-opacity':0.34}});
   L({id:'zhumo-arrow',type:'line',source:'zharrow',paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],15,3,19,7],'line-opacity':0.5},layout:{'line-cap':'round','line-join':'round'}});
@@ -1324,9 +1363,12 @@ function splitByRing(coords,ring){const P=localProj(coords[0]),R=ring.map(P.to),
       if(!cur||cur.ins!==ins){cur={ins,pts:[p0]};out.push(cur);}cur.pts.push(p1);}}
   return out.map(x=>({ins:x.ins,coords:x.pts.map(P.from)}));}
 const LINE_SPLIT=new Set(['ataque','abast','acceso','trazo']);
-function shapesGeo(){const fs=[];
+/* tonos de las estructuras: dentro de una zona contigua cada una lleva un amarillo/naranjo levemente distinto */
+const EST_TONES=['#ffb703','#fff07a','#ff8c1a','#ffd6a5','#e9b949','#ffe14d','#f77f00','#fcd581'];
+function estTones(st){const m=new Map();for(const g of structClusters(st))g.forEach((s,i)=>m.set(s.id,EST_TONES[i%EST_TONES.length]));return m;}
+function shapesGeo(){const fs=[];const ET=estTones();
   for(const s of state.shapes){if(!s.coords||s.coords.length<2)continue;
-    const props=Object.assign({id:s.id,kind:s.kind,color:s.color||LINE_COLORS[0],dim:isDim(s)?1:0},trenOn()&&TR&&TR.byShape.get(s.id)?{tc:trenColor(TR.byShape.get(s.id))}:{});
+    const props=Object.assign({id:s.id,kind:s.kind,color:s.color||LINE_COLORS[0],dim:isDim(s)?1:0},s.kind==='estructura'&&ET.has(s.id)?{ec:ET.get(s.id)}:{},trenOn()&&TR&&TR.byShape.get(s.id)?{tc:trenColor(TR.byShape.get(s.id))}:{});
     if(POLY_KINDS.includes(s.kind)&&s.coords.length>=3){fs.push({type:'Feature',properties:props,geometry:{type:'Polygon',coordinates:[[...s.coords,s.coords[0]]]}});continue;}
     // con un piso elegido, de una línea que no es de ese piso solo se atenúa el tramo dentro del edificio
     const st=props.dim&&LINE_SPLIT.has(s.kind)&&floorSel&&getShape(floorSel.sid);
@@ -1347,27 +1389,28 @@ function openEarth(c,heading,range,tilt){const el=windData&&windData.elev!=null?
 /* ancla visual para Google Earth: un .kml con el perímetro de la estructura levantado a la altura del techo
    (bordes amarillos, caras semitransparentes) y las letras de los lados; se abre en Earth con "Abrir archivo KML local" */
 function earthKml(st,c,hd,rg){
-  const h=Math.max(4,(+st.pisos||1)*3+1),ring=[...st.coords,st.coords[0]].map(q=>`${q[0].toFixed(7)},${q[1].toFixed(7)},${h}`).join(' ');
   const xe=t=>String(t).replace(/[<&>]/g,m=>({'<':'&lt;','&':'&amp;','>':'&gt;'}[m]));
-  const lados=state.marks.filter(m=>m.kind==='lado'&&(!m.shapeId||m.shapeId===st.id)).map(m=>`<Placemark><name>${xe(m.letter)}</name><styleUrl>#lado</styleUrl><Point><altitudeMode>relativeToGround</altitudeMode><coordinates>${m.pos[0].toFixed(7)},${m.pos[1].toFixed(7)},${h+2}</coordinates></Point></Placemark>`).join('');
+  const hOf=x=>Math.max(4,(+x.pisos||1)*3+1),ET=estTones(),abgr=(hx,a)=>a+hx.slice(5,7)+hx.slice(3,5)+hx.slice(1,3);
+  const ests=state.shapes.filter(x=>x.kind==='estructura'&&x.coords&&x.coords.length>=3),h=hOf(st);
+  // todas las estructuras, cada una con su altura y su tono (la elegida, con borde más grueso)
+  const estr=ests.map(x=>{const hx=hOf(x),col=ET.get(x.id)||'#ffb703';return `<Placemark><name>${xe(x.label||'Estructura')}</name><description>Estructura del croquis${(+x.pisos||1)>1?' · '+x.pisos+' pisos':''} (altura aprox. ${hx} m)</description><Style><LineStyle><color>${abgr(col,'ff')}</color><width>${x===st?5:3}</width></LineStyle><PolyStyle><color>${abgr(col,'4d')}</color></PolyStyle></Style><Polygon><extrude>1</extrude><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${[...x.coords,x.coords[0]].map(q=>`${q[0].toFixed(7)},${q[1].toFixed(7)},${hx}`).join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`;}).join('\n');
+  const lados=state.marks.filter(m=>m.kind==='lado').map(m=>{const o=m.shapeId&&getShape(m.shapeId),hl=o?Math.max(...clusterOf(o).map(hOf)):h;return `<Placemark><name>${xe(m.letter)}</name><styleUrl>#lado</styleUrl><Point><altitudeMode>relativeToGround</altitudeMode><coordinates>${m.pos[0].toFixed(7)},${m.pos[1].toFixed(7)},${hl+2}</coordinates></Point></Placemark>`;}).join('');
   // áreas con fuego: rojas, apenas sobre el techo para que se vean encima del modelo 3D
-  const fuegos=state.shapes.filter(x=>x.kind==='fuego'&&x.coords&&x.coords.length>=3).map(x=>`<Placemark><name>${xe('Área con fuego'+(x.piso?' · '+floorTag(x.piso):'')+(x.label?' · '+x.label:''))}</name><styleUrl>#fuego</styleUrl><Polygon><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${[...x.coords,x.coords[0]].map(q=>`${q[0].toFixed(7)},${q[1].toFixed(7)},${h+0.6}`).join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`).join('');
+  const fuegos=state.shapes.filter(x=>x.kind==='fuego'&&x.coords&&x.coords.length>=3).map(x=>{const o=ests.find(e=>inRing(polyCenter(x.coords),e.coords));const hf=(o?hOf(o):h)+0.6;return `<Placemark><name>${xe('Área con fuego'+(x.piso?' · '+floorTag(x.piso):'')+(x.label?' · '+x.label:''))}</name><styleUrl>#fuego</styleUrl><Polygon><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${[...x.coords,x.coords[0]].map(q=>`${q[0].toFixed(7)},${q[1].toFixed(7)},${hf}`).join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`;}).join('');
   // ZRM: sobre el suelo (calle), roja semitransparente
   const zrms=state.shapes.filter(x=>x.kind==='zrm'&&x.coords&&x.coords.length>=3).map(x=>`<Placemark><name>${xe('ZRM · zona de resguardo de material mayor'+(x.h?' · fachada '+x.h+' m':'')+(x.label?' · '+x.label:''))}</name><styleUrl>#zrm</styleUrl><Polygon><tessellate>1</tessellate><altitudeMode>clampToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${[...x.coords,x.coords[0]].map(q=>`${q[0].toFixed(7)},${q[1].toFixed(7)},0`).join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>`).join('');
   const kml=`<?xml version="1.0" encoding="UTF-8"?>
 <kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>Croquis PM · ${xe(st.label||state.title||'Estructura')}</name>
-<Style id="est"><LineStyle><color>ff0ad6ff</color><width>4</width></LineStyle><PolyStyle><color>4d0ad6ff</color></PolyStyle></Style>
 <Style id="fuego"><LineStyle><color>ff2020ff</color><width>4</width></LineStyle><PolyStyle><color>662020ff</color></PolyStyle></Style>
 <Style id="zrm"><LineStyle><color>ff1f1fff</color><width>3</width></LineStyle><PolyStyle><color>592a2aff</color></PolyStyle></Style>
 <Style id="lado"><IconStyle><scale>0.9</scale><Icon><href>https://maps.google.com/mapfiles/kml/paddle/wht-blank.png</href></Icon></IconStyle><LabelStyle><scale>1.6</scale></LabelStyle></Style>
 <LookAt><longitude>${c[0].toFixed(7)}</longitude><latitude>${c[1].toFixed(7)}</latitude><altitude>0</altitude><heading>${Math.round(hd)}</heading><tilt>62</tilt><range>${Math.round(rg)}</range><altitudeMode>relativeToGround</altitudeMode></LookAt>
-<Placemark><name>${xe(st.label||'Estructura')}</name><description>Perímetro de la estructura del croquis${(+st.pisos||1)>1?' · '+st.pisos+' pisos':''} (altura aprox. ${h} m)</description><styleUrl>#est</styleUrl>
-<Polygon><extrude>1</extrude><altitudeMode>relativeToGround</altitudeMode><outerBoundaryIs><LinearRing><coordinates>${ring}</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+${estr}
 ${fuegos}${zrms}${lados}</Document></kml>`;
   try{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([kml],{type:'application/vnd.google-earth.kml+xml'}));a.download='estructura-croquis.kml';document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},2000);}catch(e){}
 }
 function earthTip(){if(settings.earthTip===false)return;
-  openModal('Ancla en Google Earth',`<p style="margin-top:0">Se descargó <b>estructura-croquis.kml</b> con el perímetro de la estructura (amarillo, a la altura del techo), las áreas con fuego (rojo), la ZRM si está marcada (roja, sobre la calle) y las letras de los lados.</p>
+  openModal('Ancla en Google Earth',`<p style="margin-top:0">Se descargó <b>estructura-croquis.kml</b> con el perímetro de las estructuras (a la altura de su techo), las áreas con fuego (rojo), la ZRM si está marcada (roja, sobre la calle) y las letras de los lados.</p>
   ${isCompact()?'<p>En el teléfono: abre <b>Descargas</b> (o <b>Archivos</b> en iPhone), toca <b>estructura-croquis.kml</b> y elige <b>Google Earth</b>.</p>':'<p>En Google Earth: <b>Archivo → Abrir archivo KML local</b> (<kbd>Ctrl</kbd>+<kbd>I</kbd>) y elige ese archivo de tus descargas. La vista va sola al lado A con el perímetro marcado.</p>'}
   <label style="display:flex;gap:8px;align-items:center"><input type="checkbox" id="eTipOff"> No volver a mostrar</label>`,
   [{label:'Entendido',fn:()=>{if($('#eTipOff').checked){settings.earthTip=false;saveSettings();}}}]);}
@@ -2156,7 +2199,8 @@ function finishDraft(){
   if(HOSE.has(kind)||kind==='acceso'){const att={};PA.forEach((x,i)=>{if(kind==='acceso'&&(!x.r||x.r.t!=='u'))return;const r=resolveRef(x.r);if(r){att[i]=r;const q=refPos(r);if(q)s.coords[i]=q.slice();}});if(Object.keys(att).length)s.att=att;}
   draftAtt=[];if(kind==='ataque')s.color=lastLineColor;autoFloor(s);
   state.shapes.push(s);draft=[];updateDraft();
-  if(kind==='estructura'){pendingFront=s.id;selected=null;commit();setMode('pickA');}
+  if(kind==='estructura'&&clusterOf(s).some(x=>x!==s&&x.front!=null)){selected={type:'shape',id:s.id};setMode('select');commit();toast('Estructura contigua: comparte los lados A–D de la zona');}
+  else if(kind==='estructura'){pendingFront=s.id;selected=null;commit();setMode('pickA');}
   else{selected={type:'shape',id:s.id};setMode('select');commit();if(kind==='ataque')focusPanel('#pnLabel');}
 }
 let lastPiton='38 mm';
@@ -2376,7 +2420,7 @@ function onPanelClick(ev){
     case 'prot':o.rot=+v;commit();break;
     case 'vn':o.n=Math.max(1,(o.n||1)+(+v));commit();break;
     case 'vstate':o.vstate=v;commit();break;
-    case 'earth':{const c=polyCenter(o.coords),P=localProj(c),r=Math.max(...o.coords.map(q=>Math.hypot(...P.to(q)))),az=o.azA!=null?o.azA:180,k='ABCD'.indexOf(v);
+    case 'earth':{const g=clusterOf(o),all=g.flatMap(x=>x.coords),c=g.length>1?(()=>{const Q=localProj(o.coords[0]);let ax=0,ay=0,aw=0;for(const x of g){const a=areaM2(x.coords)||1e-6,q=Q.to(polyCenter(x.coords));ax+=q[0]*a;ay+=q[1]*a;aw+=a;}return Q.from([ax/aw,ay/aw]);})():polyCenter(o.coords),P=localProj(c),r=Math.max(...all.map(q=>Math.hypot(...P.to(q)))),az=o.azA!=null?o.azA:180,k='ABCD'.indexOf(v);
       const hd=k>=0?(az+90*k+180)%360:0,rg=Math.max(120,r*3.2);
       if(v==='top')openEarth(c,(az+180)%360,Math.max(150,r*4.5),0);else{earthKml(o,c,hd,rg);openEarth(c,hd,rg,62);earthTip();}break;}
     case 'hdir':if(v==='')delete o.hdir;else o.hdir=+v;commit();break;
@@ -2905,8 +2949,9 @@ async function unpackState(txt){
     const x=a[4]||{};if(x.d)m.dtype=x.d;if(x.a)m.auto=true;if(x.s)m.seco=true;if(x.t)m.ptype=x.t;if(x.r)m.rot=x.r;if(x.f)m.piso=x.f;if(x.w)m.vt=x.w;if(x.q)m.mstate='resuelto';if(x.e){if(m.kind==='fuego')m.fstate='extinto';if(m.kind==='humo')m.hstate='ventilado';}if(m.kind==='victima'){m.n=x.n||1;m.vstate=x.v?'rescatada':'confirmada';}return m;});
   st.shapes=o.g.map((a,i)=>{const cs=[];let x=0,y=0;for(let k=3;k<a.length;k+=2){x+=a[k];y+=a[k+1];cs.push(L(x,y));}
     const s={id:'s'+i,kind:SH_KEYS[a[0]]||'trazo',coords:cs,label:a[2]};if(s.kind==='acceso')s.at=Object.keys(ACC_T)[a[1]]||'mano';if(s.kind==='zhumo'&&a[1]>0)s.hdir=a[1]-1;if(s.kind==='ataque'){s.color=LINE_COLORS[a[1]%10]||LINE_COLORS[0];const q=Math.floor(a[1]/10);if(q===1)s.pt='monitor';if(q===2)s.pt='espuma';}
-    if(s.kind==='estructura'&&a[1]>0&&a[1]-1<cs.length){s.front=a[1]-1;s.azA=computeSides(cs,s.front).azA;}return s;});
+    if(s.kind==='estructura'&&a[1]>0&&a[1]-1<cs.length){s.front=a[1]-1;s.frontAt=1;}return s;});
   for(const [i,f,n,b] of o.e||[]){const x=st.shapes[i];if(!x)continue;if(f)x.piso=f;if(n)x.pisos=n;if(b)x.subt=b;}
+  if(st.shapes.some(x=>x.front!=null)){st.marks=st.marks.filter(m=>m.kind!=='lado');refreshSides(st);}
   for(const [si,vi,t,j] of o.k||[]){const x=st.shapes[si];if(!x)continue;x.att=x.att||{};x.att[vi]={t:t?'m':'u',id:(t?'m':'u')+j};}
   normState(st);
   return {st,at:o.x,bearing:o.b||0,types:(o.y||[]).map(([p,c])=>({prefix:p,name:p,color:'#'+c}))};
