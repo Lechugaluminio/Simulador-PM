@@ -182,6 +182,10 @@ body.present #viewbar{display:flex!important}
              linear-gradient(to top left,transparent calc(50% - 1px),rgba(0,0,0,.42) calc(50% - 1px),rgba(0,0,0,.42) calc(50% + 1px),transparent calc(50% + 1px))}
 .tok .bd{position:absolute;top:calc(100% + .3em);left:50%;transform:translateX(-50%);font-size:.56em;font-weight:700;background:rgba(17,17,17,.9);color:#fff;padding:.28em .45em .22em;border-radius:.3em;white-space:nowrap;letter-spacing:.05em;text-align:center;line-height:1.1;text-transform:uppercase}
 .tok.rit .bd{background:#ff9f1c;color:#111}
+/* estado y función del carro: solo al pasar el mouse o con el carro seleccionado, para despejar la vista general */
+.tw .tok .bd{opacity:0;transition:opacity .12s;pointer-events:none}
+.tw:hover .tok .bd,.tw.sel .tok .bd,.tw.dragging .tok .bd{opacity:1}
+.tw:hover{z-index:60!important}
 .tok .bd i{display:block;font-style:normal;font-weight:600;letter-spacing:.01em;opacity:.92;text-transform:none}
 .tw.sel .tok{box-shadow:0 0 0 1.5px #000,0 0 0 5px var(--sel),0 3px 12px rgba(0,0,0,.5)}
 .mw{cursor:grab}
@@ -514,6 +518,10 @@ body.present #exitPresent{display:inline-flex!important}
 
 /* ---------- toast / modal ---------- */
 #wind{position:absolute;right:6px;bottom:6px;z-index:5;transform:scale(.82);transform-origin:bottom right;background:var(--panel);border:1.5px solid var(--line);border-radius:12px;box-shadow:var(--shadow);padding:5px 10px 5px 5px;display:flex;gap:8px;align-items:center;cursor:pointer;font-family:var(--fc);min-width:150px;user-select:none}
+#wind{transition:transform .15s ease,box-shadow .15s}
+#wind .wx{display:none;font-size:12px;font-weight:700;color:var(--muted);margin-top:3px;line-height:1.35}
+#wind:hover{transform:scale(1.3);box-shadow:0 8px 24px rgba(0,0,0,.35);z-index:8}
+#wind:hover .wx{display:block}
 #wind:empty{display:none}
 #mapwrap:has(#wind:not(:empty)) .maplibregl-ctrl-bottom-right{right:150px}
 #wind svg{width:60px;height:60px;flex:none;display:block}
@@ -1266,16 +1274,34 @@ function addShapeLayers(){
   L({id:'draft-line',type:'line',source:'draft',filter:['!=',['geometry-type'],'Point'],paint:{'line-color':'#00d5ff','line-width':3,'line-dasharray':[2,1]}});
   L({id:'draft-pt',type:'circle',source:'draft',filter:['==',['geometry-type'],'Point'],paint:{'circle-radius':5,'circle-color':'#fff','circle-stroke-color':'#00d5ff','circle-stroke-width':3}});
 }
-function shapesGeo(){
-  return {type:'FeatureCollection',features:state.shapes.filter(s=>s.coords&&s.coords.length>=2).map(s=>({type:'Feature',
-    properties:Object.assign({id:s.id,kind:s.kind,color:s.color||LINE_COLORS[0],dim:isDim(s)?1:0},trenOn()&&TR&&TR.byShape.get(s.id)?{tc:trenColor(TR.byShape.get(s.id))}:{}),
-    geometry:POLY_KINDS.includes(s.kind)&&s.coords.length>=3?{type:'Polygon',coordinates:[[...s.coords,s.coords[0]]]}:{type:'LineString',coordinates:s.coords}}))};
+/* parte una línea en tramos dentro / fuera del perímetro de una estructura */
+function splitByRing(coords,ring){const P=localProj(coords[0]),R=ring.map(P.to),L=coords.map(P.to),out=[];
+  const inR=q=>inRing(q,R),cut=(a,b)=>{const ts=[0,1];for(let i=0;i<R.length;i++){const c=R[i],d=R[(i+1)%R.length];
+    const den=(b[0]-a[0])*(d[1]-c[1])-(b[1]-a[1])*(d[0]-c[0]);if(Math.abs(den)<1e-12)continue;
+    const t=((c[0]-a[0])*(d[1]-c[1])-(c[1]-a[1])*(d[0]-c[0]))/den,u=((c[0]-a[0])*(b[1]-a[1])-(c[1]-a[1])*(b[0]-a[0]))/den;if(t>0&&t<1&&u>=0&&u<=1)ts.push(t);}
+    return ts.sort((x,y)=>x-y);};
+  let cur=null;for(let i=0;i<L.length-1;i++){const a=L[i],b=L[i+1],ts=cut(a,b);
+    for(let k=0;k<ts.length-1;k++){const p0=[a[0]+(b[0]-a[0])*ts[k],a[1]+(b[1]-a[1])*ts[k]],p1=[a[0]+(b[0]-a[0])*ts[k+1],a[1]+(b[1]-a[1])*ts[k+1]];
+      if(Math.hypot(p1[0]-p0[0],p1[1]-p0[1])<1e-6)continue;const m=[(p0[0]+p1[0])/2,(p0[1]+p1[1])/2],ins=inR(m);
+      if(!cur||cur.ins!==ins){cur={ins,pts:[p0]};out.push(cur);}cur.pts.push(p1);}}
+  return out.map(x=>({ins:x.ins,coords:x.pts.map(P.from)}));}
+const LINE_SPLIT=new Set(['ataque','abast','acceso','trazo']);
+function shapesGeo(){const fs=[];
+  for(const s of state.shapes){if(!s.coords||s.coords.length<2)continue;
+    const props=Object.assign({id:s.id,kind:s.kind,color:s.color||LINE_COLORS[0],dim:isDim(s)?1:0},trenOn()&&TR&&TR.byShape.get(s.id)?{tc:trenColor(TR.byShape.get(s.id))}:{});
+    if(POLY_KINDS.includes(s.kind)&&s.coords.length>=3){fs.push({type:'Feature',properties:props,geometry:{type:'Polygon',coordinates:[[...s.coords,s.coords[0]]]}});continue;}
+    // con un piso elegido, de una línea que no es de ese piso solo se atenúa el tramo dentro del edificio
+    const st=props.dim&&LINE_SPLIT.has(s.kind)&&floorSel&&getShape(floorSel.sid);
+    if(st){for(const pc of splitByRing(s.coords,st.coords))fs.push({type:'Feature',properties:Object.assign({},props,{dim:pc.ins?1:0}),geometry:{type:'LineString',coordinates:pc.coords}});continue;}
+    fs.push({type:'Feature',properties:props,geometry:{type:'LineString',coordinates:s.coords}});}
+  return {type:'FeatureCollection',features:fs};
 }
+const endInSel=s=>{const st=floorSel&&getShape(floorSel.sid);if(!st)return true;const c=s.coords[s.coords.length-1],P=localProj(c);return inRing([0,0],st.coords.map(P.to));};
 function arrowsGeo(){
   return {type:'FeatureCollection',features:state.shapes.filter(s=>(s.kind==='ataque'||s.kind==='abast'||s.kind==='acceso')&&s.coords.length>=2).map(s=>{
     const n=s.coords.length;const a=s.coords[n-2],b=s.coords[n-1];const tc=trenOn()&&TR&&TR.byShape.get(s.id);const col=tc?trenColor(tc):s.kind==='acceso'?ACC_COLOR:s.kind==='abast'?ABAST_COLOR:(LINE_COLORS.includes(s.color)?s.color:LINE_COLORS[0]);
     const es=settings.view==='estr'&&s.kind==='ataque',pre=es&&s.pt==='monitor'?'mon':es&&s.pt==='espuma'?'esp':'arrow';
-    return {type:'Feature',properties:{id:s.id,kind:'ataque',bearing:azimuth(a,b),icon:pre+'-'+col.slice(1),dim:isDim(s)?1:0},geometry:{type:'Point',coordinates:b}};})};
+    return {type:'Feature',properties:{id:s.id,kind:'ataque',bearing:azimuth(a,b),icon:pre+'-'+col.slice(1),dim:isDim(s)&&endInSel(s)?1:0},geometry:{type:'Point',coordinates:b}};})};
 }
 function pushShapes(){
   if(!mapReady)return;
@@ -1835,6 +1861,9 @@ function syncCols(){
         const b=ev.target.closest('[data-f]');if(!b||ev.detail>1)return;const f=b.dataset.f;
         // con un equipo o marcador elegido, clic en un piso lo pone en ese piso, al centro de la estructura
         if(f&&mode.startsWith('mk:')&&FLOOR_MARKS.has(mode.slice(3))){const st=getShape(el._sid);if(st){placeMark(mode.slice(3),floorSpot(st),f);return;}}
+        if(f&&(mode==='line:ataque'||mode==='line:acceso')&&!draft.length){const st=getShape(el._sid);if(st){const kind=mode.slice(5),b=floorSpot(st),P=localProj(b),a=P.from([-7,-4]);
+          const x={id:uid(),kind,coords:[a,b],label:'',piso:f};if(kind==='ataque')x.color=lastLineColor;state.shapes.push(x);
+          selected={type:'shape',id:x.id};setMode('select');commit();if(kind==='ataque')focusPanel('#pnLabel');toast((kind==='ataque'?'Pitón':'Acceso')+' en '+floorTag(f)+' (al centro de la estructura): muévelo o conéctalo con Editar puntos');return;}}
         floorSel=!f||(floorSel&&floorSel.sid===el._sid&&floorSel.f===f)?null:{sid:el._sid,f};floorChanged();});
       for(const t of ['mousedown','pointerdown','touchstart','dblclick','contextmenu'])inn.addEventListener(t,ev=>ev.stopPropagation());
       inn.addEventListener('wheel',ev=>{const fl=inn.querySelector('.fl');if(fl&&fl.scrollHeight>fl.clientHeight+1)ev.stopPropagation();},{passive:true});
@@ -2433,7 +2462,10 @@ function renderWind(){const el=$('#wind');if(!el)return;if(settings.wind===false
   el.classList.toggle('obs',!!(w&&w.obs));
   if(!w){el.innerHTML=roseSVG(0,b,false)+`<div><div class="wd">${windErr?'Sin datos de viento':'Cargando viento…'}</div><div class="wsrc">Clic para anotarlo</div></div>`;return;}
   const a=!w.obs&&windAlt();
-  el.innerHTML=roseSVG(w.dir,b,true)+`<div><div class="ws">${Math.round(w.kmh)} <small>km/h</small></div><div class="wd">del ${dirName(w.dir)}${!w.obs&&w.gust!=null?' · ráfagas '+Math.round(w.gust):''}</div>${a?`<div class="wh">a ${a.lv} m: ${Math.round(a.kmh)} km/h del ${dirName(a.dir)}</div>`:''}<div class="wsrc">${w.obs?'Observado '+hh(w.t):'Open-Meteo '+hh(w.t)}</div></div>`;}
+  el.innerHTML=roseSVG(w.dir,b,true)+`<div><div class="ws">${Math.round(w.kmh)} <small>km/h</small></div><div class="wd">del ${dirName(w.dir)}${!w.obs&&w.gust!=null?' · ráfagas '+Math.round(w.gust):''}</div>${a?`<div class="wh">a ${a.lv} m: ${Math.round(a.kmh)} km/h del ${dirName(a.dir)}</div>`:''}<div class="wsrc">${w.obs?'Observado '+hh(w.t):'Open-Meteo '+hh(w.t)}</div>${(()=>{const d=windData,al=d&&d.alt;const r=[];
+    if(w.obs&&d)r.push(`Pronóstico: ${Math.round(d.kmh)} km/h del ${dirName(d.dir)}`);
+    if(al)for(const [lv,nm] of [[80,'~P27'],[120,'~P40']])if(al[lv])r.push(`${lv} m (${nm}): ${Math.round(al[lv][0])} km/h del ${dirName(al[lv][1])}`);
+    r.push('Clic: detalle y viento observado');return `<div class="wx">${r.join('<br>')}</div>`;})()}</div>`;}
 function openWind(){let sel=state.wind&&state.wind.dir!=null?String(Math.round(state.wind.dir/45)*45%360):'';
   const d=windData,a=d&&d.alt,row=(l,k,dr)=>`<tr><td>${l}</td><td><b>${Math.round(k)} km/h</b></td><td>del ${dirName(dr)}</td></tr>`;
   openModal('Viento',`${d?`<p>Pronóstico para el sector según modelos meteorológicos (<a href="https://open-meteo.com/" target="_blank" rel="noopener">Open-Meteo</a>), hora ${d.time.slice(11)}. Entre edificios el viento real puede cambiar de dirección y de fuerza: si lo ves distinto en el lugar, anótalo abajo.</p>
