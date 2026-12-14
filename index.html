@@ -3279,7 +3279,7 @@ async function sciMapImage(){
     if(map.getLayer('streets'))map.setLayoutProperty('streets','visibility','visible');
     if(main){const g=clusterOf(main),b=new maplibregl.LngLatBounds(main.coords[0],main.coords[0]);g.forEach(x=>x.coords.forEach(c=>b.extend(c)));
       // alrededor de la estructura, con calles suficientes para ubicarse (al menos ~180 m de lado)
-      const c=b.getCenter(),P=localProj([c.lng,c.lat]),half=Math.max(90,...g.flatMap(x=>x.coords).map(q=>Math.max(...P.to(q).map(Math.abs)))*1.8);
+      const c=b.getCenter(),P=localProj([c.lng,c.lat]),half=Math.max(90,1.8*Math.max(...g.flatMap(x=>x.coords).map(q=>Math.max(...P.to(q).map(Math.abs)))));
       const sw=P.from([-half,-half]),ne=P.from([half,half]);
       const camB=map.cameraForBounds(new maplibregl.LngLatBounds(sw,ne),{padding:30,bearing:0});map.jumpTo(Object.assign({},camB,{bearing:0,pitch:0}));}
     else map.jumpTo({bearing:0,pitch:0});
