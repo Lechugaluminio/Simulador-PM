@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ['local/**', 'index.html', '.github/workflows/sin-conexion.yml']
+    paths: ['local/**', 'index.html', 'forms/**', '.github/workflows/sin-conexion.yml']
   schedule:
     - cron: '17 6 * * 1'
 
@@ -47,13 +47,14 @@ jobs:
         shell: pwsh
         run: |
           pip install pyinstaller
-          pyinstaller --onefile --noconsole --name CroquisPM --add-data "index.html;." local/croquis_pm.py
+          pyinstaller --onefile --noconsole --name CroquisPM --add-data "index.html;." --add-data "forms;forms" local/croquis_pm.py
           New-Item -ItemType Directory -Force paquete | Out-Null
           Copy-Item dist/CroquisPM.exe paquete/
           Copy-Item local/LEEME.txt paquete/
           Copy-Item local/croquis_pm.py paquete/
           if (Test-Path paquete/mapa_desde_pbf.py) { Remove-Item paquete/mapa_desde_pbf.py }
           Copy-Item index.html paquete/
+          Copy-Item -Recurse forms paquete/forms
           Copy-Item "local/Iniciar con Python.bat" paquete/
           Compress-Archive -Path paquete/* -DestinationPath CroquisPM-Windows.zip
       - uses: actions/upload-artifact@v4
