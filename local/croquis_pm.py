@@ -760,20 +760,6 @@ class H(BaseHTTPRequestHandler):
                 if os.path.isfile(os.path.join(d, name)):
                     return self.file(os.path.join(d, name))
             return self.send(404, 'no encontrado', 'text/plain')
-        if p.startswith('/local/icbs/'):   # Carros iCBS: el programa consulta la API (el navegador no puede por CORS)
-            sub = p[len('/local/icbs'):]
-            if sub not in ('/movil/carros', '/movil/version'):
-                return self.send(404, {'error': 'ruta no permitida'})
-            api = os.environ.get('CROQUIS_ICBS_API', 'https://api.pipa.one').rstrip('/')
-            req = urllib.request.Request(api + sub, headers={'Authorization': self.headers.get('Authorization', ''),
-                                                             'User-Agent': 'CroquisPM/' + VERSION, 'Accept': 'application/json'})
-            try:
-                with urllib.request.urlopen(req, timeout=15) as r:
-                    return self.send(r.status, r.read(), 'application/json')
-            except urllib.error.HTTPError as e:
-                return self.send(e.code, e.read() or b'{}', 'application/json')
-            except Exception as e:  # noqa
-                return self.send(502, {'error': str(e)})
         if p == '/lobby.js':   # lobby en vivo (necesita internet para conectarse)
             for d in (os.path.join(DATA, 'app'), BUNDLE, os.path.dirname(BASE), BASE):
                 f = os.path.join(d, 'lobby.js')
