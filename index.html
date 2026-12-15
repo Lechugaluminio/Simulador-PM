@@ -4306,7 +4306,7 @@ function tick(){checkPAR();$('#clock').textContent=new Date().toLocaleTimeString
       applySettings();}
     return loadMapLib();}).then(initMap).catch(err=>showMapError('No se pudo cargar el mapa: '+err.message+'. Revisa la conexión a internet y recarga la página.'));
 })();
-window.__croquis={setReadOnly:l=>setReadOnly(l),get readOnly(){return RO;},parseDispatch:t=>parseDispatch(t),icbsTick:()=>icbsTick(),commit:()=>commit(),changes:()=>computeChanges(),liveGhosts:l=>addLiveGhosts(l),liveCount:()=>liveG.size,get state(){return state;},get map(){return map;},setMode,select,orientA,snap:()=>renderSnapshot(2).then(cv=>cv.toDataURL('image/jpeg',.92)),pack:()=>packState(),packFull:()=>packFull(),grifoMenu:(p,id)=>openGrifoMenu(p,id),trenes:()=>{const T=computeTrenes();return T.list.map(c=>({n:c.n,color:c.color,units:c.units.map(u=>u.code),marks:c.marks.map(m=>m.kind),hoses:c.hoses.length}));}};
+window.__croquis={setReadOnly:l=>setReadOnly(l),setMode:m=>setMode(m),get readOnly(){return RO;},parseDispatch:t=>parseDispatch(t),icbsTick:()=>icbsTick(),commit:()=>commit(),changes:()=>computeChanges(),liveGhosts:l=>addLiveGhosts(l),liveCount:()=>liveG.size,get state(){return state;},get map(){return map;},setMode,select,orientA,snap:()=>renderSnapshot(2).then(cv=>cv.toDataURL('image/jpeg',.92)),pack:()=>packState(),packFull:()=>packFull(),grifoMenu:(p,id)=>openGrifoMenu(p,id),trenes:()=>{const T=computeTrenes();return T.list.map(c=>({n:c.n,color:c.color,units:c.units.map(u=>u.code),marks:c.marks.map(m=>m.kind),hoses:c.hoses.length}));}};
 })();
 </script>
 </body>
