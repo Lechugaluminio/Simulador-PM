@@ -411,7 +411,6 @@ Funciones que necesitan un servidor propio y quedan anotadas para esa etapa:
 - **Planos compartidos en el lobby:** subir la imagen al servidor y repartir solo el enlace, para que todos vean el mismo plano.
 - **Planos DXF/DWG** (vectoriales, con capas por piso).
 - **Imágenes en el chat del lobby.**
-- **Relé de iCBS desde el servidor:** consulta continua de llamados, 6-0 y GPS, repartida a todo el lobby sin CORS.
 
 ## 4. Créditos y autoría
 

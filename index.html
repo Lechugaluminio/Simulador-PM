@@ -699,7 +699,6 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
     <button data-menu="study" class="master-only">Modo estudio (capacitación)…</button>
     <button data-menu="studyshow" class="master-only mswitch" style="display:none"><span>Jugadores ven el real</span><i></i></button>
     <hr class="master-only">
-    <button data-menu="icbs">Llamados activos (Carros iCBS)…</button>
     <button data-menu="street">Street View</button>
     <button data-menu="full">Pantalla completa</button>
     <button data-menu="localupd" style="display:none">Actualizar mapa y grifos sin conexión</button>
@@ -4343,109 +4342,7 @@ function newIncident(){
     {label:'Empezar nuevo sin guardar',cls:'danger',fn:resetState}]);
 }
 function resetState(){state=newState();recPrev=null;state.log.push({id:uid(),t:state.startedAt,t0:state.startedAt,c:'esc',x:'Inicio del incidente'});selected=null;editingId=null;pendingFront=null;setMode('select');skipLog=true;commit();undoStack=[];toast('Nuevo incidente iniciado');setTimeout(askDispatch,0);}
-/* =========================================================
-   Carros iCBS (API de la 14ª Cía.): llamados activos, 6-0, GPS y claves de cada carro.
-   El token queda solo en este aparato (ajustes). En el lobby solo consulta el host.
-   ========================================================= */
-const ICBS_API='https://api.pipa.one',ICBS_MS=10000;
-const icbsOn=()=>!!String(settings.icbsToken||'').trim();
-const icbsGuest=()=>{try{const S=window.Lobby&&Lobby._debug&&Lobby._debug.S;return !!(S&&S.role==='guest');}catch(e){return false;}};
-let icbsLast=null,icbsErr='',icbsT=null,icbsBusy=false;
-async function icbsCarros(){
-  const tok=String(settings.icbsToken||'').trim();if(!tok)throw new Error('Falta el token de Carros iCBS (Ajustes).');
-  const url=LOCAL?'/local/icbs/movil/carros':(settings.icbsUrl||ICBS_API).replace(/\/$/,'')+'/movil/carros';
-  let r;try{r=await fetch(url,{headers:{Authorization:'Bearer '+tok},cache:'no-store'});}
-  catch(e){throw new Error(LOCAL?'Sin conexión con Carros iCBS.':'Carros iCBS todavía no permite conexiones desde esta página (CORS). Funciona en la versión de Windows.');}
-  if(r.status===401||r.status===403)throw new Error('Carros iCBS rechazó el token (vencido o desactivado).');
-  if(!r.ok)throw new Error('Carros iCBS respondió '+r.status+'.');
-  const a=await r.json();if(!Array.isArray(a))throw new Error('Respuesta inesperada de Carros iCBS.');
-  icbsLast={at:Date.now(),carros:a};icbsErr='';return a;
-}
-const icbsAddr=d=>String(d||'').split(/,\s*(?:Santiago|Región Metropolitana|Chile)\b/)[0].replace(/\s*,\s*$/,'').trim();
-function icbsLlamados(carros){
-  const m=new Map();
-  for(const c of carros){const L=c.llamado;if(!L||L.id==null)continue;let x=m.get(String(L.id));
-    if(!x){x={id:String(L.id),clave:L.clave||'',desc:L.descripcion||'',dir:icbsAddr(L.direccion),comuna:L.comuna||'',lat:+L.lat,lon:+L.lon,desp:Date.parse(L.despacho)||null,carros:[]};m.set(x.id,x);}
-    x.carros.push(c);}
-  return [...m.values()].sort((a,b)=>(b.desp||0)-(a.desp||0));
-}
-const icbsCode=c=>parseCodes(c.name||'')[0]||String(c.name||'').toUpperCase();
-const ESTADO_TXT={'6-0':'6-0 salió','6-3':'6-3 en el lugar','6-8':'6-8 disponible','6-9':'6-9 se retira','6-10':'6-10 en cuartel','6-11':'6-11 en panne','6-13':'6-13 se dirige a…','Despachado':'despachado'};
-function icbsSync(carros){   // aplica al croquis lo que informa la Central para el llamado vinculado
-  const L=state.icbs;if(!L)return false;
-  const mine=carros.filter(c=>c.llamado&&String(c.llamado.id)===String(L.id));if(!mine.length)return false;
-  const now=Date.now(),first=!L.synced;let ch=false;
-  for(const c of mine){const code=icbsCode(c);let u=state.units.find(x=>x.vid===c.vehiculo_id)||state.units.find(x=>x.code===code);
-    if(!u){u={id:uid(),code,status:'lugar',fn:'',side:'',note:'',pos:null,arrivedAt:null,addedAt:now,wave:first?'D':(state.addWave||'D')};state.units.push(u);
-ch=true;}
-    if(u.vid!==c.vehiculo_id){u.vid=c.vehiculo_id;ch=true;}
-    const d=c.dotacion;   // 6-0
-    if(d&&d.informado&&d.informado!==u.i60){u.i60=d.informado;
-      if(d.a_cargo&&(!u.cargo||u.cargoAuto))u.cargo=d.a_cargo,u.cargoAuto=1;
-      if(d.cantidad!=null&&(u.dot0==null||u.dot0Auto))u.dot0=d.cantidad,u.dot0Auto=1;
-      u.esp=(d.especialidades||[]).map(e=>e.nombre+((e.cantidad||1)>1?' ×'+e.cantidad:'')).join(', ');
-      addLog({c:'carro',x:`${code}: 6-0 · ${d.a_cargo||'a cargo sin informar'}${d.cantidad!=null?' · '+d.cantidad+' personas':''}${u.esp?' · '+u.esp:''}`});ch=true;}
-    if(c.lat!=null&&c.lon!=null){const g=[+c.lon,+c.lat];if(!u.gps||u.gps[0]!==g[0]||u.gps[1]!==g[1]){u.gps=g;ch=true;}u.gpsAt=c.actualizado||null;}
-    const e=c.estado||'';
-    if(e!==u.est){u.est=e;ch=true;
-      const ok=x=>x&&(!L.desp||x>=L.desp-60000)&&x<=now+60000,desde=Date.parse(c.desde),act=Date.parse(c.actualizado),t=ok(desde)?desde:ok(act)?act:now;   // 'desde' a veces viene antiguo: se usa la última actualización
-      if(e==='6-3'&&!u.t63){u.t63=t;if(!u.arrivedAt)u.arrivedAt=t;
-        if(!u.pos&&u.gps)u.pos=u.gps.slice();else addLog({c:'carro',t,x:code+': 6-3 en el lugar',p:u.pos||undefined});}
-      else if(e==='6-9'&&(u.t63||u.pos)&&u.status!=='retirado')u.status='retirandose';
-      else if((e==='6-10'||e==='6-8')&&(u.t63||u.pos))u.status='retirado';
-      else if(e==='6-11')addLog({c:'crit',x:code+': 6-11 en panne'});}
-  }
-  if(first){L.synced=1;ch=true;}
-  return ch;
-}
-async function icbsTick(){
-  if(icbsBusy||!state.icbs||!icbsOn()||icbsGuest()||document.hidden)return;icbsBusy=true;
-  try{const a=await icbsCarros();if(icbsSync(a))commit();else }
-  catch(e){if(e.message!==icbsErr){icbsErr=e.message;toast(e.message,null,7000);}}
-  finally{icbsBusy=false;}
-}
-function icbsStart(){if(!icbsT)icbsT=setInterval(icbsTick,ICBS_MS);icbsTick();}
-/* carros en camino: posición GPS transparente hasta el 6-3 */
-const mkRuta=new Map();
-function renderEnRuta(){
-  if(!mapReady)return;const seen=new Set(),inc=state.icbs&&isFinite(state.icbs.lat)?[state.icbs.lon,state.icbs.lat]:null;
-  for(const u of state.units){if(u.pos||!u.gps||u.t63||/^6-(8|9|10|11)$/.test(u.est||''))continue;
-    seen.add(u.id);let r=mkRuta.get(u.id);
-    if(!r){const el=document.createElement('div');el.className='tw ruta';el.title='En camino (GPS de Carros iCBS). Clic para ver el carro.';
-      el.addEventListener('click',ev=>{ev.stopPropagation();select({type:'unit',id:u.id});});
-      const m=new maplibregl.Marker({element:el,anchor:'center'}).setLngLat(u.gps).addTo(map);el.style.zIndex=6;r={m,el};mkRuta.set(u.id,r);}
-    r.m.setLngLat(u.gps);const km=inc?distM(u.gps,inc)/1000:null;
-    const h=tokenHTML(u)+`<span class="rc">${km!=null?(km<1?Math.round(km*1000)+' m':km.toFixed(1)+' km'):'en camino'}</span>`;if(r.el._h!==h){r.el.innerHTML=h;r.el._h=h;}}
-  for(const [k,r] of mkRuta)if(!seen.has(k)){r.m.remove();mkRuta.delete(k);}
-}
-function linkLlamado(L,carros){
-  const s0=state.startedAt,n0=state.units.length;
-  if(/^10-0-2\b/.test(L.clave||'')&&state.efea==null)state.efea=true;
-  state.icbs={id:L.id,clave:L.clave,desc:L.desc,dir:L.dir,comuna:L.comuna,lat:L.lat,lon:L.lon,desp:L.desp};
-  if(L.desp&&Date.now()-L.desp<24*3600e3&&(L.desp<state.startedAt||state.startedAt<L.desp-12*3600e3))state.startedAt=L.desp;   // el reloj parte con el despacho
-  state.title=[L.clave,claveDesc(L.clave)||L.desc,L.dir].filter(Boolean).join(' · ');$('#title').value=state.title;
-  state.addWave='D';
-  icbsSync(carros);
-  {const nu=state.units.slice(n0).map(u=>u.code);if(nu.length&&s0!==state.startedAt)addLog({c:'carro',x:'Despachados (Despacho inicial · 10-0): '+nu.join(', ')});}
-  addLog({c:'esc',x:'Vinculado al llamado #'+L.id+' de Carros iCBS'+(L.clave?' ('+L.clave+')':'')});
-  if(isFinite(L.lat)&&isFinite(L.lon))goTo([L.lon,L.lat],[L.dir,L.comuna].filter(Boolean).join(', '),'Llamado '+(L.clave||'#'+L.id));else commit();
-  icbsStart();
-}
-function llamadosHTML(list){
-  if(!list.length)return '<p class="help">No hay llamados activos en este momento.</p>';
-  return '<div class="icl">'+list.map((L,i)=>`<button data-il="${i}"><b>${esc(L.clave||'#'+L.id)}</b> ${esc(claveDesc(L.clave)||L.desc)}<small>${esc([L.dir,L.comuna].filter(Boolean).join(', '))} · ${L.desp?hhmm(L.desp):''} · ${L.carros.map(c=>esc(icbsCode(c))).join(', ')}</small></button>`).join('')+'</div>';
-}
-async function fillLlamados(box,onPick){
-  box.innerHTML='<p class="help">Consultando llamados activos en Carros iCBS…</p>';
-  try{const a=await icbsCarros(),list=icbsLlamados(a);box.innerHTML=llamadosHTML(list);
-    box.onclick=e=>{const b=e.target.closest('[data-il]');if(!b)return;onPick(list[+b.dataset.il],a);};}
-  catch(e){box.innerHTML=`<p class="help" style="color:#b91c1c">${esc(e.message)}</p>`;}
-}
-function openLlamados(){   // vincular el croquis actual a un llamado activo
-  if(!icbsOn()){toast('Configura el token de Carros iCBS en Ajustes.');openSettings();return;}
-  openModal('Llamados activos · Carros iCBS',`${state.icbs?`<p style="margin-top:0">Vinculado a <b>${esc(state.icbs.clave||'')} #${esc(state.icbs.id)}</b>. Elegir otro lo reemplaza.</p>`:''}<div id="icBox"></div>`,[{label:'Cerrar'}]);
-  fillLlamados($('#icBox'),(L,a)=>{closeModal();linkLlamado(L,a);});
-}
+const lobbyGuest=()=>{try{const S=window.Lobby&&Lobby._debug&&Lobby._debug.S;return !!(S&&S.role==='guest');}catch(e){return false;}};   // en el lobby, ¿este aparato es invitado?
 function askDispatch(){   // al empezar: pegar la publicación de la Central (10-0) para ubicar la dirección y cargar los carros
   openModal('Despacho',`<p style="margin-top:0">Pega la publicación de la Central (el texto o el enlace de X), por ejemplo:<br><small style="color:var(--muted)">10-0-1 ATAHUALPA / GALVARINO BX-22, QR-8 (Q-8), B-21</small></p>
     <textarea id="mDisp" rows="4" style="width:100%;font-size:16px" placeholder="Pega aquí el despacho…"></textarea>`,[
@@ -4507,9 +4404,6 @@ function openSettings(){
   $('#sTheme').onclick=()=>{settings.theme=settings.theme==='light'?'dark':'light';saveSettings();applySettings();$('#sTheme').textContent=settings.theme==='light'?'☾ Cambiar a tema oscuro':'☀ Cambiar a tema claro';};
   if($('#sGrifos'))$('#sGrifos').onclick=()=>{closeModal();if(mapReady)initGrifos(true);};
   $('#sOffline').onclick=()=>{closeModal();openOffline();};
-  $('#sIcbsT').onclick=async()=>{const old=settings.icbsToken;settings.icbsToken=$('#sIcbs').value.trim();$('#sIcbsR').textContent='Probando…';
-    try{const a=await icbsCarros(),n=icbsLlamados(a).length;$('#sIcbsR').textContent=`Conexión correcta: ${a.length} carros · ${n} llamado${n===1?'':'s'} activo${n===1?'':'s'}.`;}
-    catch(e){$('#sIcbsR').textContent=e.message;}finally{settings.icbsToken=old;}};
   $('#sAddType').onclick=()=>{$('#sTypes').insertAdjacentHTML('beforeend','<tr><td><input class="tp" type="text" maxlength="6" style="width:72px;text-transform:uppercase"></td><td><input class="tn" type="text" style="width:100%"></td><td><input class="tc" type="color" value="#6b7280"></td><td><button class="tdel">✕</button></td></tr>');};
   $('#sReset').onclick=()=>{settings=Object.assign(JSON.parse(JSON.stringify(DEFAULT_SETTINGS)),{base:settings.base,labels:settings.labels,dim:settings.dim,theme:settings.theme});saveSettings();applySettings();closeModal();render();toast('Ajustes restaurados');};
 }
@@ -4769,9 +4663,9 @@ function tickClock(){const sim=simOn(),rv=inStudy()&&studyView==='real',n=rv?sta
 })();
 window.__croquis={
   /* enganches para el lobby en vivo (lobby.js) */
-  applyExternal(){try{syncAtt();}catch(e){}try{refreshSides();}catch(e){}if(!icbsGuest())recTick();lastSaved=JSON.stringify(state);if(fork)saveFork();else LS.set(KEY_STATE,lastSaved);
+  applyExternal(){try{syncAtt();}catch(e){}try{refreshSides();}catch(e){}if(!lobbyGuest())recTick();lastSaved=JSON.stringify(state);if(fork)saveFork();else LS.set(KEY_STATE,lastSaved);
     if(selected&&!getSel())selected=null;if(editingId&&!getShape(editingId))editingId=null;undoStack=[];render();
-    if(!icbsGuest())setTimeout(()=>{const b=JSON.stringify(state);try{efeaFix();altoFix();}catch(e){}if(JSON.stringify(state)!==b){state=JSON.parse(b);efeaFix();altoFix();commit();}},0);},   // el host aplica el POE-EFEA a los carros que ubicó un ayudante
+    if(!lobbyGuest())setTimeout(()=>{const b=JSON.stringify(state);try{efeaFix();altoFix();}catch(e){}if(JSON.stringify(state)!==b){state=JSON.parse(b);efeaFix();altoFix();commit();}},0);},   // el host aplica el POE-EFEA a los carros que ubicó un ayudante
   replaceState(st){state=normState(Object.assign(newState(),JSON.parse(JSON.stringify(st))));recPrev=null;selected=null;editingId=null;pendingFront=null;undoStack=[];
     lastSaved=JSON.stringify(state);LS.set(KEY_STATE,lastSaved);applySettings();mkUnits.forEach(r=>r.el._h='');render();},
   toast:(...a)=>toast(...a),openModal:(...a)=>openModal(...a),closeModal:()=>closeModal(),loadQRLib:()=>loadQRLib(),drawQR:(t,p)=>drawQR(t,p),
