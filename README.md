@@ -49,7 +49,7 @@ Croquis PM propone que **el croquis sea un tablero vivo**:
    |---|---|
    | `10-0-1`, `INCENDIO`, `SEGUNDA ALARMA DE INCENDIO`… | Nombre del incidente (si está vacío o es el mismo lugar) y salida: `10-0` → despacho inicial, `INCENDIO` → 1ª alarma, `SEGUNDA ALARMA` → 2ª…, `SALE … A …` → *Sin alarma* |
    | `CLAUDIO GAY / ABATE MOLINA, ESTACIÓN CENTRAL` | Busca el cruce en el mapa |
-   | `BT-18 (Como PAS)`, `RX-8 (Como RIT)`, `H-17 (Como Cascada)` | Función del carro (PAS, RIT, Puesto de aire); la pastilla PAP/PAS aparece al ubicarlo |
+   | `BT-18 (Como PAS)`, `RX-8 (Como RIT)`, `H-17 (Como Cascada)` | Función del carro (PAS, RIT, Puesto de aire); la pastilla PAP/PAS aparece al ubicarlo o al darle la función, junto a ese carro (aunque haya otra cerca), y se mueve con él |
    | `B-9 (Alimenta Mecánica)` | Función del carro con el carro al que alimenta, tomado del mismo despacho: *Alimenta M-9* |
 | `QR-8 (Q-8)` | Nota del carro (*Como Q-8*) |
    | `B-1 QN` | Carro de otro cuerpo (`B-1QN`), distinto del `B-1` |
@@ -95,6 +95,21 @@ Croquis PM propone que **el croquis sea un tablero vivo**:
 - **Panel del carro:** estado, una o varias funciones, quién está **a cargo** y la **dotación** al inicio y al final (bomberos en el carro). Estos datos alimentan los formularios SCI-211 y la Planilla A del DPOCI.
 - **Colores y funciones:** se editan en *Ajustes*.
 
+#### Control de agua (estanques y caudal)
+
+Siempre activo en **Jugar en solitario**; en un incidente real o en el modo estudio se enciende en *Ajustes → Control de agua*. Sirve para que el ejercicio no permita sacar líneas sin límite:
+
+- Cada bomba tiene **estanque** y **capacidad de bomba**: B 3.000 L y 3.000 L/min · BX 2.500 L y 2.000 L/min · BM 2.000 L y 3.000 L/min · BT 10.000 L y 3.000 L/min · Z 15.000 L y 1.500 L/min. Los demás carros no bombean.
+- Cada **línea de ataque gasta** según su diámetro: 38 mm 350 · 45 mm 450 · 52 mm 500 · 70 mm 900 L/min · monitor 1.900 L/min (sin diámetro en el rótulo cuenta como 52 mm). Tiene que estar **conectada a un carro** (o a una división) para tener agua.
+- El agua **entra** por las líneas de abastecimiento desde un grifo (1.500 L/min; 0 si está marcado sin agua) o desde otro carro, limitada por la manguera: 75 mm 1.200 · 110 mm 2.500 · LDH 125 mm 4.000 L/min. Las divisiones y manifolds reparten lo que les llega.
+- Si sale más de lo que entra, el **estanque baja**: la pieza muestra una barrita (azul, ámbar, roja) y el panel del carro dice cuánto entra, cuánto sale y en cuántos minutos se vacía. Al 25 % y al quedar vacío se anota en la bitácora.
+- Con el estanque vacío, las líneas reciben solo lo que entra, repartido entre todas. Bajo el 60 % de su caudal quedan **sin presión**: se ven grises con el rótulo *sin agua* y en solitario **no cuentan** para los eventos ni la evaluación.
+- Son valores aproximados; una plantilla puede cambiarlos (`"agua": {"pump": {...}, "line": {...}, "hose": {...}, "grifo": 1500}`).
+
+#### Personal: dotación, equipos y disponibles
+
+Cada carro tiene su *Dotación* (inicio y final). Los equipos (líneas de ataque, ByR, RIT, escalas, ventilación, evacuación, remoción y especialidades) tienen un campo **Bomberos en el equipo** con un valor por defecto (2; RIT y especialidades 4) que se ajusta con − y +. Si el rótulo del equipo nombra un carro (`B-9`, `52 mm · B-2`), esos bomberos se descuentan de su dotación. En *Carros → En escena* aparece el resumen **👥 bomberos · en equipos · disponibles**, y el panel de cada carro muestra en qué equipos está su gente y cuántos le quedan (en rojo si asignaste más de los que tiene). Las ambulancias (S) y los carros X no suman al personal: hacen labores propias.
+
 ### 3.2 Estados
 
 | Estado | Cómo se ve | Equivale en la pizarra a |
@@ -118,6 +133,8 @@ La barra superior resume la escena: cuántos están en escena, trabajando, sin f
 
 Se cambia con las pestañas sobre el mapa o con `Tab`. La imagen exportada indica en qué vista se hizo. Estructura, **líneas de ataque**, trazo, texto y lados A–D están en ambas. En Territorio las líneas de ataque se ven sin rótulo ni tipo de pitón: alejando el mapa se sigue viendo dónde hay líneas y cuántas.
 
+Los **rótulos de las estructuras** (por ejemplo *Casa incidente · adobe*) aparecen solo al pasar el mouse sobre la estructura o con ella elegida, para que no tapen el mapa.
+
 #### Edificios de varios pisos
 
 El mapa muestra la planta (el techo), así que los pisos se resuelven como en la pizarra:
@@ -126,7 +143,7 @@ El mapa muestra la planta (el techo), así que los pisos se resuelven como en la
 |---|---|
 | Pisos de la estructura | En su panel: pisos (1–99) y subterráneos |
 | Piso de cada elemento | Víctimas, foco, MAYDAY, RIT, texto, fuego, humo, colapso, muro y líneas de ataque tienen botones de *Piso* (S1… P1, P2… Techo). En el mapa llevan la etiqueta `P2`, `S1` o `Techo` |
-| Columna de pisos | Junto al edificio, en la vista Estructura: una fila por piso con **íconos** de lo que pasa en él: llama (fuego), nube (humo), víctima con su cantidad, línea con flecha (líneas trabajando, con cantidad), ventilador azul (inyecta) o gris (extrae), exutorio, triángulo (riesgo de colapso), pastilla RIT, escalas, ByR, remoción y especialidades (USAR, HazMat, GRIMP), víctimas rescatadas en verde, el texto de las notas de ese piso (por ejemplo *Red seca rota*) y pastilla MAYDAY. El **piso fuego −2** se marca solo con la etiqueta `F−2`: ahí se conecta la línea que sube al piso del fuego y espera el RIT. En edificios altos la lista se desplaza con la rueda del mouse y el botón ⤢ la abre completa; al abrirse muestra el piso con fuego. El botón del embudo deja solo los pisos con algo (los demás se resumen como `⋮ 5 pisos`) |
+| Columna de pisos | Junto al edificio, en la vista Estructura. El encabezado dice a qué estructura corresponde (*Pisos · Casa incidente*) y al pasar el mouse sobre el cuadro la estructura se resalta en amarillo en el mapa. Una fila por piso con **íconos** de lo que pasa en él: llama (fuego), nube (humo), víctima con su cantidad, línea con flecha (líneas trabajando, con cantidad), ventilador azul (inyecta) o gris (extrae), exutorio, triángulo (riesgo de colapso), pastilla RIT, escalas, ByR, remoción y especialidades (USAR, HazMat, GRIMP), víctimas rescatadas en verde, el texto de las notas de ese piso (por ejemplo *Red seca rota*) y pastilla MAYDAY. El **piso fuego −2** se marca solo con la etiqueta `F−2`: ahí se conecta la línea que sube al piso del fuego y espera el RIT. En edificios altos la lista se desplaza con la rueda del mouse y el botón ⤢ la abre completa; al abrirse muestra el piso con fuego. El botón del embudo deja solo los pisos con algo (los demás se resumen como `⋮ 5 pisos`) |
 | Mover la columna | Se arrastra desde su encabezado negro y queda en ese lugar respecto del edificio, aunque se cambie de vista o de zoom; doble clic en el encabezado la devuelve a su lugar |
 | Ver un piso | Clic en una fila: todo lo que está dentro del perímetro del edificio y no es de ese piso se atenúa, incluidos pitones, mangueras y accesos sin piso (de una línea que entra desde la calle solo se atenúa el tramo de adentro) (lo de afuera y la vista Territorio no cambian; un MAYDAY activo nunca se atenúa) y lo que se agregue dentro del edificio queda en ese piso. *Ver todos* vuelve a mostrar todo |
 
@@ -175,6 +192,20 @@ Las herramientas de capacitación (fases, reloj de ejercicio, barra de estudio) 
 - **Fases del escenario** (Menú → *Modo estudio* → *Fases del escenario…*). Cada fase guarda una copia completa del croquis (carros, zonas, mangueras, marcas y bitácora) con la hora del incidente en ese momento. Con la barra ◀ ▶ que aparece sobre la barra inferior, el instructor avanza o retrocede entre fases. En el lobby, todos ven la fase que elige el host. Las fases viajan en el archivo `.json` y en el link del escenario.
 - **Controles del reloj en modo estudio:** junto a *Hora* y *Tiempo* aparecen, solo para el instructor, controles como los de una repetición: retroceder 1 min, ▶ / ❚❚, adelantar 1 min y velocidad 1×, 2×, 4× u 8×. El menú del reloj (clic en *Hora* o *Tiempo*) tiene una segunda sección *Modo estudio* con los mismos controles, más −5 y +5 min. En la vista *Real*, *Hora* y *Tiempo* se ven en rojo y muestran el minuto del real que se está mirando.
 - **Reloj de ejercicio** (clic en *Hora* o *Tiempo*; solo aparece en modo estudio o si quedó activo al recorrer fases). La hora y el contador siguen al incidente simulado: *Partir en cero* (desde el inicio, en pausa), *Pausar / Reanudar*, *−5 / +5 min* y *Volver a la hora real*. Mientras está activo, la hora se ve en ámbar y todo lo que se anota queda con la hora del ejercicio. Al ir a una fase, el reloj queda en la hora de esa fase y en pausa.
+
+#### Jugar en solitario
+
+*Menú → Capacitación → Jugar en solitario…* abre una **plantilla de escenario** que corre sola con el reloj, sin instructor:
+
+- La Central despacha y cada carro **llega a su hora** (aparece en *Por ubicar*, con aviso); la barra naranja muestra los que vienen *en camino*.
+- **Pedir alarma** en esa barra despacha la siguiente (Alarma de incendio, 2ª, 3ª) con sus propios tiempos de llegada.
+- **Dotación al azar:** cada carro llega con entre 1 y 8 bomberos (S y X no llevan conteo) (queda en *Dotación* del panel del carro). Desde que se da la Alarma de incendio siguen llegando voluntarios en particular, de 1 a 3 cada pocos minutos (más seguido con 2ª y 3ª alarma), que se suman a un carro en el lugar; queda anotado en la bitácora y la barra muestra el total 👥 en el lugar.
+- Lo que informan la Central, los vecinos o los oficiales llega por **radio 📻**: el último mensaje queda en la barra naranja (el más nuevo parpadea, los críticos con borde rojo), suena un aviso (🔔/🔇 para silenciarlo) y todo queda en la bitácora: humo, víctimas reportadas, propagación, colapsos, cambios de viento.
+- **Algunos eventos dependen de lo que hagas**: sin una línea a tiempo el fuego crece, sin ByR la víctima no sale, sin línea en la colindante el fuego pasa por el entretecho, sin RIT un MAYDAY dura más.
+- El reloj se pausa o acelera con los controles junto a la hora.
+- Al terminar (o con *Terminar*) aparece una **evaluación** con los puntos clave cumplidos ✓ y no cumplidos ✗; las ✗ se pueden anotar como lecciones aprendidas. El croquis queda como terminó, y la grabación permite revisarlo.
+
+Plantilla incluida: **10-0-1 · Casa de adobe subdividida · Barrio Yungay** (ficticia, unos 35 min). Casa de un piso con altillo y 8 piezas arrendadas, entretecho común con las vecinas y un taller de muebles al lado. El despacho y los tiempos se aproximaron a despachos reales del sector. Las plantillas son archivos `.json` en `escenarios/` (o se abren desde archivo), con el estado inicial, el despacho por alarma, los eventos con su minuto y sus condiciones, y la evaluación.
 
 #### Edificios de altura (POE-EFEA)
 
@@ -229,7 +260,7 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo, texto y 
 | Equipos → Remoción | — | Estructura | Remoción (gancho tipo New York hook); lleva compañía y piso |
 | Equipos → ★ Especialidades | — | Estructura | **USAR** (búsqueda y rescate urbano: casco amarillo), **HazMat** (materiales peligrosos: rombo de colores), **GRIMP** (Grupo de Reconocimiento e Intervención en Medios Peligrosos: rollo de cuerda) y **Patrimonial** (unidad de salvamento patrimonial: armario cubierto a medias por una lona, como la que usaban los guardias de propiedad para proteger muebles); llevan compañía y piso |
 | Puesto de Comando | `2` | Territorio | Rectángulo naranja con **PC** (estándar SCI) |
-| Punto de interés | `I` | ambas | Círculo morado con una **i** y un texto de detalle, para marcar algo que no tiene otro ícono (un estanque de gas, un perro suelto, un acceso por pasaje). Lleva piso si está dentro de la estructura |
+| Punto de interés | `I` | ambas | Círculo morado con una **i** y un texto de detalle, para marcar algo que no tiene otro ícono (un estanque de gas, un perro suelto, un acceso por pasaje). Lleva piso si está dentro de la estructura El texto aparece al pasar el mouse o con el punto elegido, para no tapar el mapa. En su panel, **✓ Resuelto** lo deja semitransparente con un ✓ (como una víctima rescatada) y lo anota en la bitácora. |
 | *(todas las instalaciones)* | | | PC, E, ACV, PAP, PAS y piscina llevan un **detalle** opcional bajo el ícono, por ejemplo quién está a cargo; el ícono no cambia |
 | PAP → PAS | | Territorio | En el panel del PAP se elige **a qué PAS abastece** (con un solo PAS se une solo). Una **línea punteada** une ambos con la distancia; sobre **2 km** la línea y el rótulo pasan a rojo con *+1 cisterna* (POE-SAAC). El panel del PAS muestra cuántos PAP lo abastecen |
 | Zona de espera | `7` | Territorio | Círculo amarillo con **E** |
@@ -301,7 +332,9 @@ Las **opciones de mapa** están en el menú ⋯ (arriba a la derecha): satélite
 
 #### Viento
 
-En la esquina inferior derecha del mapa hay una **rosa de los vientos**: la flecha azul muestra **hacia dónde va el viento** (y el humo), y al lado van la velocidad, de dónde viene y las ráfagas. Si hay un edificio de 8 pisos o más, se agrega el viento a la altura del edificio (80, 120 o 180 m), que suele ser bastante más fuerte. Es un pronóstico de modelos para el sector, no una medición en el lugar: entre edificios el viento cambia. Con clic se ve el detalle y se puede **anotar el viento observado** en el lugar, que pasa a mostrarse en vez del pronóstico (queda en la bitácora). Se puede ocultar en *Ajustes*. Al pasar el mouse por encima se agranda y muestra el viento en altura y, si se anotó el observado, también el pronóstico; con un clic se abre el detalle completo.
+En la esquina inferior derecha del mapa hay una **rosa de los vientos**: la flecha azul muestra **hacia dónde va el viento** (y el humo), y al lado van la velocidad, de dónde viene y las ráfagas. Si hay un edificio de 8 pisos o más, se agrega el viento a la altura del edificio (80, 120 o 180 m), que suele ser bastante más fuerte. Es un pronóstico de modelos para el sector, no una medición en el lugar: entre edificios el viento cambia. Con clic se ve el detalle y se puede **anotar el viento observado** en el lugar, que pasa a mostrarse en vez del pronóstico (queda en la bitácora). Con viento observado, la rosa muestra **dos flechas**: naranja el observado y azul el pronóstico. Se puede ocultar en *Ajustes*. Al pasar el mouse por encima se agranda y muestra el viento en altura y, si se anotó el observado, también el pronóstico; con un clic se abre el detalle completo.
+
+**Pluma de humo:** desde cada foco activo (marcador de fuego no extinguido o área de fuego) se dibuja un cono gris punteado hacia donde sopla el viento. Su largo crece con la velocidad (unos 120 m más 30 m por cada km/h, hasta 900 m) y se ajusta al cambiar el viento o al anotar el observado. Es una **zona sugerida** para pensar en evacuación, ventilación y en dónde no poner el puesto de mando ni la zona de espera; no es un modelo de dispersión. Se apaga en *Opciones de mapa → Humo (viento)*.
 
 ### 3.6 Bitácora
 
@@ -320,9 +353,11 @@ La pestaña **Bitácora** (junto a *Carros*, arriba de la columna izquierda) es 
 - El Puesto de Comando se anota como **7-0** y la Zona de espera como **12-13**; un carro que se retira queda con **(6-9)** y uno en su cuartel con **(6-10)**.
 - El despacho pegado con una clave 10 pone su nombre en el título (`10-0-2` → *Estructural edificio (4 o más pisos)*); un **10-0-6** recuerda las zonas ZTP/ZAP de incendio patrimonial.
 - **Correcciones:** un cambio dentro del primer minuto corrige la misma línea (por ejemplo, elegir el piso justo después de poner el marcador). Lo que se **deshace** queda **tachado**, no se borra.
-- **Filtros:** Todo, Críticos (MAYDAY, víctimas, riesgos), Carros y Notas. Clic en una línea lleva el mapa a ese lugar.
+- **Filtros:** Todo, Críticos (MAYDAY, víctimas, riesgos), Carros, Notas y ★ Lecciones. Clic en una línea lleva el mapa a ese lugar.
+- **Lecciones aprendidas:** la estrella ☆ al pasar sobre una línea la marca como lección, durante el incidente o al revisarlo después. Queda resaltada en ámbar, tiene su propio filtro, va marcada con ★ en el `.txt` y el `.csv`, y el `.txt` agrega al final un resumen *Lecciones aprendidas*. Viaja en el respaldo `.json` y en el escenario.
 - **Exportar:** `.txt` para el parte o informe, o planilla `.csv`. La bitácora también va dentro del respaldo `.json`.
 - **Recordatorio de PAR** (opcional, en *Ajustes*): cada 10, 15, 20 o 30 min aparece un aviso; *PAR realizado* lo anota y reinicia el plazo.
+- **Tiempo con ERA por equipo:** cada equipo que entra lleva su propio tiempo, no el carro: pitones (línea de ataque), RIT, ByR, escalas, evacuación, remoción y especialidades. En el panel del equipo, *🫁 Ingresa con ERA* inicia un contador que se ve sobre el marcador o junto al rótulo del pitón (`🫁 12′30`). A los 2/3 del tiempo elegido en *Ajustes* (20 de 30 min, por defecto) se pone ámbar y anota *preparar relevo*; al cumplirlo se pone rojo, parpadea y anota *debe salir* como crítico. *Salió* lo detiene y anota cuánto estuvo dentro. Complementa el PAR: el PAR cuenta personas y el ERA cuenta aire.
 
 ### 3.7 Formularios SCI
 
@@ -370,6 +405,7 @@ Quedan en blanco: quién pidió el recurso (1), el **tipo** (4, aún no normado)
 - **Planilla A · Labores por máquina:** un carro por renglón en orden de llegada, con máquina, quién está a cargo, personal (dotación de inicio y final si cambió), si está armado a grifo (*Sí* o *Seco*), función (o su estado si no está trabajando) y ubicación (lado y calle donde está el carro). Más de 26 carros agregan hojas.
 - **Planilla B · Trenes de abastecimiento:** cada tren como en la vista de trenes de la app. A la izquierda, en *Máquinas de ataque*, los carros más cerca del fuego con sus pitones y su grifo (ej: *2P/G*; una trifurcación que solo reparte a pitones se suma a su carro); hacia la derecha los que los alimentan, con conexiones, piscinas y diámetros, hasta el PAP y el PAS.
 - **Planilla C · Croquis del área de trabajo:** la misma vista de calles centrada en la estructura del SCI-201.
+- **Imagen del croquis en las planillas:** se recorta a lo desplegado (estructuras, carros, equipos, líneas y grifos en uso a menos de ~260 m) con la proporción del recuadro de cada planilla, con piezas más chicas, sin rótulos negros y con las pastillas de lados A–D pequeñas, para que se lea bien impreso.
 
 Queda en blanco el nombre y código del oficial de Comandancia que completó el registro. La calle de cada carro se busca en OpenStreetMap (Photon) solo con su ubicación.
 
@@ -411,6 +447,13 @@ Funciones que necesitan un servidor propio y quedan anotadas para esa etapa:
 - **Planos compartidos en el lobby:** subir la imagen al servidor y repartir solo el enlace, para que todos vean el mismo plano.
 - **Planos DXF/DWG** (vectoriales, con capas por piso).
 - **Imágenes en el chat del lobby.**
+- **Biblioteca de escenarios compartida:** los escenarios de capacitación guardados en el servidor, para que cualquier instructor los cargue sin pasar archivos.
+- **Memoria por dirección:** al abrir un incidente en una dirección ya atendida, mostrar incidentes previos, planos, accesos y grifos que fallaron.
+- **Pre-planes de edificios críticos:** planos, accesos, red seca/húmeda y contactos cargados de antemano (información sensible, solo en el servidor institucional).
+- **Grifos con fallas:** mapa acumulado de grifos marcados sin agua, con reporte para Aguas Andinas.
+- **Tablero de Comandancia:** vista con todos los incidentes activos de la ciudad.
+- **Fotos y videos georreferenciados** en el chat y la bitácora.
+- **Mapa de calor y tiempos por sector:** sensible si se usa para evaluar compañías; definir antes quién lo ve.
 
 ## 4. Créditos y autoría
 
@@ -480,6 +523,7 @@ index.html   ← la aplicación completa (lo que publica GitHub Pages)
 lobby.js     ← lobby en vivo (conexión, chat y niveles); LOBBY.md lo explica
 local/       ← versión sin conexión para Windows (servidor local, mapa y buscador)
 forms/       ← planillas de los formularios SCI (201, 207, 211) y del DPOCI
+escenarios/  ← plantillas para jugar en solitario
 docs/        ← capturas y video de este README
 .nojekyll    ← GitHub Pages sirve los archivos tal cual
 ```
