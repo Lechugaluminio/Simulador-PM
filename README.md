@@ -94,6 +94,21 @@ Croquis PM propone que **el croquis sea un tablero vivo**:
 - **Salida:** cada pieza indica si llegó en el **despacho inicial**, en la **1ª a 6ª alarma** o **sin alarma** (salida individual); se cambia con un clic en su etiqueta en la lista de carros.
 - **Panel del carro:** estado, una o varias funciones, quién está **a cargo** y la **dotación** al inicio y al final (bomberos en el carro). Estos datos alimentan los formularios SCI-211 y la Planilla A del DPOCI.
 - **Colores y funciones:** se editan en *Ajustes*.
+- **Funciones RAVES:** los carros de altura (Q, BM, M y MX) solo ofrecen las funciones del POE de posicionamiento del material mayor de altura, en su orden de prioridad: **R**escate, **A**cceso / escape, **V**entilación, **E**xtinción y **S**tand by, más *Iluminación* y *Corte de propagación*. La QR suma además las del rescate (RIT y ByR). Cualquier otra se puede escribir a mano en *Otra función*.
+
+#### Tamaño real de los carros
+
+Al acercar el mapa (cuando un carro mide en pantalla más que su ficha), cada carro se dibuja **a su tamaño real**, como un rectángulo con la cabina más oscura adelante y su código adentro. Así se ve si caben dos carros en la misma cuadra o en la misma vereda. Al alejar el mapa vuelven a ser fichas.
+
+| Carros | Medida (ancho × largo) | Como el |
+|---|---|---|
+| B y demás bombas (BX, BT…), R, RX, H, RH y Z | 2,5 × 9,5 m | B-13 |
+| BM, Q y QR | 2,5 × 12 m | BM-13 |
+| M y MX | 2,5 × 14 m | MX-13 |
+| S, X, K, J y el resto | 2 × 6 m | una camioneta |
+
+- **Rumbo:** al ubicarlo, el carro queda paralelo al borde más cercano de una estructura (a menos de 30 m); si no hay, toma el rumbo del último carro girado. Se gira en su panel (*Orientación*: ⟲ 15°, ⟳ 15°, ⟳ 90°, *Dar vuelta* y *Alinear con la estructura*) o con las teclas `,` y `.` con el carro seleccionado.
+- **Espacio de trabajo del material mayor de altura (Q, BM, QR, M y MX):** el doble de ancho (patas extendidas) y **10 m libres detrás** (radio de trabajo del POE PMMA). Se ve como un borde punteado morado al pasar el mouse sobre el carro, al seleccionarlo o mientras se arrastra cualquier carro. Si un carro queda adentro, la app avisa y el espacio se marca en rojo hasta que se despeje.
 
 #### Control de agua (estanques y caudal)
 
@@ -240,9 +255,9 @@ Con un despacho `10-0-2`, o una estructura de **4 o más pisos**, la app aplica 
   | 3ª bomba | Alimenta a la 1ª mecánica · Control de lobby · Ventilación |
   | 4ª bomba | Corte de propagación (armada alternativa) |
   | 5ª bomba | Alimenta a la 4ª · Respaldo |
-  | 1er portaescalas (Q) | ByR · RIT |
-  | 2º portaescalas | Iluminación (red inerte) · Puesto médico |
-  | 1ª y 2ª mecánica (M/MX) | Rescate exterior |
+  | 1er portaescalas (Q) | Rescate |
+  | 2º portaescalas | Iluminación (red inerte) |
+  | 1ª y 2ª mecánica (M/MX) | Rescate |
   | 1er rescate (R/RX) | RIT (releva a la del 1er portaescalas) |
   | 1er cisterna (Z/BT) | Abastecimiento (a la 2ª, 3ª o 5ª bomba, según el CI) |
 
@@ -268,7 +283,7 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo, texto y 
 | Humo | `U` | Estructura | Marcador de nube gris donde hay humo, con nota y piso (como el foco). Al marcarlo *ventilado* queda como un ícono chico de viento |
 | Equipos → Ventiladores | `W` | Estructura | Ventilador que **inyecta aire** (azul) o **extrae humo** (gris), con flecha hacia donde va el aire (al ponerlo apunta solo hacia el edificio o hacia afuera), o **exutorio abierto** (salida de humo arriba de la caja de escala). Lleva piso |
 | Zonas → Muro con riesgo | `M` | Estructura | Franja amarilla y negra sobre el muro con riesgo de colapso |
-| Accesos | — | ambas (el botón está en Territorio) | Flecha cuyo cuerpo es una escala, con la punta verde, del carro (Q, M, BM) o de la base de la escala hasta donde llega: escala de mano a una ventana, escala telescópica al techo o brazo con ascensor para evacuar (se detalla en el rótulo si hace falta). Queda unida al carro (lo sigue si se mueve). Parte *Sin piso*; con piso asignado aparece en la columna de pisos y, en Estructura, se ve al seleccionar ese piso |
+| Accesos | — | ambas (el botón está en Territorio) | Flecha cuyo cuerpo es una escala, con la punta verde, del carro (Q, M, BM) o de la base de la escala hasta donde llega: escala de mano a una ventana, escala telescópica al techo o brazo con ascensor para evacuar (se detalla en el rótulo si hace falta). Queda unida al carro (lo sigue si se mueve). Parte *Sin piso*; con piso asignado aparece en la columna de pisos y, en Estructura, se ve al seleccionar ese piso || Accesos | — | ambas (el botón está en Territorio) | Flecha cuyo cuerpo es una escala, con la punta verde, del carro (Q, M, BM) o de la base de la escala hasta donde llega: escala de mano a una ventana, escala telescópica al techo o brazo con ascensor para evacuar (se detalla en el rótulo si hace falta). Queda unida al carro (lo sigue si se mueve). Parte *Sin piso*; con piso asignado aparece en la columna de pisos y, en Estructura, se ve al seleccionar ese piso Una línea de ataque que parte desde la **punta verde** de la escala de un Q, QR, BM, M o MX queda conectada a ese carro: recibe el agua que le llega al carro (por ejemplo, un B que alimenta al Q), sigue a la punta si se mueve la escala y en los trenes cuenta como pitón del carro (*escala Q-8 → pitón*). |
 | Pitones (en Territorio) / Equipos → Pitones (en Estructura) | `L` | ambas | Del carro al pitón. La punta es el pitón: flecha llena (manual), doble (monitor) o hueca (espuma). Diámetro de 38, 45, 52 o 70 mm y color a elegir |
 | Foco | `1` | ambas | Llama en el punto de origen. Al marcarlo *extinto* queda como un ícono chico de mecha recién apagada |
 | Víctima | `X` | Estructura | Víctima confirmada con cantidad; al marcarla *rescatada* queda como un punto verde chico. Su panel registra para el SCI-207 nombre, sexo, edad, clasificación por color (rojo, amarillo, verde, negro), traslado y hora del traslado (automática), por cada víctima del marcador |
@@ -536,6 +551,7 @@ Al ser de código abierto y funcionar en el navegador, busca evitar barreras de 
 | `L` `K` | Línea de ataque / Trazo |
 | `1` `2` `5`…`0` | Foco, PC, MAYDAY, RIT, Zona de espera, ACV, PAP, PAS |
 | `T` | Texto |
+| `,` `.` | Girar 15° el carro seleccionado |
 | `A` | Orientar con el lado A abajo |
 | `N` | Norte arriba |
 | `Z` | Encuadrar todo |
