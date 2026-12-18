@@ -3186,8 +3186,7 @@ function aguaLineHTML(s){if(!aguaOn())return '';const x=AG.line[s.id];if(!x)retu
    y el jugador responde con las herramientas normales: ubicar carros, desplegar equipos, pedir alarmas.
    Al terminar, una evaluación con los puntos clave del escenario.
    ========================================================= */
-const SOLO_LIB=[{file:'escenarios/solitario-10-0-1-yungay.json',titulo:'10-0-1 · Casa de adobe subdividida · Barrio Yungay',det:'Casa de un piso con altillo, 8 piezas arrendadas, entretecho común con las vecinas. Unos 35 min de juego.'},
-  {file:'escenarios/solitario-10-0-3-torax.json',titulo:'10-0-3 · Hospital del Tórax · oxígeno y gas licuado',det:'Amago con fuga de oxígeno en el 3er piso y matriz de GLP rota en el patio; comando unificado con el hospital y decisiones por radio. Unos 32 min.'}];
+const SOLO_LIB=[{file:'escenarios/solitario-10-0-1-yungay.json',titulo:'10-0-1 · Casa de adobe subdividida · Barrio Yungay',det:'Casa de un piso con altillo, 8 piezas arrendadas, entretecho común con las vecinas. Unos 35 min de juego.'}];
 const SOLO_AL={1:'1ª Alarma de incendio',2:'2ª Alarma de incendio',3:'3ª Alarma de incendio',4:'4ª Alarma de incendio',5:'5ª Alarma de incendio',6:'6ª Alarma de incendio'};
 const soloOn=()=>!!(state&&state.solo);
 const soloMin=()=>(NOW()-state.startedAt)/60000;
