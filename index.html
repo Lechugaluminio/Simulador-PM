@@ -169,6 +169,8 @@ body.shown-real #map::after{content:'El instructor está mostrando el incendio R
 #solobar button{border:1px solid var(--line);background:var(--bg);color:var(--fg);font:700 14px/1 var(--fb,Arial);padding:8px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}#solobar button.sal{background:#dc2626;border-color:#dc2626;color:#fff}
 #solobar .stt{font:800 15px/1 var(--fb,Arial);color:#d97706;white-space:nowrap}#solobar .sbt{font:800 15px/1 var(--fb,Arial);white-space:nowrap}#solobar small{font-weight:500;opacity:.7}
 #solobar .srq{flex-basis:100%;display:flex;flex-direction:column;gap:6px}#solobar .sq{background:#fff7ed;border:2px solid #f59e0b;border-radius:10px;padding:8px 10px;font:600 14px/1.3 var(--fb,Arial);color:#111}#solobar .sq b{display:block;font-size:12px;color:#b45309;margin-bottom:3px}#solobar .sqo{display:flex;flex-direction:column;gap:5px;margin-top:7px}#solobar .sqo button{text-align:left;white-space:normal;font-size:13.5px;background:#fff}#solobar .sqo button:hover{border-color:#f59e0b}
+#solobar.min .spaso>:not(b),#solobar.min .stc{display:none}#solobar.min .spaso{font-size:0;padding:4px 9px}#solobar.min .spaso b{font-size:12.5px;margin:0}#solobar.min .sr{font-size:0}#solobar.min .sr b{font-size:12px}
+#solobar .spaso{flex-basis:100%;background:#fffbe8;color:#2a2410;border:2px solid #f2b705;border-radius:8px;padding:7px 10px;font-size:13px;line-height:1.4;max-height:210px;overflow:auto}#solobar .spaso b{display:block;color:#8a5a00;margin-bottom:3px}
 #solobar .srad{flex-basis:100%;display:flex;flex-direction:column;gap:4px;max-height:190px;overflow:auto}
 #solobar .sr{font:500 13.5px/1.3 var(--fb,Arial);padding:6px 9px;border-radius:8px;background:var(--hover);border-left:4px solid #0b84d8}#solobar .sr b{display:block;font-size:12px;color:var(--muted);margin-bottom:1px}
 #solobar .sr.crit{border-left-color:#dc2626}#solobar .sr:not(:first-child){opacity:.7;font-size:12.5px}
@@ -551,8 +553,8 @@ body.sun #flyZonas .zn{border-width:4px}
 body.fork #top{border-bottom-color:#7c3aed}
 body.fork #shareWrap,body.fork #search,body.fork .master-only{display:none!important}
 /* solo ver (niveles del lobby) */
-body.ro #tools,body.ro #flyZonas,body.ro #flyInst,body.ro #panel,body.ro #sideCarros>.sec:first-child,body.ro #sideLog>.sec:first-child,body.ro .master-only,body.ro #shareWrap,body.ro #search,
-body.ro #menu [data-menu=grifos],body.ro #menu [data-menu=localupd],body.ro #viewbar [data-act=undo],body.ro #sideTabs [data-st=sci]{display:none!important}
+body.ro #tools,body.ro #flyZonas,body.ro #flyInst,body.ro #panel,body.ro #sideCarros>.sec:first-child,body.ro #sideLog>.sec:first-child,body.ro:not(.lv5) .master-only,body.ro #shareWrap,body.ro #search,
+body.ro:not(.lv5) #menu [data-menu=grifos],body.ro:not(.lv5) #menu [data-menu=localupd],body.ro #viewbar [data-act=undo],body.ro #sideTabs [data-st=sci]{display:none!important}
 body.ro #tray,body.ro #sceneList,body.ro #outList,body.ro #title{pointer-events:none}
 body.ro #sideCarros .help{display:none}
 body.lv1 #viewTabs [data-view=estr],body.lv1 #sideTabs [data-st=log],body.lv1 #lobbyChat,body.lv1 #side,body.lv1 #btnSide{display:none!important}
@@ -825,6 +827,8 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
       <button data-mode="mk:pap" title="Puesto de abastecimiento primario (9)"><span class="ic"><span class="m-circ acv">PAP</span></span>Puesto de abastecimiento primario</button>
       <button data-mode="mk:pas" title="Puesto de abastecimiento secundario (0)"><span class="ic"><span class="m-circ acv">PAS</span></span>Puesto de abastecimiento secundario</button>
       <button data-mode="mk:piscina" title="Piscina (estanque) que alimenta a una BT o a un PAP"><span class="ic"><span class="m-pisc"><svg viewBox="0 0 24 14"><path d="M3 5c2-2 4-2 6 0s4 2 6 0 4-2 6 0M3 10c2-2 4-2 6 0s4 2 6 0 4-2 6 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/></svg></span></span>Piscina</button>
+      <button data-mode="mk:grifo" title="Grifo puesto a mano (por ejemplo, uno que no aparece en el mapa de Aguas Andinas)"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22"><circle cx="12" cy="12" r="8.5" fill="#ffd60a" stroke="#111" stroke-width="1.8"/><text x="12" y="16.2" text-anchor="middle" font-size="11" font-weight="800" fill="#111" font-family="system-ui,sans-serif">G</text></svg></span>Grifo</button>
+      <button data-mode="line:matriz" title="Matriz de agua: la cañería bajo la calle que alimenta a varios grifos. Con su diámetro, la app reparte el agua entre los grifos conectados"><span class="ic"><svg viewBox="0 0 24 24" width="22" height="22"><path d="M2 15h20" stroke="#fff" stroke-width="6" stroke-linecap="round"/><path d="M2 15h20" stroke="#1565c0" stroke-width="3.2" stroke-dasharray="4 2"/><circle cx="8" cy="8" r="3.6" fill="#ffd60a" stroke="#111" stroke-width="1.4"/><circle cx="17" cy="8" r="3.6" fill="#ffd60a" stroke="#111" stroke-width="1.4"/><path d="M8 11.6V14M17 11.6V14" stroke="#111" stroke-width="1.4"/></svg></span>Matriz de agua</button>
     </div>
     <div id="phbar" style="display:none"></div>
     <div id="stbar" style="display:none"></div>
@@ -880,7 +884,7 @@ function renderWaveSeg(){const cur=state.addWave||'D';const b=([v,t,l],lab)=>`<b
   $('#waveSeg').innerHTML=`<div class="wvg">${b(WAVES[0],'Despacho')}${b(WAVES[1],'Sin alarma')}</div><div class="wvg"><span class="wvl2">Alarma</span>${WAVES.slice(2).map(w=>b(w)).join('')}</div>`;}
 const XSVG='<svg class="xx" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M3 3L97 97M97 3L3 97" stroke="#000" stroke-opacity=".8" stroke-width="5" vector-effect="non-scaling-stroke"/><path d="M3 3L97 97M97 3L3 97" stroke="#fff" stroke-width="1.6" vector-effect="non-scaling-stroke"/></svg>';
 const MARK_LABEL={vent:'Ventilación',humo:'Humo',piton:'Pitón',victima:'Víctima',fuego:'Foco de fuego',pm:'Puesto de Comando (PC)',espera:'Zona de espera',acv:'Área de concentración de víctimas',pap:'Puesto de abastecimiento primario (PAP)',pas:'Puesto de abastecimiento secundario (PAS)',grifo:'Grifo',piscina:'Piscina (estanque)',mayday:'MAYDAY',rit:'RIT (Rapid Intervention Team)',escala:'Escala',byr:'Búsqueda y rescate (ByR)',evac:'Evacuación',div:'Conexión',remocion:'Remoción',poi:'Punto de interés',usar:'USAR (búsqueda y rescate urbano)',hazmat:'HazMat (materiales peligrosos)',grimp:'GRIMP',patrim:'Salvamento patrimonial',texto:'Texto',lado:'Lado'};
-const SHAPE_LABEL={estructura:'Estructura',fuego:'Área con fuego',colapso:'Zona de colapso',ataque:'Línea',trazo:'Trazo',humo:'Zona con humo',zhumo:'Zona de humo',zesp:'Zona especial',abast:'Línea de abastecimiento',acceso:'Acceso',corte:'Calle cortada',muro:'Muro con riesgo de colapso',zrm:'ZRM · Zona de resguardo de material mayor'};
+const SHAPE_LABEL={matriz:'Matriz de agua',estructura:'Estructura',fuego:'Área con fuego',colapso:'Zona de colapso',ataque:'Línea',trazo:'Trazo',humo:'Zona con humo',zhumo:'Zona de humo',zesp:'Zona especial',abast:'Línea de abastecimiento',acceso:'Acceso',corte:'Calle cortada',muro:'Muro con riesgo de colapso',zrm:'ZRM · Zona de resguardo de material mayor'};
 const POLY_KINDS=['estructura','fuego','colapso','humo','zrm','zhumo','zesp'];
 /* zona Especial: nombre, color y descripción a elección (ZTP y ZAP del POE patrimonial: banderola amarilla y azul) */
 const ZESP_NAMES=[['ZTP','#ffd60a','Zona de Triage Patrimonial'],['ZAP','#1d6fe0','Zona de Acopio de bienes Patrimoniales']];
@@ -890,7 +894,7 @@ const HOSE=new Set(['abast','ataque']);            // líneas de agua (se pueden
 const isHose=s=>!!s&&HOSE.has(s.kind);
 const CONN_MARKS=new Set(['grifo','pap','pas','piscina','div']);   // marcas a las que se conecta una manguera
 /* escala de cada elemento: 'terr' (urbana), 'estr' (edificio) o ambas */
-const SC_TERR=new Set(['pm','espera','acv','pap','pas','piscina','grifo','abast','corte']);
+const SC_TERR=new Set(['pm','espera','acv','pap','pas','piscina','grifo','abast','corte','matriz']);
 const SC_ESTR=new Set(['piton','humo','muro','vent','escala','byr','evac','remocion','usar','hazmat','grimp','patrim']);
 const scaleOf=k=>SC_TERR.has(k)?'terr':SC_ESTR.has(k)?'estr':'both';
 const PITON_TYPES=['38 mm','45 mm','52 mm','70 mm','Monitor','Espuma'];
@@ -901,7 +905,7 @@ const INCH_RE=/(^|[^\d])(1\s?½|1\s1\/2|1\s?¾|1\s3\/4|2\s?½|2\s1\/2|1|2|3|4)\s
 const INCH_MM={'1':'25','1½':'38','11/2':'38','1¾':'45','13/4':'45','2':'52','2½':'70','21/2':'70','3':'75','4':'110'};
 function toMM(t){if(typeof t!=='string')return t;return t.replace(INCH_RE,(all,p1,a,p2,b)=>{const k=(a||b).replace(/\s/g,'');const mm=INCH_MM[k];return mm?(p1!=null?p1:p2||'')+mm+' mm':all;});}
 function normState(st){if(!st)return st;
-  for(const u of st.units||[])if(u.fn)u.fn=u.fn.replace(/Búsqueda y rescate/g,'ByR');
+  for(const u of st.units||[])if(u.fn){u.fn=u.fn.replace(/Búsqueda y rescate/g,'ByR').replace(/\biRIT\b/g,'RIT');u.fn=[...new Set(u.fn.split(' · '))].join(' · ');}
   // 1) pulgadas → mm
   for(const m of st.marks||[]){if(m.ptype)m.ptype=toMM(m.ptype);if(m.kind==='piton'&&m.text)m.text=toMM(m.text);}
   for(const x of st.shapes||[])if(x.label&&['ataque','abast','trazo'].includes(x.kind))x.label=toMM(x.label);
@@ -940,7 +944,7 @@ function posOf(o){if(o.pos)return o.pos;const c=o.coords;return o.kind==='ataque
 const canFloor=o=>(o.pos?FLOOR_MARKS:FLOOR_SHAPES).has(o.kind);
 /* Con un piso elegido en la vista Estructura, todo lo que está dentro del perímetro de esa estructura y no es de ese piso
    queda transparente, también lo que no tiene piso (pitones, mangueras, accesos). Lo de afuera y la vista Territorio no cambian. */
-const NODIM=new Set(['estructura','lado','zrm','corte','colapso','muro','zhumo','zesp']);
+const NODIM=new Set(['estructura','lado','zrm','corte','matriz','colapso','muro','zhumo','zesp']);
 function isDim(o){if(!floorSel||settings.view!=='estr'||!o||NODIM.has(o.kind))return false;
   if(o.kind==='mayday'&&!o.piso&&o.mstate!=='resuelto')return false;   // un MAYDAY activo sin piso nunca se atenúa
   const sid=floorSel.sid;
@@ -1040,7 +1044,7 @@ const DEFAULT_SETTINGS={
     {prefix:'X',name:'Telecomunicaciones, logística e investigación de incendios',color:'#64748b'},
     {prefix:'S',name:'Ambulancia',color:'#f8fafc'}
   ],
-  eraV:2,fnV:7,functions:['Ataque','Respaldo','Corte de propagación','Red seca','Abastecimiento','PAP','PAS','ByR','iRIT','Rescate exterior','Evacuación','Ventilación','Control de lobby','Acceso','Escalas / altura','Iluminación','Puesto de aire','RIT','Hazmat','Puesto médico','Atendiendo','Comunicaciones','Transporte','Logística']
+  eraV:2,fnV:8,functions:['Ataque','Respaldo','Corte de propagación','Red seca','Abastecimiento','PAP','PAS','ByR','Rescate exterior','Evacuación','Ventilación','Control de lobby','Acceso','Escalas / altura','Iluminación','Puesto de aire','RIT','Hazmat','Puesto médico','Atendiendo','Comunicaciones','Transporte','Logística']
 };
 const FLAME_SVG='<svg viewBox="0 0 24 24"><path d="M12 1.8c.9 3.7 5.8 5.9 5.8 11.4A5.8 5.8 0 0 1 12 19a5.8 5.8 0 0 1-5.8-5.8c0-2.7 1.7-4 2-6.1 1.3 1 2 2.5 2 4 1.5-1.7 2.4-5.1 1.8-9.3z" fill="#ff3b1f" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 19c-1.9 0-3.1-1.3-3.1-3.1 0-2 1.7-2.7 2.2-4.4 1.5 1.1 4 2.4 4 4.6 0 1.7-1.3 2.9-3.1 2.9z" fill="#ffd166"/></svg>';
 
@@ -1106,9 +1110,9 @@ function shapeLog(x){const l=x.label?' · '+x.label:'';
     case 'ataque':{const rt=routeOf(x);return ['Línea de ataque'+l+fT(x)+(x.pt?' · pitón '+x.pt:'')+(rt?' · desde '+rt:''),'esc'];}case 'abast':{const rt=routeOf(x);return ['Línea de abastecimiento'+l+(rt?' · '+rt:''),'esc'];}
     case 'zrm':return ['ZRM (resguardo de material mayor)'+(x.h?' · fachada '+x.h+' m, zona '+fmtM(x.h*1.5)+' m':'')+l,'crit'];
     case 'zesp':return [zespName(x)+(x.desc?' · '+x.desc:''),'esc'];
-    case 'zhumo':return ['Zona de humo'+l+' · hacia el '+dirName(zhDir(x)),'esc'];case 'corte':return ['Calle cortada'+l,'esc'];case 'humo':return ['Humo'+fT(x)+l,'esc'];default:return null;}}
+    case 'zhumo':return ['Zona de humo'+l+' · hacia el '+dirName(zhDir(x)),'esc'];case 'corte':return ['Calle cortada'+l,'esc'];case 'matriz':return ['Matriz de agua '+matrizTxt(x)+l,'esc'];case 'humo':return ['Humo'+fT(x)+l,'esc'];default:return null;}}
 /* funciones que solo se ofrecen a ciertos tipos de carro (las demás, a todos) */
-const FN_ONLY={'Respaldo':['B','BX','BM'],'iRIT':['Q','B','BX','BM','R'],'Rescate exterior':['M','MX','BM','Q'],'Control de lobby':['B','BX','BM','Q'],'Puesto médico':['Q','S'],'Ataque':['B','BX','BM','M','Q'],'Iluminación':['Q','M','BM'],'Puesto de aire':['H','RH'],'RIT':['R','RH'],'Corte de propagación':['B','BX','Q','BM','M'],'Hazmat':['H'],'Red seca':['B'],'Abastecimiento':['Z','B','BX','BT'],'PAP':['BT','Z'],'PAS':['BT','Z'],'ByR':['Q','B','BM','BX','R','RH','M'],'Evacuación':['M'],'Escalas / altura':['Q','BM','M'],'Acceso':['Q','M','BM'],'Atendiendo':['S'],'Comunicaciones':['K','J','X'],'Transporte':['K','J'],'Logística':['K','J','X']};
+const FN_ONLY={'Respaldo':['B','BX','BM'],'Rescate exterior':['M','MX','BM','Q'],'Control de lobby':['B','BX','BM','Q'],'Puesto médico':['Q','S'],'Ataque':['B','BX','BM','M','Q'],'Iluminación':['Q','M','BM'],'Puesto de aire':['H','RH'],'RIT':['R','RH','Q','B','BX','BM'],'Corte de propagación':['B','BX','Q','BM','M'],'Hazmat':['H'],'Red seca':['B'],'Abastecimiento':['Z','B','BX','BT'],'PAP':['BT','Z'],'PAS':['BT','Z'],'ByR':['Q','B','BM','BX','R','RH','M'],'Evacuación':['M'],'Escalas / altura':['Q','BM','M'],'Acceso':['Q','M','BM'],'Atendiendo':['S'],'Comunicaciones':['K','J','X'],'Transporte':['K','J'],'Logística':['K','J','X']};
 const FN_EXCL=new Set(['S','K','J','X']);          // estos carros solo tienen sus funciones propias (no las generales como Ventilación)
 const FN_ALIAS={UD:'H'};                        // la UD (descontaminación masiva) se trata como H
 const FN_MULTI={QR:['Q','R'],RX:['RX','R']};                  // la QR reúne las funciones de la Q y de la R
@@ -1206,7 +1210,7 @@ function loadState(){
 function loadSettings(){
   try{const o=JSON.parse(LS.get(KEY_SET)||'null');if(o&&(o.eraV||0)<2){o.eraV=2;o.eraMin=23;o.eraAviso=13;LS.set(KEY_SET,JSON.stringify(o));}}catch(e){}   // ERA: 23 min de aire con Vibralert a los 13 (SCBA Scott)
   const d=JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
-  try{const s=JSON.parse(LS.get(KEY_SET)||'null');if(s){if((s.typesV||1)<d.typesV){if((s.typesV||1)<4||!Array.isArray(s.types))delete s.types;else for(const t of d.types)if(!s.types.some(x=>x.prefix===t.prefix))s.types.push(t);s.typesV=d.typesV;}if((s.fnV||1)<d.fnV){if((s.fnV||1)<4||!Array.isArray(s.functions))delete s.functions;else{s.functions=s.functions.filter(f=>f!=='Apoyo');d.functions.forEach((f,i)=>{if(!s.functions.includes(f)){const a=d.functions.slice(0,i).reverse().find(x=>s.functions.includes(x));s.functions.splice(a?s.functions.indexOf(a)+1:s.functions.length,0,f);}});}s.fnV=d.fnV;}return Object.assign(d,s);}}catch(e){}
+  try{const s=JSON.parse(LS.get(KEY_SET)||'null');if(s){if((s.typesV||1)<d.typesV){if((s.typesV||1)<4||!Array.isArray(s.types))delete s.types;else for(const t of d.types)if(!s.types.some(x=>x.prefix===t.prefix))s.types.push(t);s.typesV=d.typesV;}if((s.fnV||1)<d.fnV){if((s.fnV||1)<4||!Array.isArray(s.functions))delete s.functions;else{s.functions=s.functions.filter(f=>f!=='Apoyo'&&f!=='iRIT');d.functions.forEach((f,i)=>{if(!s.functions.includes(f)){const a=d.functions.slice(0,i).reverse().find(x=>s.functions.includes(x));s.functions.splice(a?s.functions.indexOf(a)+1:s.functions.length,0,f);}});}s.fnV=d.fnV;}return Object.assign(d,s);}}catch(e){}
   return d;
 }
 let settings=loadSettings();
@@ -1261,12 +1265,12 @@ const EFEA_G={B:'B',BX:'B',Q:'Q',QR:'Q',M:'M',MX:'M',R:'R',RX:'R',Z:'Z',BT:'Z'};
 const EFEA_N={B:'Bomba',Q:'Carro porta escalas',M:'Mecánica',R:'Carro de rescate',Z:'Carro cisterna'};
 const EFEA_FN={   // [funciones, a quién alimenta]
   B1:[['Red seca','Ataque']],B2:[['Respaldo'],'B1'],B3:[['Control de lobby','Ventilación'],'M1'],B4:[['Corte de propagación']],B5:[['Respaldo'],'B4'],
-  Q1:[['ByR','iRIT']],Q2:[['Iluminación','Puesto médico']],M1:[['Rescate exterior']],M2:[['Rescate exterior']],R1:[['RIT']],Z1:[['Abastecimiento']]};
+  Q1:[['ByR','RIT']],Q2:[['Iluminación','Puesto médico']],M1:[['Rescate exterior']],M2:[['Rescate exterior']],R1:[['RIT']],Z1:[['Abastecimiento']]};
 const EFEA_TXT={B1:'alimenta la red seca y sube al ataque desde el piso de espera (F−2)',B2:'se arma a grifo, alimenta a la 1ª bomba y lleva la línea de respaldo al F−2',
   B3:'se arma a grifo, alimenta a la mecánica y toma el control del lobby y la ventilación',B4:'alimenta una armada alternativa y trabaja en el control de la propagación',
-  B5:'se arma a grifo, alimenta a la 4ª bomba y lleva su línea de respaldo',Q1:'búsqueda, rescate y evacuación inicial; conforma el iRIT',
+  B5:'se arma a grifo, alimenta a la 4ª bomba y lleva su línea de respaldo',Q1:'búsqueda, rescate y evacuación inicial; conforma la RIT hasta que llegue el carro de rescate',
   Q2:'red inerte e iluminación, apoyo a la ventilación y puesto médico',M1:'rescate exterior y vía de escape, frente al lado más comprometido',
-  M2:'rescate exterior, en el lado adyacente a la 1ª mecánica',R1:'puesto RIT: reemplaza al iRIT',Z1:'alimenta a la 2ª, 3ª o 5ª bomba según disponga el CI'};
+  M2:'rescate exterior, en el lado adyacente a la 1ª mecánica',R1:'puesto RIT: releva a la RIT del 1er portaescalas',Z1:'alimenta a la 2ª, 3ª o 5ª bomba según disponga el CI'};
 const efeaAuto=()=>state.shapes.some(x=>x.kind==='estructura'&&(+x.pisos||0)>=4);
 const efeaOn=()=>state.efea!=null?!!state.efea:efeaAuto();
 function efeaFix(){
@@ -1857,7 +1861,7 @@ function addImages(){
     map.addImage(id,g.getImageData(0,0,64,64),{pixelRatio:2});}
 }
 const EMPTY={type:'FeatureCollection',features:[]};
-const PICK_LAYERS=['zrm-line','zrm-fill','acceso-casing','arrows','ataque-line','trazo-line','abast-line','corte-line','muro-line','fuego-line','colapso-line','humo-line','zhumo-line','zesp-line','estructura-line','fuego-tint','humo-fill','zhumo-fill','zesp-fill','estructura-fill','colapso-fill'];
+const PICK_LAYERS=['matriz-line','zrm-line','zrm-fill','acceso-casing','arrows','ataque-line','trazo-line','abast-line','corte-line','muro-line','fuego-line','colapso-line','humo-line','zhumo-line','zesp-line','estructura-line','fuego-tint','humo-fill','zhumo-fill','zesp-fill','estructura-fill','colapso-fill'];
 const dimP=v=>['case',['==',['get','dim'],1],+(v*.15).toFixed(3),v];
 function addShapeLayers(){
   map.addSource('shapes',{type:'geojson',data:EMPTY});
@@ -1893,6 +1897,8 @@ function addShapeLayers(){
   L({id:'fuego-line',type:'line',source:'shapes',filter:K('fuego'),paint:{'line-color':'#ff2020','line-width':3.5,'line-opacity':D(1)},layout:{'line-join':'round'}});
   L({id:'fpv-casing',type:'line',source:'fpv',paint:{'line-color':'#5c0000','line-width':['interpolate',['linear'],['zoom'],15,7,19,16],'line-opacity':D(0.95)},layout:{'line-cap':'round','line-join':'round'}});
   L({id:'fpv-line',type:'line',source:'fpv',paint:{'line-color':'#ffb000','line-width':['interpolate',['linear'],['zoom'],15,3.5,19,9],'line-opacity':D(1)},layout:{'line-cap':'round','line-join':'round'}});
+  L({id:'matriz-casing',type:'line',source:'shapes',filter:K('matriz'),paint:{'line-color':'#ffffff','line-width':['interpolate',['linear'],['zoom'],15,4,19,9],'line-opacity':.85},layout:{'line-cap':'round','line-join':'round'}});
+  L({id:'matriz-line',type:'line',source:'shapes',filter:K('matriz'),paint:{'line-color':['case',['==',['get','mzOver'],1],'#d00000','#1565c0'],'line-width':['interpolate',['linear'],['zoom'],15,2,19,5],'line-dasharray':[3,1.5]},layout:{'line-join':'round'}});
   L({id:'trazo-casing',type:'line',source:'shapes',filter:K('trazo'),paint:{'line-color':'#000','line-width':6,'line-opacity':D(0.5)},layout:{'line-cap':'round','line-join':'round'}});
   L({id:'trazo-line',type:'line',source:'shapes',filter:K('trazo'),paint:{'line-color':'#ffffff','line-width':3,'line-dasharray':[2,2],'line-opacity':D(1)},layout:{'line-join':'round'}});
   L({id:'abast-casing',type:'line',source:'shapes',filter:K('abast'),paint:{'line-color':'#ffffff','line-width':['case',['==',['get','ldh'],1],15,10],'line-opacity':D(.9)},layout:{'line-cap':'round','line-join':'round'}});
@@ -1944,7 +1950,7 @@ const EST_TONES=['#ffb703','#ffc53d','#f5a300','#ffcf5c','#ffad14','#ffbd2e','#f
 function estTones(st){const m=new Map();for(const g of structClusters(st))g.forEach((s,i)=>m.set(s.id,EST_TONES[i%EST_TONES.length]));return m;}
 function shapesGeo(){const fs=[];const ET=estTones();
   for(const s of state.shapes){if(!s.coords||s.coords.length<2)continue;
-    const props=Object.assign({id:s.id,kind:s.kind,seco:s.kind==='ataque'&&!lineWet(s)?1:0,color:s.color||LINE_COLORS[0],dim:isDim(s)?1:0},s.kind==='estructura'&&ET.has(s.id)?{ec:ET.get(s.id)}:{},s.kind==='zesp'?{ecolor:zespColor(s)}:{},isLDH(s)?{ldh:1}:{},trenOn()&&TR&&TR.byShape.get(s.id)?{tc:trenColor(TR.byShape.get(s.id))}:{});
+    const props=Object.assign({id:s.id,kind:s.kind,seco:s.kind==='ataque'&&!lineWet(s)?1:0,color:s.color||LINE_COLORS[0],dim:isDim(s)?1:0},s.kind==='estructura'&&ET.has(s.id)?{ec:ET.get(s.id)}:{},s.kind==='zesp'?{ecolor:zespColor(s)}:{},s.kind==='matriz'&&(()=>{const x=(AG.mz||{})[s.id];return x&&x.dem>x.cap*1.02;})()?{mzOver:1}:{},isLDH(s)?{ldh:1}:{},trenOn()&&TR&&TR.byShape.get(s.id)?{tc:trenColor(TR.byShape.get(s.id))}:{});
     if(POLY_KINDS.includes(s.kind)&&s.coords.length>=3){fs.push({type:'Feature',properties:props,geometry:{type:'Polygon',coordinates:[[...s.coords,s.coords[0]]]}});continue;}
     // con un piso elegido, de una línea que no es de ese piso solo se atenúa el tramo dentro del edificio
     const st=props.dim&&LINE_SPLIT.has(s.kind)&&floorSel&&getShape(floorSel.sid);
@@ -2034,7 +2040,7 @@ function pushShapes(){
 }
 
 /* ---- grifos de Aguas Andinas (mapa público "Ubicación de grifos") ---- */
-const GRIFOS_URL='https://www.aguasandinas.cl/documents/20450/27663/mapaGrifos.js/b58ce74b-3892-d995-edf6-d5575c4df511';
+const GRIFOS_URL='https://www.aguasandinas.cl/documents/20450/27663/mapaGrifos.js';   // sin el código de versión: Aguas Andinas lo cambia al publicar una versión nueva
 const GRIFOS_PAGE='https://www.aguasandinas.cl/web/aguasandinas/ubicacion-de-grifos';
 const KEY_GRIFOS='croquisPM.grifos.v1';
 let grifosInfo=null,grifosLoading=false;
@@ -2089,7 +2095,7 @@ function fetchGrifos(){
     const done=(ok,err)=>{clearTimeout(tm);setTimeout(()=>window.removeEventListener('error',quiet),0);const f=window.features;try{delete window.features;}catch(e){window.features=undefined;}s.remove();
       if(ok&&Array.isArray(f)&&f.length>1000)res(f.map(x=>[+x.lg,+x.lt,parseInt(String(x.i||'').replace(/\D/g,''),10)||1]).filter(p=>isFinite(p[0])&&isFinite(p[1])));
       else rej(err||new Error('archivo sin grifos'));};
-    const tm=setTimeout(()=>done(false,new Error('tiempo de espera agotado')),45000);
+    const tm=setTimeout(()=>done(false,new Error('tiempo de espera agotado')),180000);   // el archivo pesa ~3,4 MB y su servidor es lento (a veces más de un minuto)
     s.onload=()=>done(true);s.onerror=()=>done(false,new Error('no se pudo descargar'));
     document.head.appendChild(s);
   });
@@ -2496,8 +2502,8 @@ const mkUnits=new Map(),mkMarks=new Map(),mkLabels=new Map();let vHandles=[];
 const eraMin=()=>+settings.eraMin||23,eraAv=()=>Math.min(eraMin(),+settings.eraAviso||13);
 const ERA_MK=new Set([...EQ_KINDS,'rit']);
 /* personal: dotación de los carros (S y X no cuentan: hacen labores propias) y bomberos asignados a cada equipo */
-const NOPERS=new Set(['S','X']);
-const persOk=u=>u.status!=='retirado'&&u.status!=='nocumple'&&!NOPERS.has(unitPrefix(u));
+const NOPERS=new Set(['S','X','Z']);   // S y X no traen dotación de ataque; Z: solo conductor y operador, ocupados en el carro
+const persOk=u=>!!u.pos&&u.status!=='retirado'&&u.status!=='nocumple'&&!NOPERS.has(unitPrefix(u));   // cuenta solo los carros ya ubicados en el mapa
 const dotOf=u=>{const v=u.dot1!=null&&u.dot1!==''?u.dot1:u.dot0;return +v||0;};
 const PER_DEF={byr:2,rit:4,escala:2,evac:2,remocion:2,vent:2,usar:4,hazmat:4,grimp:4,patrim:2,ataque:2};
 const perOk=o=>!!o&&(o.coords?o.kind==='ataque':(ERA_MK.has(o.kind)||o.kind==='vent'));
@@ -2724,7 +2730,7 @@ function syncSummaries_old(){
 }
 function updatePitonRot(){for(const k of state.marks){if(k.kind!=='piton'&&k.kind!=='vent')continue;const r=mkMarks.get(k.id);const d=r&&r.el.querySelector('.m-piton,.va');if(d)d.style.setProperty('--r',pitonRot(k)+'deg');}}
 const ESTR_LAYERS=['humo-fill','humo-line','muro-casing','muro-line','muro-dash'];
-const TERR_LAYERS=[['abast-casing','line-opacity',.9],['abast-line','line-opacity',1],['corte-casing','line-opacity',.6],['corte-line','line-opacity',1],['corte-dash','line-opacity',1]];
+const TERR_LAYERS=[['matriz-casing','line-opacity',.85],['matriz-line','line-opacity',1],['abast-casing','line-opacity',.9],['abast-line','line-opacity',1],['corte-casing','line-opacity',.6],['corte-line','line-opacity',1],['corte-dash','line-opacity',1]];
 /* La barra de herramientas se compacta sola si no cabe en la pantalla (primero más apretada, luego solo íconos) */
 function fitTools(){const t=$('#tools');if(!t)return;t.classList.remove('cmp','tight');
   if(getComputedStyle(t).flexDirection==='row')return;
@@ -2771,7 +2777,7 @@ function syncHandles(){
 /* =========================================================
    Modos e interacción con el mapa
    ========================================================= */
-const INST_MODES=['mk:pm','mk:espera','mk:acv','mk:pap','mk:pas'];
+const INST_MODES=['mk:pm','mk:espera','mk:acv','mk:pap','mk:pas','mk:piscina','mk:grifo','line:matriz'];
 const isDrawing=()=>mode.startsWith('poly:')||mode.startsWith('line:');
 const sideHint=()=>'Clic en el mapa para ubicar el lado <b>'+'ABCD'[sideIdx]+'</b>';
 const HINTS={
@@ -2783,6 +2789,7 @@ const HINTS={
   'poly:humo':'<b>Zona con humo:</b> clic en cada esquina · doble clic o clic en el primer punto para cerrar',
   'line:muro':'<b>Muro con riesgo de colapso:</b> clic a lo largo del muro · doble clic para terminar',
   'line:abast':'<b>Abastecimiento:</b> clic en el grifo o carro que entrega agua, en cada carro, PAP, PAS o conexión por el que pasa, y en el que la recibe (quedan <b>conectados</b>) · doble clic para terminar',
+  'line:matriz':'<b>Matriz de agua:</b> clic a lo largo de la calle por donde pasa la matriz · doble clic para terminar. Los grifos a menos de 15 m quedan conectados a ella',
   'line:corte':'<b>Calle cortada:</b> clic de un lado a otro de la calle (o a lo largo del tramo cortado) · doble clic para terminar',
   'mk:piton':'Clic donde está el <b>pitón</b> (después eliges tipo y dirección)',
   'mk:victima':'Clic donde está la <b>víctima</b>',
@@ -2799,6 +2806,7 @@ const HINTS={
   'mk:pas':'Clic en el mapa para ubicar el <b>Puesto de abastecimiento secundario (PAS)</b>',
   'mk:grifo':'Clic en el mapa para ubicar un <b>grifo</b>',
   'mk:piscina':'Clic en el mapa para ubicar una <b>piscina</b> (estanque)',
+  'mk:grifo':'Clic en el mapa para poner un <b>grifo</b> a mano (da 1.500 L/min; en su panel puedes marcarlo sin agua)',
   'mk:mayday':'Clic en el mapa donde está el <b>MAYDAY</b>',
   'mk:rit':'Clic en el mapa donde se ubica el <b>RIT</b>',
   'mk:escala':'Clic donde está apoyada la <b>escala</b> (o arrastra el botón al mapa)',
@@ -2834,7 +2842,7 @@ function onHintClick(e){
 }
 /* Modo solo ver (lo usa el lobby para los niveles 1 y 2): sin herramientas, sin panel de edición ni arrastre */
 let RO=0;const RO_MK=new Set();
-function setReadOnly(lv){RO=+lv||0;const b=document.body.classList;b.toggle('ro',!!RO);b.toggle('lv1',RO===1);b.toggle('lv2',RO===2);
+function setReadOnly(lv){RO=+lv||0;const b=document.body.classList;b.toggle('ro',!!RO);b.toggle('lv1',RO===1);b.toggle('lv2',RO===2);b.toggle('lv5',RO===5);
   for(const m of RO_MK)try{m.setDraggable(!RO);}catch(e){}
   const ti=$('#title');if(ti)ti.readOnly=!!RO;
   if(RO){selected=null;editingId=null;setMode('select');
@@ -2880,7 +2888,7 @@ function finishDraft(){
   if(pts.length<(poly?3:2)){toast(poly?'Necesitas al menos 3 puntos':'Necesitas al menos 2 puntos');return;}
   const s={id:uid(),kind,coords:pts,label:''};
   if(HOSE.has(kind)||kind==='acceso'){const att={};PA.forEach((x,i)=>{if(kind==='acceso'&&(!x.r||x.r.t!=='u'))return;const r=resolveRef(x.r);if(r){att[i]=r;const q=refPos(r);if(q)s.coords[i]=q.slice();}});if(Object.keys(att).length)s.att=att;}
-  draftAtt=[];if(kind==='ataque')s.color=lastLineColor;autoFloor(s);
+  draftAtt=[];if(kind==='ataque')s.color=lastLineColor;if(kind==='matriz')s.mm=lastMatriz;autoFloor(s);
   state.shapes.push(s);draft=[];updateDraft();
   if(kind==='estructura'&&clusterOf(s).some(x=>x!==s&&x.front!=null)){selected={type:'shape',id:s.id};setMode('select');commit();toast('Estructura contigua: comparte los lados A–D de la zona');}
   else if(kind==='estructura'){pendingFront=s.id;selected=null;commit();setMode('pickA');}
@@ -3065,7 +3073,7 @@ function studyShow(on){if(!inStudy())return;clearInterval(showTimer);showTimer=n
     showTimer=setInterval(()=>{if(!inStudy()||!state.studyShow){clearInterval(showTimer);return;}const n=studyShowSnap();if(JSON.stringify(n.st)!==JSON.stringify(state.studyShow.st)){state.studyShow=n;skipLog=true;commit();}},20000);}
   else{delete state.studyShow;addLog({c:'esc',x:'Los jugadores vuelven a la práctica'});}
   skipLog=true;commit();}
-function studySetView(v){studyView=v;studyCache=null;if(v!=='real')studyPin=null;setReadOnly(v==='real'?4:0);selected=null;render();}
+function studySetView(v){studyView=v;studyCache=null;if(v!=='real')studyPin=null;setReadOnly(v==='real'?5:0);selected=null;render();}
 function studyEnd(){const R=state.study.real;openModal('Salir del modo estudio',`<p>Vuelves a cargar el escenario real en este navegador. Si estás en el lobby, los demás verán el escenario real.</p><p class="meta">Si quieres conservar la práctica de los estudiantes, guárdala antes con Menú → Exportar.</p>`,[{label:'Cancelar'},{label:'Salir del estudio',cls:'pri',fn:()=>{
   const b=(R.rec||[]).length?recBuild(R.rec,Infinity):{};state=Object.assign(newState(),{title:R.title,address:R.address,center:R.center,startedAt:R.startedAt,units:R.units,rec:R.rec,phases:R.phases},b);if(R.endedAt)state.endedAt=R.endedAt;
   if(R.phases&&R.phases.length){const p=R.phases[R.phases.length-1];Object.assign(state,JSON.parse(JSON.stringify(p.s)));state.phase=p.id;}
@@ -3118,8 +3126,9 @@ function openPauta(){const P=pautaCheck()||{R:{},asg:{},falta:[],extra:[]},c=pau
    Valores aproximados, editables por plantilla ("agua": {...}).
    ========================================================= */
 const AGUA_DEF={pump:{B:[3000,3000],BX:[2500,2000],BM:[2000,3000],BT:[10000,3000],Z:[15000,1500]},   // [estanque L, bomba L/min]
-  line:{38:350,45:450,52:500,70:900,monitor:1900},hose:{75:1200,110:2500,125:4000},grifo:1500,wet:.6};
-const aguaCfg=()=>{const t=soloOn()&&state.solo.tpl&&typeof state.solo.tpl.agua==='object'?state.solo.tpl.agua:{};return {pump:Object.assign({},AGUA_DEF.pump,t.pump),line:Object.assign({},AGUA_DEF.line,t.line),hose:Object.assign({},AGUA_DEF.hose,t.hose),grifo:t.grifo||AGUA_DEF.grifo,wet:t.wet||AGUA_DEF.wet};};
+  line:{38:350,45:450,52:500,70:900,monitor:1900},hose:{75:1200,110:2500,125:4000},grifo:1500,wet:.6,
+  matriz:{75:500,100:950,150:2100,200:3800,250:5900,300:8500,400:15000}};   // caudal total de una matriz (L/min) a ~2 m/s; '?' se toma como 150 mm
+const aguaCfg=()=>{const t=soloOn()&&state.solo.tpl&&typeof state.solo.tpl.agua==='object'?state.solo.tpl.agua:{};return {pump:Object.assign({},AGUA_DEF.pump,t.pump),line:Object.assign({},AGUA_DEF.line,t.line),hose:Object.assign({},AGUA_DEF.hose,t.hose),grifo:t.grifo||AGUA_DEF.grifo,wet:t.wet||AGUA_DEF.wet,matriz:Object.assign({},AGUA_DEF.matriz,t.matriz)};};
 const aguaOn=()=>!!(settings.agua||(soloOn()&&state.solo.tpl&&state.solo.tpl.agua!==false));
 const pumpOf=u=>aguaCfg().pump[unitPrefix(u)]||null;
 const lineQ=s=>{const C=aguaCfg();if(s.pt==='monitor')return C.line.monitor;const mm=mmOf(s);return C.line[mm]||C.line[52];};
@@ -3143,10 +3152,15 @@ function aguaCalc(dtS){
   const indeg=new Map([...nodes].map(k=>[k,(inc.get(k)||[]).filter(e=>nodes.has(e.a)).length])),Q=[...nodes].filter(k=>!indeg.get(k)),ord=[];
   while(Q.length){const k=Q.shift();ord.push(k);for(const e of out.get(k)||[])if(e.b&&nodes.has(e.b)){indeg.set(e.b,indeg.get(e.b)-1);if(!indeg.get(e.b))Q.push(e.b);}}
   for(const k of nodes)if(!ord.includes(k))ord.push(k);
-  const flowIn=new Map(),res={line:{},unit:{}};
+  // matrices: los grifos a menos de MZ_R m de una matriz dibujada comparten su caudal total
+  const res={line:{},unit:{},mz:{}},gCap=new Map(),gRaw=k=>{let v=0;for(const o of out.get(k)||[])v+=o.q!=null?o.q:Math.min(o.cap,dem(o.b,0));return v;};
+  for(const [mid,gs] of matrizGrifos()){const mz=state.shapes.find(x=>x.id===mid),cap=matrizQ(mz);let d=0;const W=[];
+    for(const g of gs){const k='m:'+g.id,base=g.seco?0:(g.q!=null?+g.q:C.grifo),w=Math.min(base,gRaw(k));W.push([k,w]);d+=w;}
+    const f=d>cap?cap/d:1;for(const [k,w] of W)gCap.set(k,w*f);res.mz[mid]={cap,dem:d,used:Math.min(d,cap),n:gs.length,act:W.filter(x=>x[1]>0).length};}
+  const flowIn=new Map();
   for(const k of ord){const inflow=flowIn.get(k)||0,O=out.get(k)||[];let raw=0;for(const o of O)raw+=o.q!=null?o.q:Math.min(o.cap,dem(o.b,0));
     const m=M.get(k),p=pump(k);let avail;
-    if(m&&m.kind==='grifo')avail=m.seco?0:(m.q!=null?+m.q:C.grifo);
+    if(m&&m.kind==='grifo')avail=gCap.has(k)?gCap.get(k):(m.seco?0:(m.q!=null?+m.q:C.grifo));
     else if(p){const id=k.slice(2);if(A.L[id]==null)A.L[id]=p[0];avail=A.L[id]>0?p[1]:Math.min(p[1],inflow);}
     else avail=inflow;
     const o2=Math.min(avail,raw),r=raw>0?o2/raw:0;
@@ -3155,6 +3169,25 @@ function aguaCalc(dtS){
     else if(U.has(k))res.unit[k.slice(2)]={in:inflow,out:o2,dem:raw,nopump:1};}
   for(const l of L)res.line[l.s.id]={q:l.q,f:l.src?l.f:0,src:l.src,r:l.src?l.f/l.q:0};
   return res;}
+const MZ_R=15;let lastMatriz='?';
+const matrizMM=s=>s&&s.mm!=null&&s.mm!=='?'?+s.mm:null;
+const matrizQ=s=>{const T=aguaCfg().matriz,mm=matrizMM(s)||150;return T[mm]||Math.round(950*Math.pow(mm/100,2));};
+const matrizTxt=s=>matrizMM(s)?matrizMM(s)+' mm':'(diámetro sin dato: se usa 150 mm)';
+function segDistM(p,a,b){const k=Math.cos(p[1]*Math.PI/180)*111320,K=110540,ax=(a[0]-p[0])*k,ay=(a[1]-p[1])*K,bx=(b[0]-p[0])*k,by=(b[1]-p[1])*K,dx=bx-ax,dy=by-ay,L2=dx*dx+dy*dy;
+  let t=L2?-(ax*dx+ay*dy)/L2:0;t=Math.max(0,Math.min(1,t));const x=ax+t*dx,y=ay+t*dy;return Math.hypot(x,y);}
+/* cada grifo va a la matriz más cercana (a menos de MZ_R m) */
+function matrizGrifos(){const MZ=state.shapes.filter(x=>x.kind==='matriz'&&x.coords&&x.coords.length>=2),R=new Map();if(!MZ.length)return R;
+  for(const g of state.marks){if(g.kind!=='grifo'||!g.pos)continue;let best=null,bd=MZ_R;
+    for(const z of MZ)for(let i=0;i+1<z.coords.length;i++){const d=segDistM(g.pos,z.coords[i],z.coords[i+1]);if(d<=bd){bd=d;best=z;}}
+    if(best){if(!R.has(best.id))R.set(best.id,[]);R.get(best.id).push(g);}}
+  return R;}
+function matrizPanel(s){const cur=s.mm==null?'?':String(s.mm),x=(AG.mz||{})[s.id],gs=(matrizGrifos().get(s.id)||[]);
+  let h=`<label class="l">Diámetro de la matriz</label>${segBtns('mzmm',[['?','No sé'],['75','75'],['100','100'],['150','150'],['200','200'],['250','250'],['300','300'],['400','400']],cur)}
+    <div class="meta">Caudal total que puede dar: <b>${nf(matrizQ(s))} L/min</b>${matrizMM(s)?'':' (sin dato: se supone 150 mm)'} · aproximado, a unos 2 m/s; la presión real del sector puede cambiarlo.</div>
+    <div class="meta">Grifos conectados (a menos de ${MZ_R} m): <b>${gs.length}</b>${gs.length?'':' · acerca la línea a los grifos o agrega grifos con Instalaciones → Grifo'}</div>`;
+  if(x&&aguaOn()&&x.act)h+=`<div class="meta">💧 ${x.act} grifo${x.act>1?'s':''} en uso piden <b>${nf(x.dem)}</b> L/min · ${x.dem>x.cap?`<b style="color:#d00000">la matriz da solo ${nf(x.cap)}: cada grifo entrega ${Math.round(x.cap/x.dem*100)}% de lo que pide</b>`:`quedan ${nf(x.cap-x.dem)} L/min`}</div>`;
+  else if(!aguaOn())h+=`<div class="meta">El cálculo de agua está apagado: enciéndelo en Ajustes para que la matriz limite a sus grifos.</div>`;
+  return h;}
 const lineWet=s=>!aguaOn()||!s||s.kind!=='ataque'||((AG.line[s.id]||{}).r||0)>=aguaCfg().wet;
 let aguaSave=0,aguaSig='';
 function aguaTick(){if(!aguaOn()){if(aguaSig){aguaSig='';AG={line:{},unit:{}};}return;}
@@ -3167,10 +3200,13 @@ function aguaTick(){if(!aguaOn()){if(aguaSig){aguaSig='';AG={line:{},unit:{}};}r
       if(pc>.5&&A.f['w25:'+id]){delete A.f['w25:'+id];ch=true;}
       if(x.tank<=0&&x.dem>x.in+1&&!A.f['w0:'+id]){A.f['w0:'+id]=1;ch=true;addLog({c:'crit',x:`${u.code} sin agua en el estanque: sus líneas solo reciben lo que entra (${Math.round(x.in)} L/min de ${Math.round(x.dem)})`,p:u.pos});toast(`💧 ${u.code} sin agua en el estanque`,null,10000);}
       if(x.tank>0&&A.f['w0:'+id]){delete A.f['w0:'+id];ch=true;}}
+    for(const [mid,x] of Object.entries(AG.mz||{})){const k='mz:'+mid+':'+x.cap,mz=state.shapes.find(q=>q.id===mid);if(!mz)continue;for(const f of Object.keys(A.f))if(f.startsWith('mz:'+mid+':')&&f!==k){delete A.f[f];ch=true;}
+      if(x.dem>x.cap*1.02&&!A.f[k]){A.f[k]=1;ch=true;addLog({c:'crit',x:`Matriz ${matrizTxt(mz)}: ${x.act} grifos piden ${nf(x.dem)} L/min y da ${nf(x.cap)}; cada grifo baja al ${Math.round(x.cap/x.dem*100)}%`,p:mz.coords[0]});toast(`💧 Matriz al límite: ${x.act} grifos comparten ${nf(x.cap)} L/min`,null,9000);}
+      else if(x.dem<=x.cap&&A.f[k]){delete A.f[k];ch=true;}}
     for(const s of state.shapes){if(s.kind!=='ataque')continue;const w=lineWet(s),k='dry:'+s.id;
       if(!w&&!A.f[k]){A.f[k]=1;ch=true;const x=AG.line[s.id];addLog({c:'crit',x:`Línea ${s.label||''} ${x&&x.src?'sin presión (recibe '+Math.round(x.f)+' de '+x.q+' L/min)':'sin agua: no está conectada a un carro'}`.replace(/\s+/g,' '),p:s.coords[s.coords.length-1]});}
       else if(w&&A.f[k]){delete A.f[k];ch=true;addLog({c:'esc',x:`Línea ${s.label||''} con agua otra vez`.replace(/\s+/g,' '),p:s.coords[s.coords.length-1]});}}}
-  const sig=state.shapes.filter(s=>s.kind==='ataque').map(s=>s.id+(lineWet(s)?1:0)).join();
+  const sig=state.shapes.filter(s=>s.kind==='ataque').map(s=>s.id+(lineWet(s)?1:0)).join()+'|'+Object.entries(AG.mz||{}).map(([i,x])=>i+':'+Math.round(x.cap)+':'+Math.round(x.dem)).join();
   if(sig!==aguaSig){aguaSig=sig;try{pushShapes();syncLabels();}catch(e){}if(selected)try{renderPanel();}catch(e){}}
   if(host&&(ch||Date.now()-aguaSave>15000)){aguaSave=Date.now();skipLog=true;commit();}}
 function aguaDom(){document.querySelectorAll('[data-agua]').forEach(el=>{const x=AG.unit[el.dataset.agua];if(!x||x.nopump){el.style.display='none';return;}el.style.display='';const pc=Math.round(x.tank/x.cap*100);
@@ -3186,7 +3222,8 @@ function aguaLineHTML(s){if(!aguaOn())return '';const x=AG.line[s.id];if(!x)retu
    y el jugador responde con las herramientas normales: ubicar carros, desplegar equipos, pedir alarmas.
    Al terminar, una evaluación con los puntos clave del escenario.
    ========================================================= */
-const SOLO_LIB=[{file:'escenarios/solitario-10-0-1-yungay.json',titulo:'10-0-1 · Casa de adobe subdividida · Barrio Yungay',det:'Casa de un piso con altillo, 8 piezas arrendadas, entretecho común con las vecinas. Unos 35 min de juego.'}];
+const SOLO_LIB=[{file:'escenarios/tutorial-10-0-1-vitacura.json',titulo:'🎓 Tutorial · 10-0-1 · Tienda en Las Ñipas, Vitacura',det:'Incendio chico en una casa de 2 pisos sola en su terreno. Te guía paso a paso por lo básico: carros, foco, estructura y pisos, PC, línea, ERA, abastecimiento, ByR, ACV, ventilación y relevo.'},
+  {file:'escenarios/solitario-10-0-1-yungay.json',titulo:'10-0-1 · Casa de adobe subdividida · Barrio Yungay',det:'Casa de un piso con altillo, 8 piezas arrendadas, entretecho común con las vecinas. Unos 35 min de juego.'}];
 const SOLO_AL={1:'1ª Alarma de incendio',2:'2ª Alarma de incendio',3:'3ª Alarma de incendio',4:'4ª Alarma de incendio',5:'5ª Alarma de incendio',6:'6ª Alarma de incendio'};
 const soloOn=()=>!!(state&&state.solo);
 const soloMin=()=>(NOW()-state.startedAt)/60000;
@@ -3217,13 +3254,18 @@ function soloCond(c){if(!c)return true;const S=state.solo,T=soloMin(),seen=S.see
     else if(k==='zonaSobre')ok=[].concat(v).every(id=>{const o=soloObj(id),p=o&&(o.pos||(o.coords&&polyCenter(o.coords)));return !!p&&state.shapes.some(x=>['zesp','zrm','zhumo','colapso'].includes(x.kind)&&x.coords&&x.coords.length>=3&&!(S.tpl.estado&&(S.tpl.estado.shapes||[]).some(q=>q.id===x.id))&&soloPip(p,x.coords));});
     else if(k==='lejos')ok=(()=>{const o=soloObj(v.de),p=o&&(o.pos||(o.coords&&polyCenter(o.coords)));const M=state.marks.filter(m=>m.kind===v.kind&&m.pos);return !!p&&M.length>0&&M.every(m=>distM(m.pos,p)>=v.m);})();
     else if(k==='cerca')ok=(()=>{const o=soloObj(v.de),p=o&&(o.pos||(o.coords&&polyCenter(o.coords)));return !!p&&state.marks.some(m=>m.kind===v.kind&&m.pos&&distM(m.pos,p)<=v.m);})();
+    else if(k==='hay')ok=Object.entries(v).every(([q,n])=>state.marks.filter(m=>m.kind===q&&m.pos).length+state.shapes.filter(x=>x.kind===q&&x.coords&&x.coords.length).length>=n);
+    else if(k==='enPiso')ok=state.marks.some(m=>m.kind===v.kind&&m.pos&&String(m.piso||'')===String(v.piso));
+    else if(k==='pisos')ok=state.shapes.some(x=>x.kind==='estructura'&&(+x.pisos||1)>=v);
+    else if(k==='relevo')ok=(seen.relevo!=null||(state.descanso||[]).some(d=>d.rel))===!!v;
+    else if(k==='extinto')ok=(()=>{const F=state.marks.filter(m=>m.kind==='fuego'&&m.pos);return F.length>0&&F.every(m=>m.fstate==='extinto');})()===!!v;
     else if(k==='externo')ok=[].concat(v).every(c=>(S.ext||[]).some(x=>x.k===c&&x.done));
     if(!ok)return false;}
   return true;}
 /* registra el primer minuto en que aparece cada equipo y la cantidad de líneas, para las condiciones "antes" */
 function soloSeen(){const S=state.solo,T=Math.round(soloMin()*10)/10;S.seen=S.seen||{};let ch=false;const put=k=>{if(S.seen[k]==null){S.seen[k]=T;ch=true;}};
   for(const m of state.marks)if(m.pos)put(m.kind);const nl=state.shapes.filter(s=>s.kind==='ataque'&&lineWet(s)).length;for(let i=1;i<=nl;i++)put('lineas'+i);
-  if(state.units.some(u=>u.pos))put('carro');
+  if(state.units.some(u=>u.pos))put('carro');if((state.descanso||[]).some(d=>d.rel))put('relevo');
   for(const s of state.shapes)if(s.kind==='ataque'&&lineWet(s)&&s.coords&&s.coords.length)for(const p of state.shapes)if(p.kind==='estructura'&&soloPip(s.coords[s.coords.length-1],p.coords))put('linea@'+p.id);
   return ch;}
 /* reglas de lugar del solitario: víctimas con "rescate" (las encuentra un ByR en su estructura y su piso),
@@ -3263,7 +3305,7 @@ function soloPiso(o){const v=o.piso;if(v==null)return o;let L=Array.isArray(v)?v
   if(v==='azar'){const pos=o.pos||(o.coords&&polyCenter(o.coords)),sid=pos&&inStruct(pos),st=sid&&getShape(sid),n=Math.max(1,+(st&&st.pisos)||1);L=Array.from({length:n},(_,i)=>String(i+1));}
   if(L){if(L.length)o.piso=L[Math.floor(Math.random()*L.length)];else delete o.piso;}else o.piso=String(v);return o;}
 function soloApply(b){if(!b)return;
-  if(b.add){for(const m of b.add.marks||[])if(!soloObj(m.id))state.marks.push(soloPiso(JSON.parse(JSON.stringify(m))));for(const s of b.add.shapes||[])if(!soloObj(s.id))state.shapes.push(soloPiso(JSON.parse(JSON.stringify(s))));}
+  if(b.add){for(const m0 of b.add.marks||[]){if(soloObj(m0.id))continue;const m=JSON.parse(JSON.stringify(m0));if(m.pos==='estructura'){const st=[...state.shapes].reverse().find(x=>x.kind==='estructura'&&x.coords&&x.coords.length>=3);if(!st)continue;m.pos=polyCenter(st.coords);}state.marks.push(soloPiso(m));}for(const s of b.add.shapes||[])if(!soloObj(s.id))state.shapes.push(soloPiso(JSON.parse(JSON.stringify(s))));}
   for(const x of b.set||[]){const o=soloObj(x.id);if(o)Object.assign(o,JSON.parse(JSON.stringify(x)));}
   if(b.del){state.marks=state.marks.filter(m=>!b.del.includes(m.id));state.shapes=state.shapes.filter(s=>!b.del.includes(s.id));}
   if(b.viento){state.wind=Object.assign({t:NOW(),obs:1},b.viento);setTimeout(renderWind,0);}
@@ -3271,6 +3313,7 @@ function soloApply(b){if(!b)return;
   if(b.atrapa)soloAtrapa(b.atrapa);
   if(b.ocupa){(state.descanso=state.descanso||[]).push({id:uid(),n:b.ocupa.n,hasta:NOW()+b.ocupa.min*60000,u:null,de:b.ocupa.de||'tarea del escenario'});addLog({c:'esc',x:`${b.ocupa.de||'Tarea'}: ocupa a ${b.ocupa.n} bomberos por ${b.ocupa.min} min`});}
   if(b.preg){const S=state.solo;S.preg=S.preg||{};S.preg[b.preg.id]={t:NOW(),txt:b.preg.txt,de:b.preg.de||b.de||'',ops:b.preg.ops,plazo:b.preg.plazo||3,def:b.preg.def};soloBeep(true);}
+  if(b.paso!==undefined){state.solo.paso=b.paso||null;if(b.paso)soloBeep(false);}
   if(b.fin)setTimeout(()=>soloEnd(true),400);}
 /* mensajes de la Central y del escenario: quedan en la barra naranja (los 3 últimos), parpadean al llegar y suenan */
 function soloRadio(de,msg,c){const S=state.solo;S.radio=S.radio||[];S.radio.push({t:NOW(),de,msg,c:c||'esc'});if(S.radio.length>30)S.radio.shift();soloBeep(c==='crit');}
@@ -3279,7 +3322,7 @@ function soloBeep(crit){if(settings.soloMute)return;try{soloAC=soloAC||new (wind
   for(const [f,d] of (crit?[[880,0],[660,.18],[880,.36]]:[[740,0],[990,.14]])){const o=soloAC.createOscillator(),g=soloAC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.18,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.15);o.connect(g).connect(soloAC.destination);o.start(t+d);o.stop(t+d+.17);}}catch(e){}}
 function soloTick(){if(!soloOn()||state.solo.ended)return;if(lobbyGuest()||RO||fork)return;
   const S=state.solo,P=S.tpl,T=soloMin();let ch=soloSeen();S.fired=S.fired||{};
-  for(const e of P.eventos||[]){if(S.fired[e.id])continue;if(e.tras){const dt=(S.decT||{})[e.tras.dec];if(dt==null||NOW()<dt+(e.tras.min||0)*60000)continue;}else if(e.t>T)continue;S.fired[e.id]=1;ch=true;const ok=soloCond(e.si);(S.br=S.br||{})[e.id]=ok?'si':'no';soloApply(ok?e:e.sino);}
+  for(const e of P.eventos||[]){if(S.fired[e.id])continue;if(e.despues){const ft=(S.firedT||{})[e.despues];if(ft==null||NOW()<ft+(e.dmin||0)*60000)continue;}if(e.espera&&!soloCond(e.espera))continue;if(e.tras){const dt=(S.decT||{})[e.tras.dec];if(dt==null||NOW()<dt+(e.tras.min||0)*60000)continue;}else if(e.t>T)continue;S.fired[e.id]=1;(S.firedT=S.firedT||{})[e.id]=NOW();ch=true;const ok=soloCond(e.si);(S.br=S.br||{})[e.id]=ok?'si':'no';soloApply(ok?e:e.sino);}
   try{if(soloLugar(NOW()))ch=true;}catch(e){console.warn('lugar',e);}
   for(const [id,q] of Object.entries(S.preg||{}))if(!(S.dec||{})[id]&&NOW()-q.t>=q.plazo*60000){soloDecide(id,q.def,true);ch=true;}
   const now=NOW(),lleg=(S.cola||[]).filter(q=>q.at<=now);
@@ -3326,7 +3369,7 @@ function soloStart(P){
   st.solo={tpl:P,req:{0:t0},cola:[],fired:{},seen:{}};if(P.clave)st.clave=P.clave;st.sim={base:t0,t0:Date.now()};st.addWave='D';
   state=normState(st);recPrev=null;selected=null;editingId=null;undoStack=[];soloQueue('D');state.solo.cola.forEach(q=>q.at=t0+(q.at-NOW()));
   addLog({c:'esc',x:`Central: ${P.clave||''} ${P.direccion||state.address||''} · despacho ${(P.despacho.D||[]).map(x=>x[0]).join(', ')}`.replace(/\s+/g,' ')});
-  if(state.wind)state.wind.t=t0;skipLog=true;commit();renderWind();if(map&&P.vista)map.jumpTo(P.vista);
+  if(state.wind)state.wind.t=t0;skipLog=true;commit();renderWind();setView(P.modo||'terr',false);if(map&&P.vista)map.jumpTo(P.vista);
   openModal('🎯 '+esc(P.titulo||'Solitario'),`${P.intro?`<p style="margin-top:0">${P.intro}</p>`:''}${P.rol?`<p><b>Tu rol:</b> ${P.rol}</p>`:''}
     <p class="help">El reloj corre solo (arriba puedes pausar o acelerar). Los carros aparecen en <b>Por ubicar</b> cuando llegan; arrástralos al mapa. Despliega equipos, líneas y zonas como en un incidente real. Para pedir más carros usa <b>Pedir alarma</b> en la barra naranja. Lo que informa la Central o los oficiales llega como aviso 📻 y queda en la bitácora.</p>`,
     [{label:'Empezar',cls:'pri',fn:()=>{setSim(state.startedAt,false,1);skipLog=true;commit();renderSimCtl();}}]);
@@ -3351,13 +3394,14 @@ async function openSolo(){
     try{const P=await (await fetch(SOLO_LIB[+b.dataset.sl].file,{cache:'no-cache'})).json();closeModal();soloStart(P);}catch(_){toast('No pude cargar la plantilla (sin conexión). Usa "Abrir plantilla desde archivo".');}};}
 let soloSig='';
 function renderSoloBar(){const mi=document.querySelector('#menu [data-menu=solo]');if(mi)mi.textContent=soloOn()?(state.solo.ended?'Evaluación del solitario…':'Terminar el solitario…'):'Jugar en solitario…';
-  const b=$('#solobar');if(!b)return;const on=soloOn();b.style.display=on?'':'none';if(!on){soloSig='';return;}
+  const b=$('#solobar');if(!b)return;const on=soloOn();b.classList.toggle('min',!!settings.soloMin);b.style.display=on?'':'none';if(!on){soloSig='';return;}
   const S=state.solo,l=soloLvl(),D=S.tpl.despacho||{},now=NOW(),T=soloMin(),dur=S.tpl.duracion||0;
   const PT=persTot(),pers=PT.tot+'|'+PT.eq+'|'+PT.desc;
-  const PQ=Object.entries(S.preg||{}).filter(([id])=>!(S.dec||{})[id]),EX=(S.ext||[]).filter(x=>!x.done),RD=S.radio||[],R3=RD.slice(-1),FQ=S.req.F!=null?1:0,cola=(S.cola||[]).slice().sort((a,b)=>a.at-b.at),sig=[PQ.map(([id,q])=>id+Math.ceil((q.plazo*60000-(now-q.t))/60000)).join(),FQ,EX.map(x=>x.n+Math.ceil((x.at-now)/60000)).join(),RD.length,settings.soloMute?1:0,pers,l,S.ended?1:0,cola.map(q=>q.c+Math.ceil((q.at-now)/60000)).join(),Math.floor(T)].join('|');if(sig===soloSig)return;soloSig=sig;
+  const PQ=Object.entries(S.preg||{}).filter(([id])=>!(S.dec||{})[id]),EX=(S.ext||[]).filter(x=>!x.done),RD=S.radio||[],R3=RD.slice(-1),FQ=S.req.F!=null?1:0,cola=(S.cola||[]).slice().sort((a,b)=>a.at-b.at),sig=[PQ.map(([id,q])=>id+Math.ceil((q.plazo*60000-(now-q.t))/60000)).join(),FQ,EX.map(x=>x.n+Math.ceil((x.at-now)/60000)).join(),(S.paso&&!S.ended?S.paso.n+S.paso.tit:''),RD.length,settings.soloMute?1:0,settings.soloMin?1:0,pers,l,S.ended?1:0,cola.map(q=>q.c+Math.ceil((q.at-now)/60000)).join(),Math.floor(T)].join('|');if(sig===soloSig)return;soloSig=sig;
   b.innerHTML=`<span class="stt">🎯 Solitario</span>`+(S.ended?`<span class="sbt">Terminado</span><button data-so="rep">Ver evaluación</button>`
-    :`<span class="sbt">T+${Math.floor(T)}′${dur?` <small>de ${dur}′</small>`:''}</span><span class="sbt" title="Bomberos en el lugar · en equipos · disponibles">👥 ${PT.tot} <small>· ${PT.eq} en equipos · ${PT.desc?PT.desc+' descansando · ':''}</small>${PT.disp}<small> libres</small></span>${D.F&&S.req.F==null&&l<1?`<button data-so="fuego" title="Evaluación inicial: informar a la Central que hay fuego (completa el despacho según la pauta)">🔥 Fuego confirmado</button>`:''}${D[l+1]?`<button data-so="pedir" class="sal">Pedir ${SOLO_AL[l+1]}</button>`:`<span class="sbt"><small>${SOLO_AL[l]||''}</small></span>`}<button data-so="fin">Terminar</button><button data-so="mute" class="smu" title="${settings.soloMute?'Activar':'Silenciar'} el sonido de los mensajes">${settings.soloMute?'🔇':'🔔'}</button>`)
+    :`<span class="sbt">T+${Math.floor(T)}′${dur?` <small>de ${dur}′</small>`:''}</span><span class="sbt" title="Bomberos en el lugar · en equipos · disponibles">👥 ${PT.tot} <small>· ${PT.eq} en equipos · ${PT.desc?PT.desc+' descansando · ':''}</small>${PT.disp}<small> libres</small></span>${D.F&&S.req.F==null&&l<1?`<button data-so="fuego" title="Evaluación inicial: informar a la Central que hay fuego (completa el despacho según la pauta)">🔥 Fuego confirmado</button>`:''}${D[l+1]?`<button data-so="pedir" class="sal">Pedir ${SOLO_AL[l+1]}</button>`:`<span class="sbt"><small>${SOLO_AL[l]||''}</small></span>`}<button data-so="fin">Terminar</button><button data-so="min" class="smu" title="${settings.soloMin?'Mostrar los mensajes y el paso del tutorial':'Achicar la barra para ver el mapa (deja solo el título del paso y del último mensaje)'}">${settings.soloMin?'▾':'▴'}</button><button data-so="mute" class="smu" title="${settings.soloMute?'Activar':'Silenciar'} el sonido de los mensajes">${settings.soloMute?'🔇':'🔔'}</button>`)
     +(PQ.length&&!S.ended?`<div class="srq">${PQ.map(([id,q])=>`<div class="sq"><b>❓ ${esc(q.de||'')} · responde en ${Math.max(0,Math.ceil((q.plazo*60000-(now-q.t))/60000))}′</b>${esc(q.txt)}<div class="sqo">${q.ops.map(o=>`<button data-sq="${esc(id)}" data-op="${esc(o[0])}">${esc(o[1])}</button>`).join('')}</div></div>`).join('')}</div>`:'')
+    +(S.paso&&!S.ended?`<div class="spaso"><b>🎓 Paso ${S.paso.n}${S.paso.de?' de '+S.paso.de:''} · ${esc(S.paso.tit||'')}</b>${esc(S.paso.txt||'').replace(/\*\*(.+?)\*\*/g,'<strong>$1</strong>').replace(/\n/g,'<br>')}</div>`:'')
     +(R3.length?`<div class="srad">${R3.map((r,i)=>`<div class="sr ${r.c==='crit'?'crit':''}${i===0&&now-r.t<45000*((state.sim&&state.sim.k)||1)?' new':''}"><b>📻 T+${Math.max(0,Math.floor((r.t-state.startedAt)/60000))}′${r.de?' · '+esc(r.de):''}</b>${esc(r.msg)}</div>`).join('')}</div>`:'')
     +((cola.length||EX.length)&&!S.ended?`<div class="stc"><span class="stl">En camino</span>${cola.map(q=>`<span class="sct">${esc(q.c)} <small>${Math.max(0,Math.ceil((q.at-now)/60000))}′</small></span>`).join('')}${EX.map(x=>`<span class="sct ext">${esc(x.n)} <small>${Math.max(0,Math.ceil((x.at-now)/60000))}′</small></span>`).join('')}</div>`:'');}
 function renderStudyBar(){const mi=document.querySelector('#menu [data-menu=study]');if(mi)mi.textContent=inStudy()?'Salir del modo estudio…':'Modo estudio (capacitación)…';
@@ -3513,6 +3557,7 @@ function renderPanel(){
       ${s.kind==='zesp'?zespPanel(s):''}<label class="l"${s.kind==='zesp'?' style="display:none"':''}>Rótulo</label><input id="pnLabel" type="text"${s.kind==='zesp'?' style="display:none"':''} value="${esc(s.label||'')}" placeholder="${({ataque:'ej: 52 mm · B-1 (carro o compañía)',abast:'ej: 75 mm · grifo → Z-3 → B-1',corte:'ej: cortada por Carabineros',muro:'ej: muro lado C · 2 pisos',humo:'ej: humo denso piso 2',zhumo:'ej: humo negro denso'})[s.kind]||'ej: Casa 2 pisos · bodega'}">`;
     if(s.kind==='ataque'||s.kind==='abast'){const cur=((s.label||'').match(/\b\d{2,3}\s?mm\b/)||[''])[0].replace(/\s?mm/,' mm');
       h+=`<label class="l">Diámetro</label><div class="seg">${(s.kind==='abast'?ABAST_MM:ATAQUE_MM).map(q=>`<button data-act="quick" data-v="${esc(q)}" class="${q===cur?'on':''}">${esc(q)}</button>`).join('')}</div>`;}
+    if(s.kind==='matriz')h+=matrizPanel(s);
     if(s.kind==='ataque')h+=aguaLineHTML(s)+perBlock(s)+eraBlock(s);
     if(s.kind==='ataque'){
       h+=`<label class="l">Pitón (punta de la línea)</label>${segBtns('lpt',[['','Manual'],['monitor','Monitor'],['espuma','Espuma']],s.pt||'')}`;
@@ -3584,7 +3629,7 @@ function onPanelClick(ev){
       addLog({c:'esc',k:'pv:'+o.id,x:o.pv?'Propagación del fuego'+(o.label?' ('+o.label+')':'')+' hacia el '+pvTxt(o):'Propagación del fuego'+(o.label?' ('+o.label+')':'')+': sin dirección marcada',p:polyCenter(o.coords)});commit();break;}
     case 'eraIn':if(!eraOk(o))break;o.inAt=NOW();delete o.eraW;delete o.eraM;addLog({c:'esc',x:eraName(o)+': ingresa con ERA',p:eraPos(o)||undefined});commit();break;
     case 'eraRel':{if(!o.inAt)break;const n=perOf(o)||2,P=persTot();if(P.hay&&P.disp<n){toast(`No hay ${n} bomberos libres para el relevo (hay ${Math.max(0,P.disp)})`);break;}
-      const m=Math.round((NOW()-o.inAt)/60000);(state.descanso=state.descanso||[]).push({id:uid(),n,hasta:NOW()+descMin()*60000,u:perUnit(o),de:eraName(o)});o.inAt=NOW();delete o.eraW;delete o.eraM;
+      const m=Math.round((NOW()-o.inAt)/60000);(state.descanso=state.descanso||[]).push({id:uid(),n,hasta:NOW()+descMin()*60000,u:perUnit(o),de:eraName(o),rel:1});o.inAt=NOW();delete o.eraW;delete o.eraM;
       addLog({c:'esc',x:`Relevo en ${eraName(o)}: entran ${n} bomberos con aire nuevo; los ${n} que salen (${m} min con ERA) van a descanso ${descMin()} min`,p:eraPos(o)||undefined});commit();break;}
     case 'eraOut':{if(!o.inAt)break;const m=Math.round((NOW()-o.inAt)/60000);delete o.inAt;delete o.eraW;delete o.eraM;addLog({c:'esc',x:`${eraName(o)}: sale (${m} min con ERA)`,p:eraPos(o)||undefined});commit();break;}
     case 'planimp':planImport(o);break;
@@ -3614,6 +3659,7 @@ function onPanelClick(ev){
     case 'color':o.color=v;lastLineColor=v;commit();break;
     case 'zespn':{o.ename=v;const d=ZESP_NAMES.find(x=>x[0]===v);if(d)o.ecolor=d[1];commit();break;}
     case 'zespc':o.ecolor=v;commit();break;
+    case 'mzmm':o.mm=v==='?'?'?':+v;lastMatriz=o.mm;if(aguaOn())AG=aguaCalc(0);commit();break;
     case 'zrmh':zrmFix(o);o.h=Math.max(2,Math.min(80,o.h+(+v)));zrmApply(o);commit();break;
     case 'zrmside':zrmFix(o);o.side=-o.side;zrmApply(o);commit();break;
     case 'verts':editingId=editingId===o.id?null:o.id;render();break;
@@ -4116,7 +4162,7 @@ async function openExport(){
    parte "#" del enlace, que el navegador nunca envía al servidor.
    ========================================================= */
 const ST_KEYS=['lugar','trabajando','nocumple','retirandose','retirado'];
-const SH_KEYS=['estructura','fuego','colapso','ataque','trazo','humo','abast','corte','muro','zrm','acceso','zhumo','zesp'];
+const SH_KEYS=['estructura','fuego','colapso','ataque','trazo','humo','abast','corte','muro','zrm','acceso','zhumo','zesp','matriz'];
 const b64u={enc:u8=>{let s='';for(let i=0;i<u8.length;i+=0x8000)s+=String.fromCharCode.apply(null,u8.subarray(i,i+0x8000));return btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,'');},
   dec:t=>{t=t.replace(/-/g,'+').replace(/_/g,'/');while(t.length%4)t+='=';const b=atob(t);const u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u;}};
 async function zip(u8,mode){const cs=mode==='c'?new CompressionStream('deflate-raw'):new DecompressionStream('deflate-raw');const r=new Response(new Blob([u8]).stream().pipeThrough(cs));return new Uint8Array(await r.arrayBuffer());}
@@ -4888,7 +4934,7 @@ function editStart(){
 function openSettings(){
   const rows=settings.types.map(t=>`<tr><td><input class="tp" type="text" value="${esc(t.prefix)}" maxlength="6" style="width:72px;text-transform:uppercase"></td><td><input class="tn" type="text" value="${esc(t.name)}" style="width:100%"></td><td><input class="tc" type="color" value="${esc(t.color)}"></td><td><button class="tdel" title="Quitar">✕</button></td></tr>`).join('');
   openModal('Ajustes',`
-    <div class="set-sys"><button id="sTheme">${settings.theme==='light'?'☾ Cambiar a tema oscuro':'☀ Cambiar a tema claro'}</button>${RO?'':'<button id="sGrifos">Actualizar grifos desde Aguas Andinas</button>'}<button id="sOffline">Descargar versión sin conexión (Windows)…</button></div>
+    <div class="set-sys"><button id="sTheme">${settings.theme==='light'?'☾ Cambiar a tema oscuro':'☀ Cambiar a tema claro'}</button>${RO&&RO!==5?'':'<button id="sGrifos">Actualizar grifos desde Aguas Andinas</button>'}<button id="sOffline">Descargar versión sin conexión (Windows)…</button></div>
     <div class="row2"><label>Tamaño de las piezas <input id="sTok" type="range" min="0.7" max="2" step="0.05" value="${settings.tok}"></label>
     <label><input id="sHide" type="checkbox" ${settings.hideRetired?'checked':''}> Ocultar retirados del mapa</label>
     <label title="Estanques de las bombas, caudal de cada línea y agua que entra por grifos y abastecimiento. En solitario está siempre activo."><input id="sAgua" type="checkbox" ${settings.agua?'checked':''}> Control de agua (estanques y caudal)</label>
@@ -5068,6 +5114,7 @@ function bindUI(){
   $('#btnMenu').onclick=()=>$('#menu').classList.toggle('open');
   $('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-menu]');if(!b)return;$('#menu').classList.remove('open');
     const k=b.dataset.menu;
+    if(RO===5&&['new','import','solo','phases'].includes(k))studySetView('prac');   // desde la vista Real del estudio: vuelve a la práctica antes de cambiar el croquis
     if(k==='lobby'&&window.Lobby)Lobby.open();
     if(k==='new')newIncident();if(k==='phases')openPhases();if(k==='study')openStudy();if(k==='capas')openCapas();if(k==='solo')openSolo();if(k==='studyshow')studyShow(!state.studyShow);if(k==='export')exportJSON();if(k==='import')$('#fileImport').click();
     if(k==='settings')openSettings();if(k==='help')openHelp();if(k==='grifos'&&mapReady)initGrifos(true);if(k==='offline')openOffline();if(k==='localupd'){if(localInfo&&localInfo.updating)return;fetch('/local/update',{method:'POST'}).then(()=>{toast('Actualizando mapa y grifos en segundo plano. Puedes seguir trabajando.');refreshLocalInfo().then(watchLocalUpdate);}).catch(()=>toast('El programa local no responde.'));}if(k==='present')togglePresent();if(k==='street')$('#btnStreet').click();if(k==='full')$('#btnFull').click();if(k==='discard')discardFork();
@@ -5101,7 +5148,7 @@ function bindUI(){
   $('#simCtl').onclick=e=>{const b=e.target.closest('[data-sc]');if(b)simCtl(b.dataset.sc);};
   $('#pautaBar').onclick=()=>openPauta();
   $('#solobar').addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(!b)return;soloDecide(b.dataset.sq,b.dataset.op,false);skipLog=true;commit();soloSig='';renderSoloBar();});
-  $('#solobar').onclick=e=>{const b=e.target.closest('[data-so]');if(!b)return;const k=b.dataset.so;if(k==='pedir')soloPedir();else if(k==='fuego'){soloFuego(false);skipLog=true;commit();}else if(k==='mute'){settings.soloMute=!settings.soloMute;saveSettings();soloSig='';renderSoloBar();}else if(k==='fin')openSolo();else if(k==='rep')soloReport();};
+  $('#solobar').onclick=e=>{const b=e.target.closest('[data-so]');if(!b)return;const k=b.dataset.so;if(k==='pedir')soloPedir();else if(k==='fuego'){soloFuego(false);skipLog=true;commit();}else if(k==='mute'){settings.soloMute=!settings.soloMute;saveSettings();soloSig='';renderSoloBar();}else if(k==='min'){settings.soloMin=!settings.soloMin;saveSettings();soloSig='';renderSoloBar();}else if(k==='fin')openSolo();else if(k==='rep')soloReport();};
   $('#stbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sd)studyDispatch(b.dataset.sd);else if(b.dataset.st==='live'){studyPin=null;studyCache=null;render();tickClock();}else if(b.dataset.st)studySetView(b.dataset.st);};
   $('#phbar').onclick=e=>{const b=e.target.closest('[data-ph]');if(!b)return;const k=b.dataset.ph,i=phaseIdx();if(k==='list')openPhases();else if(k==='prev')phaseGo(Math.max(0,i-1));else phaseGo(i<0?0:Math.min(phases().length-1,i+1));};
   $('#elapsedBox').onclick=editStart;$('#clockBox').onclick=editStart;
