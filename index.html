@@ -168,12 +168,16 @@ body.shown-real #map::after{content:'El instructor está mostrando el incendio R
 #solobar{position:absolute;right:56px;top:10px;z-index:6;background:var(--panel);border:2.5px solid #f59e0b;border-radius:14px;box-shadow:var(--shadow);padding:7px 9px;display:flex;gap:8px;align-items:center;flex-wrap:wrap;max-width:calc(100% - 420px);min-width:280px}
 #solobar button{border:1px solid var(--line);background:var(--bg);color:var(--fg);font:700 14px/1 var(--fb,Arial);padding:8px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}#solobar button.sal{background:#dc2626;border-color:#dc2626;color:#fff}
 #solobar .stt{font:800 15px/1 var(--fb,Arial);color:#d97706;white-space:nowrap}#solobar .sbt{font:800 15px/1 var(--fb,Arial);white-space:nowrap}#solobar small{font-weight:500;opacity:.7}
+#solobar .srq{flex-basis:100%;display:flex;flex-direction:column;gap:6px}#solobar .sq{background:#fff7ed;border:2px solid #f59e0b;border-radius:10px;padding:8px 10px;font:600 14px/1.3 var(--fb,Arial);color:#111}#solobar .sq b{display:block;font-size:12px;color:#b45309;margin-bottom:3px}#solobar .sqo{display:flex;flex-direction:column;gap:5px;margin-top:7px}#solobar .sqo button{text-align:left;white-space:normal;font-size:13.5px;background:#fff}#solobar .sqo button:hover{border-color:#f59e0b}
 #solobar .srad{flex-basis:100%;display:flex;flex-direction:column;gap:4px;max-height:190px;overflow:auto}
 #solobar .sr{font:500 13.5px/1.3 var(--fb,Arial);padding:6px 9px;border-radius:8px;background:var(--hover);border-left:4px solid #0b84d8}#solobar .sr b{display:block;font-size:12px;color:var(--muted);margin-bottom:1px}
 #solobar .sr.crit{border-left-color:#dc2626}#solobar .sr:not(:first-child){opacity:.7;font-size:12.5px}
 #solobar .sr.new{animation:srnew 1s ease-in-out 6;font-weight:700}@keyframes srnew{50%{background:#fde68a;color:#111}}
 #solobar button.smu{padding:6px 8px}
-#solobar .stc{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:6px;border-top:1px dashed var(--line)}#solobar .stl{font:800 12px/1 var(--fb,Arial);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}#solobar .sct{font:700 13px/1 var(--fb,Arial);background:var(--hover);padding:5px 7px;border-radius:7px}
+#solobar .stc{flex-basis:100%;display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding-top:6px;border-top:1px dashed var(--line)}#solobar .stl{font:800 12px/1 var(--fb,Arial);color:var(--muted);text-transform:uppercase;letter-spacing:.04em}#solobar .sct.ext{background:#e0e7ff;color:#1e3a8a}#solobar .sct{font:700 13px/1 var(--fb,Arial);background:var(--hover);padding:5px 7px;border-radius:7px}
+.cap-l{display:flex;flex-direction:column;gap:8px}.cap-r{border:1px solid var(--line);border-radius:10px;padding:8px 10px}.cap-r small{display:block;color:var(--muted);margin:2px 0 6px}
+.cap-v{display:flex;gap:7px;align-items:center;cursor:pointer}.cap-a{display:flex;gap:8px;align-items:center}.cap-a span{font-size:12px;color:var(--muted)}.cap-a input{flex:1}
+#capaTip{position:absolute;z-index:8;pointer-events:none;max-width:280px;background:rgba(17,17,17,.92);color:#fff;border-radius:8px;padding:6px 9px;font:600 13px/1.3 var(--fb,Arial);box-shadow:var(--shadow)}#capaTip small{display:block;font-weight:500;opacity:.85;margin-top:2px}#capaTip i{display:block;font-style:normal;font-size:11px;opacity:.6;margin-top:3px}
 .sol-lib{display:flex;flex-direction:column;gap:8px}.sol-lib button{text-align:left;border:1px solid var(--line);background:var(--bg);color:var(--fg);padding:10px 12px;border-radius:10px;cursor:pointer;font:inherit}.sol-lib button:hover{border-color:#f59e0b}.sol-lib small{display:block;color:var(--muted);margin-top:3px}
 .sol-ev{display:flex;flex-direction:column;gap:6px}.sol-ev>div{display:flex;gap:9px;align-items:flex-start;padding:7px 9px;border-radius:9px;background:var(--hover)}.sol-ev>div>b{font-size:16px;width:16px}.sol-ev .ok>b{color:#16a34a}.sol-ev .ko>b{color:#dc2626}.sol-ev .na{opacity:.55}.sol-ev small{display:block;color:var(--muted);margin-top:2px}
 #stbar button{border:1px solid var(--line);background:var(--bg);color:var(--fg);font:700 14px/1 var(--fb,Arial);padding:8px 11px;border-radius:9px;cursor:pointer;white-space:nowrap}#stbar button.stg{padding:6px 8px;margin-left:auto}#stbar button.stg svg{width:20px;height:20px;display:block}
@@ -303,6 +307,8 @@ body:not(.view-terr) .sumb{display:none}
 .dirs{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:4px}
 .dirs button{padding:5px 0;font-size:16px}
 .dirs button.on{background:var(--acc);color:var(--accInk)}
+.pautab{cursor:pointer;font:600 13px/1.3 var(--fb,Arial);padding:6px 8px;margin:0 0 8px;border-radius:8px;border-left:4px solid #16a34a;background:var(--hover)}.pautab.ko{border-left-color:#dc2626}.pautab b{display:block;font-size:12px;color:var(--muted)}
+.pa-f{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin-bottom:10px}.pa-t{width:100%;border-collapse:collapse;font-size:14px}.pa-t th,.pa-t td{text-align:left;padding:5px 6px;border-bottom:1px solid var(--line)}.pa-t tr.ko td{color:#d00000;font-weight:600}
 .persb{white-space:normal;font:600 13px/1.3 var(--fb,Arial);padding:6px 8px;margin:-2px 0 6px;border-radius:8px;background:var(--hover)}
 .cnt{display:flex;align-items:center;gap:8px}.cnt b{font-size:22px;min-width:28px;text-align:center}.cnt button{width:40px;font-size:20px;padding:4px 0}
 #tools .grp{position:relative}
@@ -712,6 +718,7 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
     <button data-menu="new" class="master-only">Nuevo incidente…</button>
     <button data-menu="import" class="master-only">Importar croquis…</button>
     <button data-menu="export" class="master-only">Exportar croquis (.json)</button>
+    <button data-menu="capas">Capas de referencia (KMZ / KML)…</button>
     <button data-menu="discard" class="fork-only" style="display:none">Descartar esta copia…</button>
     <hr class="master-only">
     <div class="mh">Ver la zona en</div>
@@ -738,6 +745,7 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
     <div id="sideCarros">
     <div class="sec">
       <h3>Carros despachados</h3>
+      <div id="pautaBar" class="pautab" style="display:none"></div>
       <div class="wvrow"><span class="wvl">Salida:</span><div class="seg" id="waveSeg" title="Salida a la que pertenecen los carros que vas a agregar"></div></div>
       <div class="addrow"><input id="unitInput" type="text" placeholder="B-21 BX-22 Q-7 RX-6…" autocomplete="off"><button id="btnAdd" class="pri">Agregar</button></div>
       <p class="help">Separa con espacios o comas. También puedes pegar la publicación de la Central (texto o enlace de X): se proponen los carros, sus funciones y la dirección.</p>
@@ -779,6 +787,7 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
   </aside>
 
   <div id="mapwrap">
+    <div id="capaTip" style="display:none"></div>
     <div id="map"></div>
     <div id="maperr"></div>
     <div id="wind" title="Viento: la flecha muestra hacia dónde va el viento (y el humo). Clic para detalle o para anotar el viento observado."></div>
@@ -1031,7 +1040,7 @@ const DEFAULT_SETTINGS={
     {prefix:'X',name:'Telecomunicaciones, logística e investigación de incendios',color:'#64748b'},
     {prefix:'S',name:'Ambulancia',color:'#f8fafc'}
   ],
-  fnV:7,functions:['Ataque','Respaldo','Corte de propagación','Red seca','Abastecimiento','PAP','PAS','ByR','iRIT','Rescate exterior','Evacuación','Ventilación','Control de lobby','Acceso','Escalas / altura','Iluminación','Puesto de aire','RIT','Hazmat','Puesto médico','Atendiendo','Comunicaciones','Transporte','Logística']
+  eraV:2,fnV:7,functions:['Ataque','Respaldo','Corte de propagación','Red seca','Abastecimiento','PAP','PAS','ByR','iRIT','Rescate exterior','Evacuación','Ventilación','Control de lobby','Acceso','Escalas / altura','Iluminación','Puesto de aire','RIT','Hazmat','Puesto médico','Atendiendo','Comunicaciones','Transporte','Logística']
 };
 const FLAME_SVG='<svg viewBox="0 0 24 24"><path d="M12 1.8c.9 3.7 5.8 5.9 5.8 11.4A5.8 5.8 0 0 1 12 19a5.8 5.8 0 0 1-5.8-5.8c0-2.7 1.7-4 2-6.1 1.3 1 2 2.5 2 4 1.5-1.7 2.4-5.1 1.8-9.3z" fill="#ff3b1f" stroke="#fff" stroke-width="1.4" stroke-linejoin="round"/><path d="M12 19c-1.9 0-3.1-1.3-3.1-3.1 0-2 1.7-2.7 2.2-4.4 1.5 1.1 4 2.4 4 4.6 0 1.7-1.3 2.9-3.1 2.9z" fill="#ffd166"/></svg>';
 
@@ -1195,6 +1204,7 @@ function loadState(){
   return newState();
 }
 function loadSettings(){
+  try{const o=JSON.parse(LS.get(KEY_SET)||'null');if(o&&(o.eraV||0)<2){o.eraV=2;o.eraMin=23;o.eraAviso=13;LS.set(KEY_SET,JSON.stringify(o));}}catch(e){}   // ERA: 23 min de aire con Vibralert a los 13 (SCBA Scott)
   const d=JSON.parse(JSON.stringify(DEFAULT_SETTINGS));
   try{const s=JSON.parse(LS.get(KEY_SET)||'null');if(s){if((s.typesV||1)<d.typesV){if((s.typesV||1)<4||!Array.isArray(s.types))delete s.types;else for(const t of d.types)if(!s.types.some(x=>x.prefix===t.prefix))s.types.push(t);s.typesV=d.typesV;}if((s.fnV||1)<d.fnV){if((s.fnV||1)<4||!Array.isArray(s.functions))delete s.functions;else{s.functions=s.functions.filter(f=>f!=='Apoyo');d.functions.forEach((f,i)=>{if(!s.functions.includes(f)){const a=d.functions.slice(0,i).reverse().find(x=>s.functions.includes(x));s.functions.splice(a?s.functions.indexOf(a)+1:s.functions.length,0,f);}});}s.fnV=d.fnV;}return Object.assign(d,s);}}catch(e){}
   return d;
@@ -1439,6 +1449,7 @@ function openDispatch(d,raw){
       d.units.forEach((x,i)=>{if(state.units.some(u=>u.code===x.code))return;
         state.units.push({id:uid(),code:x.code,status:'lugar',fn:x.fn||'',side:'',note:x.note||'',pos:null,arrivedAt:null,addedAt:now+i,wave});added.push(x.code);});
       if(added.length)addLog({c:'esc',x:'Despacho'+(d.tipo?' ('+d.tipo+')':'')+': '+added.join(', ')});
+      if(d.clave)state.clave=d.clave;
       if($('#dspTitle').checked){state.title=[d.clave,d.tipo,addr].filter(Boolean).join(' · ');$('#title').value=state.title;}
       if(/^10-0-2\b/.test(d.clave||'')&&state.efea==null){state.efea=true;addLog({c:'esc',x:'10-0-2: se aplica el POE-EFEA (funciones pre-asignadas por orden de llegada)'});}
       if(wave!==state.addWave)state.addWave=wave;
@@ -1478,7 +1489,93 @@ function syncPlans(){if(!mapReady||!map.getSource)return;const live=new Set();
         map.addLayer({id:sid,type:'raster',source:sid,paint:{'raster-opacity':p.op==null?.6:p.op,'raster-fade-duration':0}},before);src0(sid,p);}
       else if(src._k!==JSON.stringify(p.corners)){src.setCoordinates(p.corners);src0(sid,p);}
       map.setPaintProperty(sid,'raster-opacity',p.op==null?.6:p.op);map.setLayoutProperty(sid,'visibility',planVisible(st,p)?'visible':'none');}catch(e){console.warn('plano',e);}}
-  try{for(const l of (map.getStyle().layers||[]))if(l.id.startsWith('pl-')&&!live.has(l.id)){map.removeLayer(l.id);if(map.getSource(l.id))map.removeSource(l.id);}}catch(e){}}
+  try{for(const l of (map.getStyle().layers||[]))if(l.id.startsWith('pl-')&&!live.has(l.id)){map.removeLayer(l.id);if(map.getSource(l.id))map.removeSource(l.id);}}catch(e){}
+  syncCapas();}
+/* =========================================================
+   Capas de referencia KMZ / KML (Google Earth, My Maps, CONAF…): puntos, líneas, polígonos e imágenes superpuestas.
+   Se leen en el navegador, sin bibliotecas externas, y quedan solo en este aparato (IndexedDB), para todos los incidentes.
+   No se comparten por el lobby ni van en el croquis exportado. Un polígono se puede pasar al croquis como estructura o zona.
+   ========================================================= */
+let CAPAS=[],capasRd=false,capaHov=null;
+const capaUrl=new Map();
+async function capasLoad(){try{CAPAS=(await idbGet('capas'))||[];}catch(e){CAPAS=[];}capasRd=true;syncCapas();}
+async function capasSave(){try{await idbPut('capas',CAPAS);}catch(e){toast('No se pudo guardar la capa en este aparato');}}
+/* ZIP mínimo: directorio central + inflate con DecompressionStream */
+async function unzip(buf){const dv=new DataView(buf),u8=new Uint8Array(buf);let e=-1;for(let i=buf.byteLength-22;i>=Math.max(0,buf.byteLength-66000);i--)if(dv.getUint32(i,true)===0x06054b50){e=i;break;}
+  if(e<0)throw new Error('no es un archivo KMZ válido');const n=dv.getUint16(e+10,true);let p=dv.getUint32(e+16,true);const out={},td=new TextDecoder();
+  for(let k=0;k<n;k++){if(dv.getUint32(p,true)!==0x02014b50)break;const meth=dv.getUint16(p+10,true),csz=dv.getUint32(p+20,true),nl=dv.getUint16(p+28,true),xl=dv.getUint16(p+30,true),cl=dv.getUint16(p+32,true),lo=dv.getUint32(p+42,true);
+    const name=td.decode(u8.subarray(p+46,p+46+nl));p+=46+nl+xl+cl;const ds=lo+30+dv.getUint16(lo+26,true)+dv.getUint16(lo+28,true),raw=u8.subarray(ds,ds+csz);
+    out[name]=async()=>{if(meth===0)return raw.slice();if(meth!==8)throw new Error('compresión no soportada');const s=new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));return new Uint8Array(await new Response(s).arrayBuffer());};}
+  return out;}
+const kmlColor=c=>{c=String(c||'').trim();if(!/^[0-9a-f]{8}$/i.test(c))return null;return {hex:'#'+c.slice(6,8)+c.slice(4,6)+c.slice(2,4),a:parseInt(c.slice(0,2),16)/255};};
+const kmlTxt=h=>{if(!h)return '';try{const D=new DOMParser().parseFromString(String(h),'text/html');D.querySelectorAll('script,style').forEach(x=>x.remove());return (D.body.textContent||'').replace(/\s+/g,' ').trim().slice(0,400);}catch(e){return '';}};
+function kmlParse(xml){
+  const d=new DOMParser().parseFromString(xml,'application/xml');if(d.querySelector('parsererror'))throw new Error('el KML no se pudo leer');
+  const T=(el,tag)=>{const x=el.getElementsByTagName(tag)[0];return x?x.textContent.trim():'';};
+  const ST={};for(const s of d.getElementsByTagName('Style')){const id=s.getAttribute('id');if(!id)continue;const ls=s.getElementsByTagName('LineStyle')[0],ps=s.getElementsByTagName('PolyStyle')[0],is=s.getElementsByTagName('IconStyle')[0];
+    ST['#'+id]={line:ls&&kmlColor(T(ls,'color')),w:ls?+T(ls,'width')||null:null,poly:ps&&kmlColor(T(ps,'color')),fill:ps?T(ps,'fill')!=='0':true,icon:is&&kmlColor(T(is,'color'))};}
+  for(const m of d.getElementsByTagName('StyleMap')){const id=m.getAttribute('id');for(const p of m.getElementsByTagName('Pair'))if(T(p,'key')==='normal'){ST['#'+id]=ST[T(p,'styleUrl')]||null;}}
+  const crd=t=>t.trim().split(/\s+/).map(q=>q.split(',').map(Number)).filter(q=>q.length>=2&&isFinite(q[0])&&isFinite(q[1])).map(q=>[q[0],q[1]]);
+  const feats=[],ovs=[];
+  for(const pm of d.getElementsByTagName('Placemark')){const name=T(pm,'name'),desc=kmlTxt(T(pm,'description')),st=ST[T(pm,'styleUrl')]||{};let fo=pm.parentElement;const path=[];while(fo&&fo.tagName!=='kml'){if(/Folder|Document/.test(fo.tagName)){const n=[...fo.children].find(c=>c.tagName==='name');if(n)path.unshift(n.textContent.trim());}fo=fo.parentElement;}
+    const base={name,desc,folder:path.join(' / ')};
+    for(const g of pm.getElementsByTagName('Point')){const c=crd(T(g,'coordinates'));if(c[0])feats.push({type:'Feature',properties:{...base,t:'p',color:st.icon?st.icon.hex:'#7b2ff7'},geometry:{type:'Point',coordinates:c[0]}});}
+    for(const g of pm.getElementsByTagName('LineString')){const c=crd(T(g,'coordinates'));if(c.length>1)feats.push({type:'Feature',properties:{...base,t:'l',color:st.line?st.line.hex:'#e11d48',w:st.w||2.5},geometry:{type:'LineString',coordinates:c}});}
+    for(const g of pm.getElementsByTagName('Polygon')){const ob=g.getElementsByTagName('outerBoundaryIs')[0]||g;const c=crd(T(ob,'coordinates'));if(c.length>=3)feats.push({type:'Feature',properties:{...base,t:'a',color:st.line?st.line.hex:'#e11d48',fill:st.poly?st.poly.hex:(st.line?st.line.hex:'#e11d48'),fa:st.fill===false?0:st.poly?Math.min(.5,st.poly.a):.25,w:st.w||2},geometry:{type:'Polygon',coordinates:[c]}});}}
+  for(const go of d.getElementsByTagName('GroundOverlay')){const href=T(go,'href'),box=go.getElementsByTagName('LatLonBox')[0],quad=go.getElementsByTagName('gx:LatLonQuad')[0]||go.getElementsByTagName('LatLonQuad')[0];let corners=null;
+    if(quad){const c=crd(T(quad,'coordinates'));if(c.length===4)corners=[c[3],c[2],c[1],c[0]];}   // KML: SO, SE, NE, NO → MapLibre: NO, NE, SE, SO
+    else if(box){const n=+T(box,'north'),s=+T(box,'south'),e=+T(box,'east'),w=+T(box,'west'),r=(+T(box,'rotation')||0)*Math.PI/180,cx=(e+w)/2,cy=(n+s)/2,k=Math.cos(cy*Math.PI/180);
+      corners=[[w,n],[e,n],[e,s],[w,s]].map(([x,y])=>{const dx=(x-cx)*k,dy=y-cy;return [cx+(dx*Math.cos(r)-dy*Math.sin(r))/k,cy+dx*Math.sin(r)+dy*Math.cos(r)];});}
+    if(href&&corners)ovs.push({name:T(go,'name')||href.split('/').pop(),href,corners});}
+  return {feats,ovs};}
+async function capaImport(file){
+  try{const buf=await file.arrayBuffer();let xml,zip=null;
+    if(/\.kmz$/i.test(file.name)||new Uint8Array(buf,0,2).join()==='80,75'){zip=await unzip(buf);const k=Object.keys(zip).find(n=>/(^|\/)doc\.kml$/i.test(n))||Object.keys(zip).find(n=>/\.kml$/i.test(n));if(!k)throw new Error('el KMZ no trae un KML adentro');xml=new TextDecoder().decode(await zip[k]());}
+    else xml=new TextDecoder().decode(buf);
+    const {feats,ovs}=kmlParse(xml);const id=uid(),cap={id,name:file.name.replace(/\.(kmz|kml)$/i,''),vis:true,op:1,geo:{type:'FeatureCollection',features:feats},ovs:[]};
+    for(const o of ovs){let url=null;if(/^https?:/i.test(o.href))continue;   // solo imágenes que vienen dentro del archivo
+      const k=zip&&Object.keys(zip).find(n=>n===o.href||n.endsWith('/'+o.href)||o.href.endsWith(n));if(!k)continue;const b=await zip[k]();const mime=/\.png$/i.test(k)?'image/png':/\.gif$/i.test(k)?'image/gif':'image/jpeg';
+      url=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(new Blob([b],{type:mime}));});const oid=uid();await idbPut('k:'+oid,url);capaUrl.set(oid,url);cap.ovs.push({id:oid,name:o.name,corners:o.corners});}
+    if(!feats.length&&!cap.ovs.length)throw new Error('no encontré puntos, líneas, polígonos ni imágenes');
+    CAPAS.push(cap);await capasSave();syncCapas();capaFit(cap);
+    const c=t=>feats.filter(f=>f.properties.t===t).length;toast(`Capa "${cap.name}": ${c('p')} puntos, ${c('l')} líneas, ${c('a')} polígonos${cap.ovs.length?', '+cap.ovs.length+' imagen(es)':''}${feats.length>5000?' (muchos elementos: puede ponerse lenta)':''}`,null,8000);openCapas();}
+  catch(e){toast('No pude abrir '+file.name+': '+(e.message||e),null,8000);}}
+function capaFit(cap){if(!map)return;const pts=[];for(const f of cap.geo.features){const g=f.geometry;(g.type==='Point'?[g.coordinates]:g.type==='LineString'?g.coordinates:g.coordinates[0]).forEach(p=>pts.push(p));}cap.ovs.forEach(o=>o.corners.forEach(p=>pts.push(p)));
+  if(!pts.length)return;const b=new maplibregl.LngLatBounds(pts[0],pts[0]);pts.forEach(p=>b.extend(p));map.fitBounds(b,{padding:60,maxZoom:18,duration:500});}
+function capasGeo(){const fs=[];for(const c of CAPAS)if(c.vis)for(const f of c.geo.features)fs.push({type:'Feature',geometry:f.geometry,properties:Object.assign({},f.properties,{cap:c.id,op:c.op})});return {type:'FeatureCollection',features:fs};}
+function syncCapas(){if(!mapReady||!map.getSource||!capasRd)return;try{
+  if(!map.getSource('capas')){map.addSource('capas',{type:'geojson',data:EMPTY});const before=['plume-fill','colhl-fill','estructura-fill'].find(l=>map.getLayer(l));
+    map.addLayer({id:'capas-fill',type:'fill',source:'capas',filter:['==',['get','t'],'a'],paint:{'fill-color':['get','fill'],'fill-opacity':['*',['get','fa'],['get','op']]}},before);
+    map.addLayer({id:'capas-line',type:'line',source:'capas',filter:['!=',['get','t'],'p'],paint:{'line-color':['get','color'],'line-width':['get','w'],'line-opacity':['*',.9,['get','op']]}},before);
+    map.addLayer({id:'capas-pt',type:'circle',source:'capas',filter:['==',['get','t'],'p'],paint:{'circle-radius':5,'circle-color':['get','color'],'circle-stroke-color':'#fff','circle-stroke-width':1.5,'circle-opacity':['get','op'],'circle-stroke-opacity':['get','op']}},before);}
+  map.getSource('capas').setData(capasGeo());
+  const live=new Set();for(const c of CAPAS)for(const o of c.ovs){const sid='kov-'+o.id;live.add(sid);let url=capaUrl.get(o.id);
+    if(!url){if(!capaUrl.has(o.id)){capaUrl.set(o.id,null);idbGet('k:'+o.id).then(v=>{if(v){capaUrl.set(o.id,v);syncCapas();}});}continue;}
+    if(!map.getSource(sid)){map.addSource(sid,{type:'image',url,coordinates:o.corners});map.addLayer({id:sid,type:'raster',source:sid,paint:{'raster-opacity':c.op,'raster-fade-duration':0}},map.getLayer('capas-fill')?'capas-fill':undefined);}
+    map.setPaintProperty(sid,'raster-opacity',c.op*.85);map.setLayoutProperty(sid,'visibility',c.vis?'visible':'none');}
+  for(const l of (map.getStyle().layers||[]))if(l.id.startsWith('kov-')&&!live.has(l.id)){map.removeLayer(l.id);if(map.getSource(l.id))map.removeSource(l.id);}}catch(e){console.warn('capas',e);}}
+/* nombre al pasar el mouse; clic en un polígono: pasarlo al croquis */
+function capaFeatAt(pt){try{if(!map.getLayer('capas-fill'))return null;const f=map.queryRenderedFeatures([[pt.x-4,pt.y-4],[pt.x+4,pt.y+4]],{layers:['capas-pt','capas-line','capas-fill']});return f[0]||null;}catch(e){return null;}}
+function capaTip(e){const tip=$('#capaTip');if(!tip)return;const f=CAPAS.some(c=>c.vis)&&capaFeatAt(e.point);if(!f||!(f.properties.name||f.properties.desc)){tip.style.display='none';capaHov=null;return;}
+  capaHov=f;const P=f.properties;tip.innerHTML=`<b>${esc(P.name||'(sin nombre)')}</b>${P.desc?`<small>${esc(P.desc.slice(0,160))}${P.desc.length>160?'…':''}</small>`:''}<i>${esc((CAPAS.find(c=>c.id===P.cap)||{}).name||'')}${P.folder?' · '+esc(P.folder):''}${P.t==='a'?' · clic para pasarlo al croquis':''}</i>`;
+  tip.style.display='';tip.style.left=(e.point.x+14)+'px';tip.style.top=(e.point.y+14)+'px';}
+function capaClick(e){if(mode!=='select'||RO)return false;const f=capaFeatAt(e.point);if(!f||f.properties.t!=='a')return false;const P=f.properties,c=f.geometry.coordinates[0].slice();if(c.length>3&&c[0][0]===c[c.length-1][0]&&c[0][1]===c[c.length-1][1])c.pop();
+  openModal('Pasar al croquis',`<p style="margin-top:0"><b>${esc(P.name||'Polígono')}</b> de la capa ${esc((CAPAS.find(x=>x.id===P.cap)||{}).name||'')}. ¿Cómo lo agrego?</p>`,[{label:'Cancelar'},
+    {label:'Zona especial',fn:()=>{const x={id:uid(),kind:'zesp',coords:c,label:P.name||'',desc:P.desc||''};state.shapes.push(x);selected={type:'shape',id:x.id};commit();}},
+    {label:'Estructura',cls:'pri',fn:()=>{const x={id:uid(),kind:'estructura',coords:c,label:P.name||''};state.shapes.push(x);selected={type:'shape',id:x.id};commit();toast('Estructura agregada: marca su lado A en el panel');}}]);return true;}
+function openCapas(){
+  const row=c=>{const n=t=>c.geo.features.filter(f=>f.properties.t===t).length;return `<div class="cap-r" data-cap="${c.id}"><label class="cap-v"><input type="checkbox" data-cv ${c.vis?'checked':''}> <b>${esc(c.name)}</b></label>
+    <small>${n('p')} puntos · ${n('l')} líneas · ${n('a')} polígonos${c.ovs.length?' · '+c.ovs.length+' imagen(es)':''}</small>
+    <div class="cap-a"><span>Opacidad</span><input type="range" min="0.1" max="1" step="0.05" value="${c.op}" data-co><button data-cf>Ver</button><button data-cd class="danger">Quitar</button></div></div>`;};
+  openModal('Capas de referencia (KMZ / KML)',`<p class="help" style="margin-top:0">Archivos de Google Earth, My Maps, CONAF u otros: pre-planes, sectores, perímetros. Se ven sobre el mapa en todos los incidentes de <b>este aparato</b>; no se comparten por el lobby ni van en el croquis exportado. Pasa el mouse para ver el nombre; clic en un polígono para pasarlo al croquis como estructura o zona.</p>
+    <div class="cap-l">${CAPAS.length?CAPAS.map(row).join(''):'<p class="help">Aún no hay capas.</p>'}</div>
+    <button class="pri" id="capAdd" style="margin-top:8px">Agregar archivo .kmz o .kml…</button>`,[{label:'Cerrar'}]);
+  $('#capAdd').onclick=()=>{const f=document.createElement('input');f.type='file';f.accept='.kmz,.kml,application/vnd.google-earth.kmz,application/vnd.google-earth.kml+xml';f.onchange=()=>{if(f.files[0]){closeModal();capaImport(f.files[0]);}};f.click();};
+  const B=$('#mBody'),get=el=>CAPAS.find(c=>c.id===el.closest('[data-cap]').dataset.cap);
+  B.onchange=e=>{const c=e.target.closest('[data-cap]')&&get(e.target);if(!c)return;if(e.target.matches('[data-cv]')){c.vis=e.target.checked;capasSave();syncCapas();}if(e.target.matches('[data-co]')){c.op=+e.target.value;capasSave();}};
+  B.oninput=e=>{if(e.target.matches('[data-co]')){const c=get(e.target);c.op=+e.target.value;syncCapas();}};
+  B.onclick=e=>{const b=e.target.closest('button');if(!b||!b.closest('[data-cap]'))return;const c=get(b);if(b.matches('[data-cf]')){closeModal();c.vis=true;capasSave();syncCapas();capaFit(c);}
+    if(b.matches('[data-cd]')){CAPAS=CAPAS.filter(x=>x!==c);capasSave();syncCapas();openCapas();toast('Capa quitada de este aparato');}};}
 /* recorte del plano al polígono de la estructura (se genera en un lienzo con transparencia; mientras se alinea se ve completo) */
 const planClip=new Map();
 function planClipUrl(st,p){if(p.clip===false||(planAlign&&planAlign.pid===p.id)||!st.coords||st.coords.length<3)return null;
@@ -1734,6 +1831,7 @@ function initMap(){
   if(map.touchPitch)map.touchPitch.disable();
   map.on('load',()=>{addImages();addShapeLayers();addGrifosLayer();mapReady=true;applySettings();render();if(fork&&!forkResumed)setTimeout(fitAll,50);initGrifos();loadWind();});
   map.on('click',onMapClick);
+  map.on('mousemove',e=>{try{capaTip(e);}catch(_){}});map.getCanvas().addEventListener('mouseleave',()=>{const t=$('#capaTip');if(t)t.style.display='none';});
   let _rotQ=0;const onRot=()=>{updatePitonRot();if(_rotQ)return;_rotQ=requestAnimationFrame(()=>{_rotQ=0;syncLabels();syncSummaries();syncCols();renderWind();});};
   map.on('rotate',onRot);map.on('pitch',onRot);
   map.on('mousemove',onMapMove);
@@ -2394,8 +2492,8 @@ function grifoAction(k){
 
 /* ---- marcadores HTML (carros, marcas, etiquetas) ---- */
 const mkUnits=new Map(),mkMarks=new Map(),mkLabels=new Map();let vHandles=[];
-/* tiempo dentro con ERA por equipo (pitones, RIT, ByR, escalas, remoción, especialidades): aviso a los 2/3 del tiempo elegido en Ajustes y al cumplirlo */
-const eraMin=()=>+settings.eraMin||30;
+/* tiempo dentro con ERA por equipo (pitones, RIT, ByR, escalas, remoción, especialidades): primera alarma (Vibralert) y fin del aire, según Ajustes (por defecto 13 y 23 min) */
+const eraMin=()=>+settings.eraMin||23,eraAv=()=>Math.min(eraMin(),+settings.eraAviso||13);
 const ERA_MK=new Set([...EQ_KINDS,'rit']);
 /* personal: dotación de los carros (S y X no cuentan: hacen labores propias) y bomberos asignados a cada equipo */
 const NOPERS=new Set(['S','X']);
@@ -2406,24 +2504,28 @@ const perOk=o=>!!o&&(o.coords?o.kind==='ataque':(ERA_MK.has(o.kind)||o.kind==='v
 const perOf=o=>o.per!=null?+o.per:(PER_DEF[o.kind]||0);
 const perEqs=()=>[...state.marks.filter(m=>m.pos&&(ERA_MK.has(m.kind)||m.kind==='vent')),...state.shapes.filter(x=>x.kind==='ataque')];
 const perUnit=o=>{const cs=parseCodes(o.coords?o.label||'':o.text||'');return cs.find(c=>state.units.some(u=>u.code===c))||null;};
-function persTot(){const U=state.units.filter(persOk),tot=U.reduce((a,u)=>a+dotOf(u),0),eq=perEqs().reduce((a,o)=>a+perOf(o),0);return {tot,eq,disp:tot-eq,hay:U.some(u=>u.dot0!=null&&u.dot0!=='')};}
+const descMin=()=>+((soloOn()&&state.solo.tpl&&state.solo.tpl.descanso)||settings.descMin||15);
+const descAct=()=>(state.descanso||[]).filter(d=>d.hasta>NOW());
+function persTot(){const U=state.units.filter(persOk),tot=U.reduce((a,u)=>a+dotOf(u),0),eq=perEqs().reduce((a,o)=>a+perOf(o),0),desc=descAct().reduce((a,d)=>a+d.n,0);return {tot,eq,desc,disp:tot-eq-desc,hay:U.some(u=>u.dot0!=null&&u.dot0!=='')};}
 const eqName=o=>o.coords?'Línea'+(o.label?' '+o.label:''):o.kind==='vent'?'Ventilación':(MARK_LABEL[o.kind]||o.kind);
 function perBlock(o){const u=perUnit(o);return `<label class="l">Bomberos en el equipo</label><div class="cnt"><button data-act="per" data-v="-1">−</button><b>${perOf(o)}</b><button data-act="per" data-v="1">+</button><span class="meta" style="margin:0">${u?'del '+esc(u):'escribe el carro en el rótulo para descontarlos de su dotación'}</span></div>`;}
 const eraOk=o=>!!o&&(o.coords?o.kind==='ataque':ERA_MK.has(o.kind));
 const eraName=o=>o.coords?'Pitón'+(o.label?' '+o.label:''):(MARK_LABEL[o.kind]||o.kind)+(o.text?' '+o.text:'');
 const eraPos=o=>o.coords?o.coords[o.coords.length-1]:o.pos;
 const eraAll=()=>[...state.marks.filter(m=>m.inAt&&ERA_MK.has(m.kind)),...state.shapes.filter(x=>x.inAt&&x.kind==='ataque')];
-function eraLvl(u){if(!u.inAt)return '';const m=(NOW()-u.inAt)/60000,M=eraMin();return m>=M?'max':m>=M*2/3?'warn':'';}
+function eraLvl(u){if(!u.inAt)return '';const m=(NOW()-u.inAt)/60000,M=eraMin();return m>=M?'max':m>=eraAv()?'warn':'';}
 const eraTxt=u=>{const s=Math.max(0,Math.floor((NOW()-u.inAt)/1000));return Math.floor(s/60)+'′'+String(s%60).padStart(2,'0');};
 const eraSpan=o=>o.inAt?`<span class="era ${eraLvl(o)}" data-era="${o.id}">🫁 ${eraTxt(o)}</span>`:'';
-function eraBlock(o){return `<label class="l">Equipo dentro con ERA</label>`+(o.inAt?`<div class="era-p">${eraSpan(o)}<span class="meta">entró ${hhmm(o.inAt)} · aviso a los ${Math.round(eraMin()*2/3)} y ${eraMin()} min</span><button data-act="eraOut">Salió</button></div>`
+function eraBlock(o){return `<label class="l">Equipo dentro con ERA</label>`+(o.inAt?`<div class="era-p">${eraSpan(o)}<span class="meta">entró ${hhmm(o.inAt)} · Vibralert a los ${eraAv()} · aire hasta los ${eraMin()} min</span><button data-act="eraRel" title="Entran bomberos de refresco con aire nuevo; los que salen van a descanso (${descMin()} min). La línea o el equipo sigue igual en el mapa.">🔄 Relevo</button><button data-act="eraOut">Salió</button></div>`
   :`<div class="acts" style="margin-top:0"><button data-act="eraIn">🫁 Ingresa con ERA</button></div>`);}
-function eraTick(){const A=eraAll(),by=new Map(A.map(o=>[o.id,o]));
+function descTick(){if(lobbyGuest()||RO||fork)return;const L=state.descanso||[];if(!L.length)return;const now=NOW(),fin=L.filter(d=>d.hasta<=now);if(!fin.length)return;
+  state.descanso=L.filter(d=>d.hasta>now);for(const d of fin)addLog({c:'carro',x:`Vuelven del descanso ${d.n} bomberos${d.u?' del '+d.u:''} (relevo de ${d.de})`});skipLog=true;commit();}
+function eraTick(){try{descTick();}catch(e){}const A=eraAll(),by=new Map(A.map(o=>[o.id,o]));
   document.querySelectorAll('[data-era]').forEach(el=>{const o=by.get(el.dataset.era);if(!o){el.remove();return;}el.textContent='🫁 '+eraTxt(o);el.className='era '+eraLvl(o);});
   if(lobbyGuest()||RO||fork)return;let ch=false;const M=eraMin();
   for(const o of A){const m=(NOW()-o.inAt)/60000,n=eraName(o),p=eraPos(o)||undefined;
-    if(m>=M*2/3&&!o.eraW){o.eraW=1;ch=true;addLog({c:'crit',x:`${n}: ${Math.round(M*2/3)} min dentro con ERA · preparar relevo`,p});toast(`${n}: ${Math.round(M*2/3)} min dentro con ERA`);}
-    if(m>=M&&!o.eraM){o.eraM=1;ch=true;addLog({c:'crit',x:`${n}: ${M} min dentro con ERA · debe salir`,p});toast(`${n}: ${M} min con ERA · debe salir`,null,15000);}}
+    if(m>=eraAv()&&!o.eraW){o.eraW=1;ch=true;addLog({c:'crit',x:`${n}: ${eraAv()} min con ERA · suena la primera alarma (Vibralert): salir o relevo`,p});toast(`${n}: Vibralert a los ${eraAv()} min · salir o relevo`);}
+    if(m>=M&&!o.eraM){o.eraM=1;ch=true;addLog({c:'crit',x:`${n}: ${M} min con ERA · sin aire, debe estar fuera`,p});toast(`${n}: ${M} min con ERA · debe salir`,null,15000);}}
   if(ch){skipLog=true;commit();}}
 function tokenHTML(u,mini){
   const t=typeOf(u.code);
@@ -2826,6 +2928,7 @@ function onMapClick(e){
   if(!fs.length&&map.getLayer('grifos')){const g=map.queryRenderedFeatures([[e.point.x-10,e.point.y-10],[e.point.x+10,e.point.y+10]],{layers:['grifos']});
     if(g.length){const pos=g[0].geometry.coordinates.slice();const gi=g[0].properties.i;const emp=['','Aguas Andinas','Aguas Cordillera','Aguas Manquehue'][g[0].properties.e]||'';
       select(null);openGrifoMenu(pos,null,gi);return;}}
+  if(!fs.length&&capaClick(e))return;
   select(fs.length?{type:'shape',id:fs[0].properties.id}:null);
 }
 function onMapMove(e){if(isDrawing()&&draft.length)updateDraft([e.lngLat.lng,e.lngLat.lat]);if(mode==='zrm'&&zrmPts.length)zrmPreview([e.lngLat.lng,e.lngLat.lat]);}
@@ -2969,6 +3072,46 @@ function studyEnd(){const R=state.study.real;openModal('Salir del modo estudio',
   studyView='prac';studyPin=null;studyCache=null;recPrev=null;setReadOnly(0);skipLog=true;commit();}}]);}
 let stSig='';
 /* =========================================================
+   Pauta de despacho del CBS (OD 165, 166 y 167/2026) para llamados estructurales 10-0:
+   lo que debería haberse despachado según la clave, el fuego confirmado y la alarma, comparado con los carros del croquis.
+   ========================================================= */
+const PAUTA_BASE={'10-0-1':{B:2,Q:1},'10-0-1-2':{B:2,Q:1,H:1},'10-0-2':{B:2,Q:1,M:1},'10-0-2-3':{B:3,Q:1,M:1},'10-0-2-4':{B:2,Q:1,M:1,H:1,R:1,UV:1},
+  '10-0-3':{B:3,Q:1,M:1},'10-0-3-3':{B:4,Q:1,M:1},'10-0-4':{B:3,Q:1,Z:1},'10-0-5':{B:2,Q:1,H:1,M:1},'10-0-6':{B:2,Q:1,M:1,BX2:1}};
+const PAUTA_FUEGO={'10-0-2':{B:3,Q:2,M:1,Z:1,R:1}},PAUTA_FUEGO_STD={B:3,Q:2,M:1,Z:1};
+const PAUTA_AL={1:{B:5,Q:2,M:1,H:1,R:1,PAS:1,S:1,K3:1},2:{B:7,Q:3,M:1,H:1,R:1,SAAC:1,S:1,K3:1},3:{B:10,Q:4,M:2,H:2,R:2,SAAC:1,S:2,K3:1},
+  4:{B:12,Q:5,M:2,H:2,R:2,SAAC:2,S:2,K3:1},5:{B:15,Q:5,M:3,H:3,R:3,SAAC:2,S:3,K3:1},6:{B:17,Q:5,M:3,H:3,R:3,SAAC:3,S:3,K3:1}};
+const PAUTA_CLAVES=[['10-0-1','10-0-1 Estructural hasta 3 pisos'],['10-0-1-2','10-0-1-2 Con explosión de gas'],['10-0-2','10-0-2 Edificio, pisos 4 a 29'],['10-0-2-3','10-0-2-3 Edificio, piso 30 o más'],['10-0-2-4','10-0-2-4 Subterráneo'],
+  ['10-0-3','10-0-3 Comercial o gran afluencia'],['10-0-3-3','10-0-3-3 Comercial de 30 pisos o más'],['10-0-4','10-0-4 Población (material ligero o cité)'],['10-0-5','10-0-5 Haz-Mat'],['10-0-6','10-0-6 Patrimonial']];
+const PAUTA_LBL={K3:'K-3 (PCA)',BX2:'BX-2 (patrimonial)',S:'S',H:'H',UV:'UV-1',BT:'BT',BXs:'BX (SAAC)',Z:'Z',M:'M',R:'R (RIT)',Q:'Q',B:'B'};
+const PAUTA_ORD=['K3','BX2','S','H','UV','BT','BXs','Z','M','R','Q','B'];
+function pautaClave(){if(state.clave)return state.clave;const m=String(state.title||'').match(/\b10-0(?:-\d{1,2}){1,2}\b/);return m?m[0]:'';}
+function pautaKey(c,T){while(c){if(T[c])return c;c=c.replace(/-\d+$/,'');if(!/^10-0-\d/.test(c))break;}return null;}
+const pautaFuego=()=>state.fuegoConf!=null?!!state.fuegoConf:((+state.alarm||0)>=1||state.marks.some(m=>m.kind==='fuego'&&m.pos&&m.fstate!=='extinto')||state.shapes.some(s=>s.kind==='fuego'));
+function pautaReq(){const c=pautaClave(),al=+state.alarm||0,kb=pautaKey(c,PAUTA_BASE);if(!kb&&al<1)return null;
+  const R={},mx=o=>{for(const [k,v] of Object.entries(o||{}))R[k]=Math.max(R[k]||0,v);};
+  if(kb)mx(PAUTA_BASE[kb]);const f=pautaFuego();if(f)mx(PAUTA_FUEGO[pautaKey(c,PAUTA_FUEGO)]||PAUTA_FUEGO_STD);if(al>=1)mx(PAUTA_AL[Math.min(6,al)]);
+  const sa=R.SAAC||0;if(sa||R.PAS){R.BT=Math.max(R.PAS||0,sa);R.BXs=sa;R.Z=Math.max(R.Z||0,2*sa);}delete R.SAAC;delete R.PAS;
+  return {R,clave:c,kb,f,al,nivel:al>=1?SOLO_AL[Math.min(6,al)]:(f?'fuego confirmado (refuerzo)':'despacho base'),saac:sa,pas:!!PAUTA_AL[Math.min(6,al)]&&al===1};}
+function pautaCheck(){const q=pautaReq();if(!q)return null;const R=q.R,used=new Set(),asg={},px=u=>unitPrefix(u);
+  const U=state.units.filter(u=>u.status!=='retirado'&&u.status!=='nocumple');
+  const C={K3:u=>u.code==='K-3'||u.code==='X-2',BX2:u=>u.code==='BX-2'||u.code==='B-2',S:u=>px(u)==='S',H:u=>['H','UD'].includes(px(u)),UV:u=>px(u)==='UV',BT:u=>px(u)==='BT',BXs:u=>px(u)==='BX',Z:u=>px(u)==='Z',
+    M:u=>['M','MX','BM'].includes(px(u)),R:u=>['RX','RH','R','QR'].includes(px(u)),Q:u=>['Q','QR','RX'].includes(px(u)),B:u=>['B','BX','BM'].includes(px(u))};
+  const pref={R:u=>hasFn(u,'RIT')?0:1,BT:u=>hasFn(u,'PAS')||hasFn(u,'PAP')?0:1,Q:u=>px(u)==='Q'?0:1,B:u=>px(u)==='B'?0:1,M:u=>px(u)==='M'?0:1};
+  for(const k of PAUTA_ORD){const n=R[k]||0;asg[k]=[];if(!n)continue;const cand=U.filter(u=>!used.has(u.id)&&C[k](u)).sort((a,b)=>(pref[k]?pref[k](a)-pref[k](b):0));for(const u of cand.slice(0,n)){used.add(u.id);asg[k].push(u.code);}}
+  const falta=PAUTA_ORD.filter(k=>(R[k]||0)>asg[k].length).map(k=>[k,R[k]-asg[k].length]);
+  return Object.assign(q,{asg,falta,extra:U.filter(u=>!used.has(u.id)).map(u=>u.code)});}
+const pautaTxt=([k,n])=>n+' '+PAUTA_LBL[k];
+function renderPauta(){const b=$('#pautaBar');if(!b)return;const P=pautaCheck();if(!P){b.style.display='none';return;}b.style.display='';
+  b.className='pautab '+(P.falta.length?'ko':'ok');b.innerHTML=`<b>Pauta · ${esc(P.nivel)}</b> ${P.falta.length?'falta '+P.falta.map(pautaTxt).join(', '):'✓ completa'}`;b.title='Según la pauta de despacho del CBS (OD 165–167/2026). Clic para ver el detalle';}
+function openPauta(){const P=pautaCheck()||{R:{},asg:{},falta:[],extra:[]},c=pautaClave();
+  openModal('Pauta de despacho',`<p class="help" style="margin-top:0">Lo que corresponde despachar según la pauta del CBS (OD 165, 166 y 167/2026), comparado con los carros del croquis (sin contar los retirados ni los que no pueden cumplir). La pauta define funciones; el reemplazo de un carro por otro equivalente (BX por B, RX por Q o R…) se cuenta solo.</p>
+    <div class="pa-f"><label>Clave <select id="paClave"><option value="">—</option>${PAUTA_CLAVES.map(([v,l])=>`<option value="${v}" ${pautaKey(c,PAUTA_BASE)===v||c===v?'selected':''}>${esc(l)}</option>`).join('')}</select></label>
+    <label><input type="checkbox" id="paFuego" ${pautaFuego()?'checked':''}> Fuego confirmado</label><span class="meta">Alarma: <b>${(+state.alarm||0)>=1?SOLO_AL[Math.min(6,+state.alarm)]:'sin alarma'}</b></span></div>
+    ${P.R&&Object.keys(P.R).length?`<table class="pa-t"><tr><th>Función</th><th>Pauta</th><th>Carros</th><th></th></tr>${PAUTA_ORD.filter(k=>P.R[k]).map(k=>{const a=P.asg[k]||[],f=P.R[k]-a.length;return `<tr class="${f>0?'ko':''}"><td>${esc(PAUTA_LBL[k])}</td><td>${P.R[k]}</td><td>${a.map(esc).join(', ')||'—'}</td><td>${f>0?'falta '+f:'✓'}</td></tr>`;}).join('')}</table>
+    ${P.extra.length?`<p class="meta">Además: ${P.extra.map(esc).join(', ')}</p>`:''}${P.saac?`<p class="meta">SAAC = BT + BX + 2Z por cada uno.</p>`:''}`:'<p>Elige la clave del llamado para ver la pauta.</p>'}`,[{label:'Cerrar',cls:'pri'}]);
+  $('#paClave').onchange=e=>{state.clave=e.target.value||undefined;if(!state.clave)delete state.clave;skipLog=true;commit();openPauta();};
+  $('#paFuego').onchange=e=>{state.fuegoConf=e.target.checked;skipLog=true;commit();openPauta();};}
+/* =========================================================
    Control de agua: cada bomba tiene estanque y capacidad de bomba; las líneas de ataque gastan según su diámetro;
    los grifos y las líneas de abastecimiento traen agua. Si sale más de lo que entra, el estanque baja; vacío, las líneas
    pierden presión ("sin agua"). Siempre activo en solitario; en un incidente se enciende en Ajustes.
@@ -3043,8 +3186,9 @@ function aguaLineHTML(s){if(!aguaOn())return '';const x=AG.line[s.id];if(!x)retu
    y el jugador responde con las herramientas normales: ubicar carros, desplegar equipos, pedir alarmas.
    Al terminar, una evaluación con los puntos clave del escenario.
    ========================================================= */
-const SOLO_LIB=[{file:'escenarios/solitario-10-0-1-yungay.json',titulo:'10-0-1 · Casa de adobe subdividida · Barrio Yungay',det:'Casa de un piso con altillo, 8 piezas arrendadas, entretecho común con las vecinas. Unos 35 min de juego.'}];
-const SOLO_AL={1:'Alarma de incendio',2:'2ª Alarma',3:'3ª Alarma'};
+const SOLO_LIB=[{file:'escenarios/solitario-10-0-1-yungay.json',titulo:'10-0-1 · Casa de adobe subdividida · Barrio Yungay',det:'Casa de un piso con altillo, 8 piezas arrendadas, entretecho común con las vecinas. Unos 35 min de juego.'},
+  {file:'escenarios/solitario-10-0-3-torax.json',titulo:'10-0-3 · Hospital del Tórax · oxígeno y gas licuado',det:'Amago con fuga de oxígeno en el 3er piso y matriz de GLP rota en el patio; comando unificado con el hospital y decisiones por radio. Unos 32 min.'}];
+const SOLO_AL={1:'1ª Alarma de incendio',2:'2ª Alarma de incendio',3:'3ª Alarma de incendio',4:'4ª Alarma de incendio',5:'5ª Alarma de incendio',6:'6ª Alarma de incendio'};
 const soloOn=()=>!!(state&&state.solo);
 const soloMin=()=>(NOW()-state.startedAt)/60000;
 function soloLvl(){const r=state.solo.req||{};let m=0;for(const k in r)if(+k>m)m=+k;return m;}
@@ -3069,6 +3213,12 @@ function soloCond(c){if(!c)return true;const S=state.solo,T=soloMin(),seen=S.see
     else if(k==='campo')ok=(()=>{const o=soloObj(v.id);return !!o&&o[v.k]===v.v;})();
     else if(k==='eraDentro')ok=eraAll().length>0===!!v;
     else if(k==='minuto')ok=T>=v;
+    else if(k==='dec')ok=Object.entries(v).every(([id,o])=>[].concat(o).includes((S.dec||{})[id]));
+    else if(k==='carro')ok=state.units.some(u=>u.pos&&u.status!=='retirado'&&[].concat(v).includes(unitPrefix(u)));
+    else if(k==='zonaSobre')ok=[].concat(v).every(id=>{const o=soloObj(id),p=o&&(o.pos||(o.coords&&polyCenter(o.coords)));return !!p&&state.shapes.some(x=>['zesp','zrm','zhumo','colapso'].includes(x.kind)&&x.coords&&x.coords.length>=3&&!(S.tpl.estado&&(S.tpl.estado.shapes||[]).some(q=>q.id===x.id))&&soloPip(p,x.coords));});
+    else if(k==='lejos')ok=(()=>{const o=soloObj(v.de),p=o&&(o.pos||(o.coords&&polyCenter(o.coords)));const M=state.marks.filter(m=>m.kind===v.kind&&m.pos);return !!p&&M.length>0&&M.every(m=>distM(m.pos,p)>=v.m);})();
+    else if(k==='cerca')ok=(()=>{const o=soloObj(v.de),p=o&&(o.pos||(o.coords&&polyCenter(o.coords)));return !!p&&state.marks.some(m=>m.kind===v.kind&&m.pos&&distM(m.pos,p)<=v.m);})();
+    else if(k==='externo')ok=[].concat(v).every(c=>(S.ext||[]).some(x=>x.k===c&&x.done));
     if(!ok)return false;}
   return true;}
 /* registra el primer minuto en que aparece cada equipo y la cantidad de líneas, para las condiciones "antes" */
@@ -3077,12 +3227,51 @@ function soloSeen(){const S=state.solo,T=Math.round(soloMin()*10)/10;S.seen=S.se
   if(state.units.some(u=>u.pos))put('carro');
   for(const s of state.shapes)if(s.kind==='ataque'&&lineWet(s)&&s.coords&&s.coords.length)for(const p of state.shapes)if(p.kind==='estructura'&&soloPip(s.coords[s.coords.length-1],p.coords))put('linea@'+p.id);
   return ch;}
+/* reglas de lugar del solitario: víctimas con "rescate" (las encuentra un ByR en su estructura y su piso),
+   colapsos que "atrapan" (MAYDAY solo si hay alguien debajo) y la RIT (preestablecida, en el piso, con personal) */
+const pisoOf=o=>String((o&&o.piso)||'1');
+const eqVivo=m=>!(m.inAt&&(NOW()-m.inAt)/60000>=eraMin());   // un equipo que pasó su tiempo de ERA ya no cuenta
+const pisoTxt=f=>f==='T'?'el techo':'el '+floorTag(f);
+function soloLugar(now){const S=state.solo;let ch=false;S.bus=S.bus||{};S.br=S.br||{};const T=(now-state.startedAt)/60000;
+  for(const v of state.marks){const R=v.rescate;if(!R||v.kind!=='victima'||v.vstate==='rescatada'||v.fin)continue;
+    const sid=inStruct(v.pos),B=state.marks.filter(m=>m.kind==='byr'&&m.pos&&eqVivo(m)&&sid&&inStruct(m.pos)===sid),ok=B.find(m=>pisoOf(m)===pisoOf(v));
+    for(const m of B){if(m===ok)continue;const k=v.id+':'+m.id+':'+pisoOf(m);if(S.bus[k]==null){S.bus[k]=now;ch=true;}
+      else if(S.bus[k]>0&&now-S.bus[k]>=(R.busca||2)*60000){S.bus[k]=-1;ch=true;soloRadio('ByR',`Revisamos ${pisoTxt(pisoOf(m))}: no hay nadie.`,'esc');addLog({c:'esc',x:`ByR: ${floorTag(pisoOf(m))} revisado, sin víctimas`,p:m.pos});}}
+    const k=v.id+':ok';
+    if(ok){if(S.bus[k]==null){S.bus[k]=now;ch=true;}
+      if(now-S.bus[k]>=((R.busca||2)+(perOf(ok)<2?3:0))*60000){const st=T<=R.vivo?'consciente':'inconsciente';v.vstate='rescatada';v.text=(R.txt||{})[st]||v.text;S.br[v.id]=st;ch=true;
+        soloRadio('ByR',(R.msg||{})[st]||`Encontramos a la víctima: ${st}.`,st==='consciente'?'esc':'crit');}}
+    else if(S.bus[k]!=null){delete S.bus[k];ch=true;}   // el ByR dejó el piso: la búsqueda vuelve a empezar
+    if(v.vstate!=='rescatada'&&R.fallece&&T>=R.fallece){v.fin=1;S.br[v.id]='fallece';v.text=(R.txt||{}).fallece||v.text;ch=true;soloRadio(R.de||'Interior',(R.msg||{}).fallece||'Encontramos a la víctima sin signos vitales.','crit');}}
+  const md=S.md;
+  if(md&&!md.fin){const rits=state.marks.filter(m=>m.kind==='rit'&&m.pos&&eqVivo(m)),mk=state.marks.find(m=>m.id===md.id);
+    if(rits.length){if(md.rt==null){const pre=S.seen&&S.seen.rit!=null&&state.startedAt+S.seen.rit*60000<=md.t;md.rt=pre?md.t:now;md.pre=pre;ch=true;
+        if(!pre)soloRadio('RIT','Se arma la RIT: entramos en unos minutos.','crit');}
+      const here=rits.find(m=>inStruct(m.pos)===md.sid&&pisoOf(m)===md.piso),r=here||rits[0],need=(md.pre?2:4)+(perOf(r)<4?2:0)-(here?1:0);
+      if(now-md.rt>=need*60000){md.fin=1;S.br.maydayRit='si';if(mk)mk.mstate='resuelto';ch=true;soloRadio('RIT',`Sacamos al bombero de ${md.eq}: golpe en el hombro, sin quemaduras. MAYDAY resuelto.`,'esc');}}
+    else if(now-md.t>=6*60000){md.fin=1;S.br.maydayRit='no';if(mk)mk.mstate='resuelto';ch=true;soloRadio('Q-12','Sacamos al compañero después de 6 minutos bajo la techumbre, sin RIT. MAYDAY resuelto.','crit');}}
+  return ch;}
+function soloAtrapa(A){const S=state.solo,z=soloObj(A.zona);S.br=S.br||{};if(!z||!z.coords)return;
+  const C=[...state.marks.filter(m=>m.pos&&m.inAt&&ERA_MK.has(m.kind)&&eqVivo(m)).map(m=>({o:m,p:m.pos})),...state.shapes.filter(x=>x.kind==='ataque'&&lineWet(x)&&x.coords&&x.coords.length).map(x=>({o:x,p:x.coords[x.coords.length-1]}))].filter(c=>soloPip(c.p,z.coords));
+  if(!C.length){S.br.mayday='no';soloRadio(A.de||'Interior',A.libre||'Nadie quedó bajo el colapso.','esc');return;}
+  const c=C[0],piso=pisoOf(c.o),mk={id:A.id||'m1',kind:'mayday',pos:c.p.slice(),mstate:'activo',text:A.text||'Bombero atrapado',piso};state.marks.push(mk);S.br.mayday='si';
+  S.md={t:NOW(),id:mk.id,sid:inStruct(c.p),piso,eq:eraName(c.o)};soloRadio('Radio',`MAYDAY, MAYDAY: un bombero de ${eraName(c.o)} quedó atrapado bajo la techumbre, en ${pisoTxt(piso)}.`,'crit');}
+/* piso de lo que agrega el escenario: fijo ("1", "T"), una lista para sortear (["2","T"]) o "azar" (cualquier piso de la estructura donde cae) */
+/* decisiones: el escenario pregunta (por ejemplo el jefe de seguridad del hospital) y la respuesta cambia lo que pasa después */
+function soloDecide(id,op,auto){const S=state.solo,q=(S.preg||{})[id];if(!q||(S.dec||{})[id])return;(S.dec=S.dec||{})[id]=op;(S.decT=S.decT||{})[id]=NOW();const o=(q.ops||[]).find(x=>x[0]===op);
+  addLog({c:'esc',x:`${auto?'Sin respuesta del PC: ':'Decisión del PC: '}${o?o[1]:op}`,m:auto?undefined:1});soloRadio(auto?(q.de||'Hospital'):'PC',auto?`Sin respuesta: ${o?o[1].toLowerCase():op}`:`${o?o[1]:op}`,'esc');}
+function soloPiso(o){const v=o.piso;if(v==null)return o;let L=Array.isArray(v)?v.map(String):null;
+  if(v==='azar'){const pos=o.pos||(o.coords&&polyCenter(o.coords)),sid=pos&&inStruct(pos),st=sid&&getShape(sid),n=Math.max(1,+(st&&st.pisos)||1);L=Array.from({length:n},(_,i)=>String(i+1));}
+  if(L){if(L.length)o.piso=L[Math.floor(Math.random()*L.length)];else delete o.piso;}else o.piso=String(v);return o;}
 function soloApply(b){if(!b)return;
-  if(b.add){for(const m of b.add.marks||[])if(!soloObj(m.id))state.marks.push(JSON.parse(JSON.stringify(m)));for(const s of b.add.shapes||[])if(!soloObj(s.id))state.shapes.push(JSON.parse(JSON.stringify(s)));}
+  if(b.add){for(const m of b.add.marks||[])if(!soloObj(m.id))state.marks.push(soloPiso(JSON.parse(JSON.stringify(m))));for(const s of b.add.shapes||[])if(!soloObj(s.id))state.shapes.push(soloPiso(JSON.parse(JSON.stringify(s))));}
   for(const x of b.set||[]){const o=soloObj(x.id);if(o)Object.assign(o,JSON.parse(JSON.stringify(x)));}
   if(b.del){state.marks=state.marks.filter(m=>!b.del.includes(m.id));state.shapes=state.shapes.filter(s=>!b.del.includes(s.id));}
   if(b.viento){state.wind=Object.assign({t:NOW(),obs:1},b.viento);setTimeout(renderWind,0);}
   if(b.msg){const x=(b.de?b.de+': ':'')+b.msg;addLog({c:b.c||'esc',x,p:b.p||undefined});soloRadio(b.de||'',b.msg,b.c);}
+  if(b.atrapa)soloAtrapa(b.atrapa);
+  if(b.ocupa){(state.descanso=state.descanso||[]).push({id:uid(),n:b.ocupa.n,hasta:NOW()+b.ocupa.min*60000,u:null,de:b.ocupa.de||'tarea del escenario'});addLog({c:'esc',x:`${b.ocupa.de||'Tarea'}: ocupa a ${b.ocupa.n} bomberos por ${b.ocupa.min} min`});}
+  if(b.preg){const S=state.solo;S.preg=S.preg||{};S.preg[b.preg.id]={t:NOW(),txt:b.preg.txt,de:b.preg.de||b.de||'',ops:b.preg.ops,plazo:b.preg.plazo||3,def:b.preg.def};soloBeep(true);}
   if(b.fin)setTimeout(()=>soloEnd(true),400);}
 /* mensajes de la Central y del escenario: quedan en la barra naranja (los 3 últimos), parpadean al llegar y suenan */
 function soloRadio(de,msg,c){const S=state.solo;S.radio=S.radio||[];S.radio.push({t:NOW(),de,msg,c:c||'esc'});if(S.radio.length>30)S.radio.shift();soloBeep(c==='crit');}
@@ -3091,29 +3280,51 @@ function soloBeep(crit){if(settings.soloMute)return;try{soloAC=soloAC||new (wind
   for(const [f,d] of (crit?[[880,0],[660,.18],[880,.36]]:[[740,0],[990,.14]])){const o=soloAC.createOscillator(),g=soloAC.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.0001,t+d);g.gain.exponentialRampToValueAtTime(.18,t+d+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d+.15);o.connect(g).connect(soloAC.destination);o.start(t+d);o.stop(t+d+.17);}}catch(e){}}
 function soloTick(){if(!soloOn()||state.solo.ended)return;if(lobbyGuest()||RO||fork)return;
   const S=state.solo,P=S.tpl,T=soloMin();let ch=soloSeen();S.fired=S.fired||{};
-  for(const e of P.eventos||[]){if(S.fired[e.id]||e.t>T)continue;S.fired[e.id]=1;ch=true;const ok=soloCond(e.si);(S.br=S.br||{})[e.id]=ok?'si':'no';soloApply(ok?e:e.sino);}
+  for(const e of P.eventos||[]){if(S.fired[e.id])continue;if(e.tras){const dt=(S.decT||{})[e.tras.dec];if(dt==null||NOW()<dt+(e.tras.min||0)*60000)continue;}else if(e.t>T)continue;S.fired[e.id]=1;ch=true;const ok=soloCond(e.si);(S.br=S.br||{})[e.id]=ok?'si':'no';soloApply(ok?e:e.sino);}
+  try{if(soloLugar(NOW()))ch=true;}catch(e){console.warn('lugar',e);}
+  for(const [id,q] of Object.entries(S.preg||{}))if(!(S.dec||{})[id]&&NOW()-q.t>=q.plazo*60000){soloDecide(id,q.def,true);ch=true;}
   const now=NOW(),lleg=(S.cola||[]).filter(q=>q.at<=now);
   if(lleg.length){S.cola=S.cola.filter(q=>q.at>now);ch=true;const W=state.addWave;
-    for(const q of lleg){if(state.units.some(u=>u.code===q.c))continue;const nu={id:uid(),code:q.c,status:'lugar',fn:'',side:'',note:'',pos:null,arrivedAt:null,addedAt:q.at,wave:q.w};if(!NOPERS.has(unitPrefix(nu))){const d=soloRnd(S.tpl.dotacion||[1,8]);nu.dot0=d;nu.dot1=d;}state.units.push(nu);}
+    for(const q of lleg){if(state.units.some(u=>u.code===q.c))continue;const nu={id:uid(),code:q.c,status:'lugar',fn:q.fn||'',side:'',note:'',pos:null,arrivedAt:null,addedAt:q.at,wave:q.w};if(!NOPERS.has(unitPrefix(nu))){const d=soloRnd(S.tpl.dotacion||[1,8]);nu.dot0=d;nu.dot1=d;}state.units.push(nu);}
     toast('🚒 Llega'+(lleg.length>1?'n':'')+' '+lleg.map(q=>{const u=state.units.find(x=>x.code===q.c);return q.c+(u&&u.dot0!=null?' ('+u.dot0+')':'');}).join(', ')+' · ubícalo'+(lleg.length>1?'s':'')+' en el mapa',null,7000);state.addWave=W;}
   if(soloRef(now))ch=true;
+  for(const x of S.ext||[])if(!x.done&&x.at<=now){x.done=1;ch=true;addLog({c:'esc',x:`${x.k} · ${x.n} llegó al lugar`});soloRadio(x.n,`${x.n} llegó al lugar (${x.k})`,'esc');}
+  S.apo=S.apo||{};for(const e of state.log||[]){if(!e.m||e.u||S.apo[e.id]||e.t<state.startedAt)continue;S.apo[e.id]=1;ch=true;try{soloApoyo(e);}catch(_){}}
+  if(S.req.F==null&&state.marks.some(m=>m.kind==='fuego'&&m.pos)&&soloFuego(true))ch=true;
   if(ch){skipLog=true;commit();}
   if(P.duracion&&T>=P.duracion)soloEnd(true);}
 const soloRnd=([a,b])=>a+Math.floor(Math.random()*(b-a+1));
 /* con la alarma dada, siguen llegando voluntarios (en particular) que se suman a los carros de su compañía en el lugar */
-function soloRef(now){const S=state.solo,l=soloLvl();if(l<1)return false;const R=S.tpl.refuerzos||{cada:[60,180],n:[1,3],max:12};
+function soloRef(now){const S=state.solo,ex=S.extra>0,l=Math.max(soloLvl(),ex?2:0);if(l<1)return false;const R=S.tpl.refuerzos||{cada:[60,180],n:[1,3],max:12};
   if(!S.nextRef){S.nextRef=now+soloRnd(R.cada)*1000/l;return true;}if(now<S.nextRef)return false;S.nextRef=now+soloRnd(R.cada)*1000/l;
   const U=state.units.filter(u=>persOk(u)&&dotOf(u)<R.max);if(!U.length)return true;
-  const u=U[Math.floor(Math.random()*U.length)],a=u.dot1??u.dot0??0,n=Math.min(soloRnd(R.n),R.max-a);if(u.dot0==null)u.dot0=a;u.dot1=a+n;
+  const u=U[Math.floor(Math.random()*U.length)],a=u.dot1??u.dot0??0,n=Math.min(soloRnd(R.n),R.max-a);if(u.dot0==null)u.dot0=a;u.dot1=a+n;if(ex)S.extra=Math.max(0,S.extra-n);
   addLog({c:'carro',x:`Llega${n>1?'n':''} ${n} voluntario${n>1?'s':''} y se suma${n>1?'n':''} al ${u.code}: dotación ${a} → ${u.dot1}`});return true;}
+/* apoyos pedidos por radio con las claves 2-x (material) y 1-x (especialidades): la Central despacha la unidad que corresponde */
+const SOLO_APO={'2-0':['B'],'2-1':['Q'],'2-2':['RX'],'2-3':['S'],'2-4':['Z'],'2-5':['H'],'2-7':['M'],'2-8':['X'],'2-9':['BM'],'2-12':['H'],'2-13':['RH'],'2-15':['BT'],'2-16':['UV'],'1-6':['K'],'1-9':['RH'],'1-10':['H'],'1-15':['BT','BX','Z','Z']};
+const SOLO_POOL={B:['B-1','B-3','B-6','B-7','B-8','B-12','B-13','B-14','B-16','B-18','B-21','B-22'],BX:['BX-2','BX-11','BX-19','BX-21'],Q:['Q-1','Q-3','Q-5','Q-14','Q-19'],RX:['RX-1','RX-3','RX-6','RX-8','RX-14','RX-15'],S:['S-3','S-4'],Z:['Z-9','Z-21','Z-14'],H:['H-17','H-18','H-21'],
+  M:['M-1','MX-3','BM-20','M-8'],BM:['BM-20','BM-13'],BT:['BT-18','BT-5'],RH:['RH-1','RH-6'],UV:['UV-1'],K:['K-1','K-2','K-4'],X:['X-1','X-3']};
+const SOLO_EXT={'1-0':['Carabineros',[5,10]],'1-1':['Apoyo aéreo',[15,30]],'1-2':['Ambulancia SAMU',[8,15]],'1-3':['Emergencia comunal',[15,30]],'1-4':['Empresa',[20,40]],'1-5':['CONAF',[20,40]],'1-7':['Capitán de Guardia',[8,15]],'1-8':['Investigación de Incendios',[25,45]],'1-11':['Unidad canina',[20,35]],'1-16':['GRIMP',[15,30]]};
+function soloApoyo(e){const S=state.solo,m=String(e.x).match(/^(\d{1,2}-\d{1,2})\s*·/);
+  if(m&&SOLO_EXT[m[1]]){const [nm,r0]=SOLO_EXT[m[1]],r=(S.tpl.externos||{})[m[1]]||r0,det=(String(e.x).split(/:\s*/)[1]||'').trim(),name=m[1]==='1-4'&&det?det.replace(/^\w/,c=>c.toUpperCase()):nm,min=soloRnd(r);
+    (S.ext=S.ext||[]).push({k:m[1],n:name,at:NOW()+min*60000});soloRadio('Central',`${m[1]} recibido: ${name} en camino, llega en unos ${min} min`,'esc');return true;}if(m&&/^6-6$/.test(m[1])){S.extra=(S.extra||0)+soloRnd([4,8]);S.nextRef=NOW()+30000;soloRadio('Central','6-6 recibido: se llama a más voluntarios, irán llegando en particular','esc');return true;}
+  const T=m&&SOLO_APO[m[1]];if(!T)return false;const q=+((String(e.x).slice(m[0].length).match(/(?<![\w-])([1-5])(?![\w-])/)||[])[1]||1),now=NOW(),P=Object.assign({},SOLO_POOL,S.tpl.apoyo||{}),out=[];S.cola=S.cola||[];
+  const used=c=>state.units.some(u=>u.code===c)||S.cola.some(x=>x.c===c);
+  for(let i=0;i<(T.length>1?1:q);i++)for(const t of T){let c=(P[t]||[]).find(x=>!used(x));if(!c){let n=1;while(used(t+'-'+n+'QN'))n++;c=t+'-'+n+'QN';}   // sin unidades propias: apoyo de otro Cuerpo
+    S.cola.push({c,w:soloLvl()?String(soloLvl()):'D',at:now+soloRnd([7,13])*60000,fn:''});out.push(c);}
+  soloRadio('Central',`${m[1]} recibido: despacha ${out.join(', ')}`,'esc');addLog({c:'carro',x:`Central despacha por ${m[1]}: ${out.join(', ')}`});return true;}
 function soloQueue(l){const S=state.solo,L=(S.tpl.despacho||{})[l]||[],now=NOW();S.cola=S.cola||[];
-  for(const [c,eta] of L)if(!state.units.some(u=>u.code===c)&&!S.cola.some(q=>q.c===c))S.cola.push({c,w:String(l),at:now+eta*60000});return L.map(x=>x[0]);}
+  for(const [c,eta,fn] of L)if(!state.units.some(u=>u.code===c)&&!S.cola.some(q=>q.c===c))S.cola.push({c,w:l==='F'?'D':String(l),at:now+eta*60000,fn:fn||''});return L.map(x=>x[0]+(x[2]?' ('+x[2]+')':''));}
+/* fuego confirmado (evaluación inicial o información a la Central): la CAT completa el despacho según la pauta (despacho "F" de la plantilla) */
+function soloFuego(auto){const S=state.solo,D=S.tpl.despacho||{};if(!D.F||S.req.F!=null||S.ended)return false;S.req.F=NOW();const cs=soloQueue('F');
+  addLog({c:'crit',x:`${auto?'Fuego confirmado. ':'Se informa fuego confirmado. '}Central completa el despacho: ${cs.join(', ')}`});soloRadio('Central',`Fuego confirmado: completa despacho con ${cs.join(', ')}`,'esc');return true;}
 function soloPedir(){if(!soloOn()||state.solo.ended)return;const l=soloLvl()+1,D=state.solo.tpl.despacho||{};if(!D[l]){toast('No hay más alarmas en esta plantilla');return;}
+  if(D.F&&state.solo.req.F==null){state.solo.req.F=NOW();soloQueue('F');}   // la Central completa el total acumulado de la alarma
   state.solo.req[l]=NOW();const cs=soloQueue(l);addLog({c:'crit',x:`Se solicita ${SOLO_AL[l]}. Central despacha: ${cs.join(', ')}`});soloRadio('Central',`${SOLO_AL[l]}: despacha ${cs.join(', ')}`,'esc');skipLog=true;commit();}
 function soloStart(P){
   const d=new Date(),[hh,mm]=String(P.hora||'').split(':').map(Number);if(!isNaN(hh)){d.setHours(hh,mm||0,0,0);}const t0=d.getTime();
   const st=Object.assign(newState(),JSON.parse(JSON.stringify(P.estado||{})));st.startedAt=t0;st.units=[];st.log=[{id:uid(),t:t0,t0,c:'esc',x:'Inicio del ejercicio en solitario: '+(P.titulo||'')}];
-  st.solo={tpl:P,req:{0:t0},cola:[],fired:{},seen:{}};st.sim={base:t0,t0:Date.now()};st.addWave='D';
+  st.solo={tpl:P,req:{0:t0},cola:[],fired:{},seen:{}};if(P.clave)st.clave=P.clave;st.sim={base:t0,t0:Date.now()};st.addWave='D';
   state=normState(st);recPrev=null;selected=null;editingId=null;undoStack=[];soloQueue('D');state.solo.cola.forEach(q=>q.at=t0+(q.at-NOW()));
   addLog({c:'esc',x:`Central: ${P.clave||''} ${P.direccion||state.address||''} · despacho ${(P.despacho.D||[]).map(x=>x[0]).join(', ')}`.replace(/\s+/g,' ')});
   if(state.wind)state.wind.t=t0;skipLog=true;commit();renderWind();if(map&&P.vista)map.jumpTo(P.vista);
@@ -3143,12 +3354,13 @@ let soloSig='';
 function renderSoloBar(){const mi=document.querySelector('#menu [data-menu=solo]');if(mi)mi.textContent=soloOn()?(state.solo.ended?'Evaluación del solitario…':'Terminar el solitario…'):'Jugar en solitario…';
   const b=$('#solobar');if(!b)return;const on=soloOn();b.style.display=on?'':'none';if(!on){soloSig='';return;}
   const S=state.solo,l=soloLvl(),D=S.tpl.despacho||{},now=NOW(),T=soloMin(),dur=S.tpl.duracion||0;
-  const PT=persTot(),pers=PT.tot+'|'+PT.eq;
-  const RD=S.radio||[],R3=RD.slice(-1),cola=(S.cola||[]).slice().sort((a,b)=>a.at-b.at),sig=[RD.length,settings.soloMute?1:0,pers,l,S.ended?1:0,cola.map(q=>q.c+Math.ceil((q.at-now)/60000)).join(),Math.floor(T)].join('|');if(sig===soloSig)return;soloSig=sig;
+  const PT=persTot(),pers=PT.tot+'|'+PT.eq+'|'+PT.desc;
+  const PQ=Object.entries(S.preg||{}).filter(([id])=>!(S.dec||{})[id]),EX=(S.ext||[]).filter(x=>!x.done),RD=S.radio||[],R3=RD.slice(-1),FQ=S.req.F!=null?1:0,cola=(S.cola||[]).slice().sort((a,b)=>a.at-b.at),sig=[PQ.map(([id,q])=>id+Math.ceil((q.plazo*60000-(now-q.t))/60000)).join(),FQ,EX.map(x=>x.n+Math.ceil((x.at-now)/60000)).join(),RD.length,settings.soloMute?1:0,pers,l,S.ended?1:0,cola.map(q=>q.c+Math.ceil((q.at-now)/60000)).join(),Math.floor(T)].join('|');if(sig===soloSig)return;soloSig=sig;
   b.innerHTML=`<span class="stt">🎯 Solitario</span>`+(S.ended?`<span class="sbt">Terminado</span><button data-so="rep">Ver evaluación</button>`
-    :`<span class="sbt">T+${Math.floor(T)}′${dur?` <small>de ${dur}′</small>`:''}</span><span class="sbt" title="Bomberos en el lugar · en equipos · disponibles">👥 ${PT.tot} <small>· ${PT.eq} en equipos · </small>${PT.disp}<small> libres</small></span>${D[l+1]?`<button data-so="pedir" class="sal">Pedir ${SOLO_AL[l+1]}</button>`:`<span class="sbt"><small>${SOLO_AL[l]||''}</small></span>`}<button data-so="fin">Terminar</button><button data-so="mute" class="smu" title="${settings.soloMute?'Activar':'Silenciar'} el sonido de los mensajes">${settings.soloMute?'🔇':'🔔'}</button>`)
+    :`<span class="sbt">T+${Math.floor(T)}′${dur?` <small>de ${dur}′</small>`:''}</span><span class="sbt" title="Bomberos en el lugar · en equipos · disponibles">👥 ${PT.tot} <small>· ${PT.eq} en equipos · ${PT.desc?PT.desc+' descansando · ':''}</small>${PT.disp}<small> libres</small></span>${D.F&&S.req.F==null&&l<1?`<button data-so="fuego" title="Evaluación inicial: informar a la Central que hay fuego (completa el despacho según la pauta)">🔥 Fuego confirmado</button>`:''}${D[l+1]?`<button data-so="pedir" class="sal">Pedir ${SOLO_AL[l+1]}</button>`:`<span class="sbt"><small>${SOLO_AL[l]||''}</small></span>`}<button data-so="fin">Terminar</button><button data-so="mute" class="smu" title="${settings.soloMute?'Activar':'Silenciar'} el sonido de los mensajes">${settings.soloMute?'🔇':'🔔'}</button>`)
+    +(PQ.length&&!S.ended?`<div class="srq">${PQ.map(([id,q])=>`<div class="sq"><b>❓ ${esc(q.de||'')} · responde en ${Math.max(0,Math.ceil((q.plazo*60000-(now-q.t))/60000))}′</b>${esc(q.txt)}<div class="sqo">${q.ops.map(o=>`<button data-sq="${esc(id)}" data-op="${esc(o[0])}">${esc(o[1])}</button>`).join('')}</div></div>`).join('')}</div>`:'')
     +(R3.length?`<div class="srad">${R3.map((r,i)=>`<div class="sr ${r.c==='crit'?'crit':''}${i===0&&now-r.t<45000*((state.sim&&state.sim.k)||1)?' new':''}"><b>📻 T+${Math.max(0,Math.floor((r.t-state.startedAt)/60000))}′${r.de?' · '+esc(r.de):''}</b>${esc(r.msg)}</div>`).join('')}</div>`:'')
-    +(cola.length&&!S.ended?`<div class="stc"><span class="stl">En camino</span>${cola.map(q=>`<span class="sct">${esc(q.c)} <small>${Math.max(0,Math.ceil((q.at-now)/60000))}′</small></span>`).join('')}</div>`:'');}
+    +((cola.length||EX.length)&&!S.ended?`<div class="stc"><span class="stl">En camino</span>${cola.map(q=>`<span class="sct">${esc(q.c)} <small>${Math.max(0,Math.ceil((q.at-now)/60000))}′</small></span>`).join('')}${EX.map(x=>`<span class="sct ext">${esc(x.n)} <small>${Math.max(0,Math.ceil((x.at-now)/60000))}′</small></span>`).join('')}</div>`:'');}
 function renderStudyBar(){const mi=document.querySelector('#menu [data-menu=study]');if(mi)mi.textContent=inStudy()?'Salir del modo estudio…':'Modo estudio (capacitación)…';
   const ms=document.querySelector('#menu [data-menu=studyshow]');if(ms){ms.style.display=inStudy()?'':'none';ms.classList.toggle('on',!!(inStudy()&&state.studyShow));}const b=$('#stbar');if(!b)return;const on=inStudy()&&!(RO&&studyView!=='real');b.style.display=on?'':'none';document.body.classList.toggle('study-real',on&&studyView==='real');if(!on){stSig='';return;}
   const S=state.study,pend=S.groups.filter(g=>!S.sent.includes(g.w)),real=studyView==='real',durS=Math.round(studyDur(S.real)/1000);
@@ -3197,7 +3409,7 @@ function groups(){
 }
 function renderLists(){
   const {tray,scene,out}=groups();
-  $('#nTray').textContent=tray.length;$('#nScene').textContent=scene.length;{const P=persTot(),pb=$('#persBar');pb.style.display=P.hay?'':'none';if(P.hay){pb.title='Bomberos en el lugar · asignados a equipos · disponibles';pb.innerHTML=`👥 <b>${P.tot}</b> · <b>${P.eq}</b> en equipos · <b style="color:${P.disp<0?'#d00000':'inherit'}">${P.disp}</b> libres`;}}$('#nOut').textContent=out.length;
+  try{renderPauta();}catch(e){console.warn('pauta',e);}$('#nTray').textContent=tray.length;$('#nScene').textContent=scene.length;{const P=persTot(),pb=$('#persBar');pb.style.display=P.hay?'':'none';if(P.hay){pb.title='Bomberos en el lugar · asignados a equipos · disponibles';pb.innerHTML=`👥 <b>${P.tot}</b> · <b>${P.eq}</b> en equipos${P.desc?` · <b>${P.desc}</b> descansando`:''} · <b style="color:${P.disp<0?'#d00000':'inherit'}">${P.disp}</b> libres`;}}$('#nOut').textContent=out.length;
   $('#tray').innerHTML=tray.length?tray.map(u=>`<span class="trayit">${chipHTML(u)}${waveTag(u)}</span>`).join(''):'<div class="empty">Sin carros pendientes</div>';
   renderWaveSeg();
   $('#sceneList').innerHTML=scene.length?scene.map(rowHTML).join(''):'<div class="empty">Ningún carro ubicado aún</div>';
@@ -3250,8 +3462,8 @@ function renderPanel(){
         <label style="display:flex;gap:6px;align-items:center;font-weight:600">Inicio <input id="pnDot0" type="number" min="0" max="30" step="1" inputmode="numeric" value="${u.dot0??''}" class="dotn"></label>
         <label style="display:flex;gap:6px;align-items:center;font-weight:600">Final <input id="pnDot1" type="number" min="0" max="30" step="1" inputmode="numeric" value="${u.dot1??''}" class="dotn"></label></div>
       ${aguaUnitHTML(u)}
-      ${(()=>{if(!persOk(u))return NOPERS.has(unitPrefix(u))?'<div class="meta">No suma al personal del incendio (labores propias).</div>':'';const E=perEqs().filter(o=>perUnit(o)===u.code&&perOf(o));if(!E.length&&!dotOf(u))return '';const a=E.reduce((x,o)=>x+perOf(o),0);
-        return `<div class="meta">En equipos: <b>${a}</b>${E.length?' ('+E.map(o=>esc(eqName(o))+' '+perOf(o)).join(' · ')+')':''} · disponibles: <b style="color:${dotOf(u)-a<0?'#d00000':'inherit'}">${dotOf(u)-a}</b></div>`;})()}
+      ${(()=>{if(!persOk(u))return NOPERS.has(unitPrefix(u))?'<div class="meta">No suma al personal del incendio (labores propias).</div>':'';const E=perEqs().filter(o=>perUnit(o)===u.code&&perOf(o));if(!E.length&&!dotOf(u))return '';const a=E.reduce((x,o)=>x+perOf(o),0),dd=descAct().filter(d=>d.u===u.code).reduce((x,d)=>x+d.n,0),lib=dotOf(u)-a-dd;
+        return `<div class="meta">En equipos: <b>${a}</b>${E.length?' ('+E.map(o=>esc(eqName(o))+' '+perOf(o)).join(' · ')+')':''}${dd?` · descansando: <b>${dd}</b>`:''} · disponibles: <b style="color:${lib<0?'#d00000':'inherit'}">${lib}</b></div>`;})()}
       <label class="l">Nota (se muestra bajo el carro)</label><input id="pnNote" type="text" value="${esc(u.note)}" placeholder="ej: piso 2 · línea 70 mm · techo">
       ${(()=>{const c=TR&&TR.byUnit.get(u.id);return c?`<div class="meta"><span class="sw" style="background:${c.color}"></span> <b>Tren ${c.n}</b> · ${esc(trenSummary(c).src)}${c.units.length>1?' · con '+c.units.filter(x=>x.id!==u.id).map(x=>esc(x.code)).join(', '):''}</div>`:'';})()}
       <div class="meta">${u.arrivedAt?'Ubicado en escena: <b>'+hhmm(u.arrivedAt)+'</b>':'Aún no ubicado en el mapa'} · agregado ${hhmm(u.addedAt)}</div>
@@ -3372,6 +3584,9 @@ function onPanelClick(ev){
     case 'pv':{const d=+v,pv=pvList(o),on=!pv.includes(d);o.pv=(on?[...pv,d]:pv.filter(x=>x!==d)).sort((a,b)=>a-b);if(!o.pv.length)delete o.pv;
       addLog({c:'esc',k:'pv:'+o.id,x:o.pv?'Propagación del fuego'+(o.label?' ('+o.label+')':'')+' hacia el '+pvTxt(o):'Propagación del fuego'+(o.label?' ('+o.label+')':'')+': sin dirección marcada',p:polyCenter(o.coords)});commit();break;}
     case 'eraIn':if(!eraOk(o))break;o.inAt=NOW();delete o.eraW;delete o.eraM;addLog({c:'esc',x:eraName(o)+': ingresa con ERA',p:eraPos(o)||undefined});commit();break;
+    case 'eraRel':{if(!o.inAt)break;const n=perOf(o)||2,P=persTot();if(P.hay&&P.disp<n){toast(`No hay ${n} bomberos libres para el relevo (hay ${Math.max(0,P.disp)})`);break;}
+      const m=Math.round((NOW()-o.inAt)/60000);(state.descanso=state.descanso||[]).push({id:uid(),n,hasta:NOW()+descMin()*60000,u:perUnit(o),de:eraName(o)});o.inAt=NOW();delete o.eraW;delete o.eraM;
+      addLog({c:'esc',x:`Relevo en ${eraName(o)}: entran ${n} bomberos con aire nuevo; los ${n} que salen (${m} min con ERA) van a descanso ${descMin()} min`,p:eraPos(o)||undefined});commit();break;}
     case 'eraOut':{if(!o.inAt)break;const m=Math.round((NOW()-o.inAt)/60000);delete o.inAt;delete o.eraW;delete o.eraM;addLog({c:'esc',x:`${eraName(o)}: sale (${m} min con ERA)`,p:eraPos(o)||undefined});commit();break;}
     case 'planimp':planImport(o);break;
     case 'planalign':{const p=(o.planos||[]).find(x=>x.id===v);if(!p)break;if(!planImg.has(p.id)){toast('La imagen de este plano no está en este aparato');break;}planAlignStart(o,p);break;}
@@ -4679,7 +4894,8 @@ function openSettings(){
     <label><input id="sHide" type="checkbox" ${settings.hideRetired?'checked':''}> Ocultar retirados del mapa</label>
     <label title="Estanques de las bombas, caudal de cada línea y agua que entra por grifos y abastecimiento. En solitario está siempre activo."><input id="sAgua" type="checkbox" ${settings.agua?'checked':''}> Control de agua (estanques y caudal)</label>
     <label><input id="sWind" type="checkbox" ${settings.wind!==false?'checked':''}> Mostrar viento</label>
-    <label>Tiempo con ERA <select id="sEra">${[20,30,45,60].map(v=>`<option value="${v}" ${eraMin()===v?'selected':''}>${v} min (aviso a los ${Math.round(v*2/3)})</option>`).join('')}</select></label>
+    <label>Aire del ERA <select id="sEra">${[20,23,30,45,60].map(v=>`<option value="${v}" ${eraMin()===v?'selected':''}>${v} min en total</option>`).join('')}</select></label>
+    <label>Primera alarma (Vibralert) <select id="sEraAv">${[10,13,15,20,30].map(v=>`<option value="${v}" ${eraAv()===v?'selected':''}>a los ${v} min</option>`).join('')}</select></label>
     <label>Recordatorio de PAR <select id="sPar">${[[0,'No'],[10,'cada 10 min'],[15,'cada 15 min'],[20,'cada 20 min'],[30,'cada 30 min']].map(([v,l])=>`<option value="${v}" ${(+settings.parMin||0)===v?'selected':''}>${l}</option>`).join('')}</select></label>
 </div>
     <h4>Tipos de carro (por prefijo del código)</h4>
@@ -4690,7 +4906,7 @@ function openSettings(){
     <textarea id="sFns">${esc(settings.functions.join('\n'))}</textarea>
     <p class="help">Restaurar valores originales: <button id="sReset" style="padding:3px 8px">Restaurar</button></p>`,
     [{label:'Cancelar'},{label:'Guardar',cls:'pri',fn:()=>{
-      settings.tok=+$('#sTok').value;settings.hideRetired=$('#sHide').checked;settings.agua=$('#sAgua').checked;settings.parMin=+$('#sPar').value||0;settings.eraMin=+$('#sEra').value||30;settings.wind=$('#sWind').checked;if(settings.wind){windAt=0;loadWind(true);}renderWind();
+      settings.tok=+$('#sTok').value;settings.hideRetired=$('#sHide').checked;settings.agua=$('#sAgua').checked;settings.parMin=+$('#sPar').value||0;settings.eraMin=+$('#sEra').value||23;settings.eraAviso=+$('#sEraAv').value||13;settings.wind=$('#sWind').checked;if(settings.wind){windAt=0;loadWind(true);}renderWind();
       const normP=v=>{v=v.trim().toUpperCase();return /\d/.test(v)?(parseCodes(v)[0]||''):v.replace(/[^A-ZÑ]/g,'');};
       settings.types=$$('#sTypes tr').map(tr=>({prefix:normP($('.tp',tr).value),name:$('.tn',tr).value.trim(),color:$('.tc',tr).value})).filter(t=>t.prefix).map(t=>({...t,name:t.name||t.prefix}));
       settings.functions=$('#sFns').value.split('\n').map(s=>s.trim()).filter(Boolean);
@@ -4854,7 +5070,7 @@ function bindUI(){
   $('#menu').addEventListener('click',e=>{const b=e.target.closest('[data-menu]');if(!b)return;$('#menu').classList.remove('open');
     const k=b.dataset.menu;
     if(k==='lobby'&&window.Lobby)Lobby.open();
-    if(k==='new')newIncident();if(k==='phases')openPhases();if(k==='study')openStudy();if(k==='solo')openSolo();if(k==='studyshow')studyShow(!state.studyShow);if(k==='export')exportJSON();if(k==='import')$('#fileImport').click();
+    if(k==='new')newIncident();if(k==='phases')openPhases();if(k==='study')openStudy();if(k==='capas')openCapas();if(k==='solo')openSolo();if(k==='studyshow')studyShow(!state.studyShow);if(k==='export')exportJSON();if(k==='import')$('#fileImport').click();
     if(k==='settings')openSettings();if(k==='help')openHelp();if(k==='grifos'&&mapReady)initGrifos(true);if(k==='offline')openOffline();if(k==='localupd'){if(localInfo&&localInfo.updating)return;fetch('/local/update',{method:'POST'}).then(()=>{toast('Actualizando mapa y grifos en segundo plano. Puedes seguir trabajando.');refreshLocalInfo().then(watchLocalUpdate);}).catch(()=>toast('El programa local no responde.'));}if(k==='present')togglePresent();if(k==='street')$('#btnStreet').click();if(k==='full')$('#btnFull').click();if(k==='discard')discardFork();
     if(k==='theme'){settings.theme=settings.theme==='light'?'dark':'light';saveSettings();applySettings();}
     if(k==='sun')toggleSun();
@@ -4884,7 +5100,9 @@ function bindUI(){
   $('#btnSide').onclick=()=>{if(isCompact()){document.body.classList.toggle('drawer');return;}document.body.classList.toggle('sb-hidden');setTimeout(()=>map&&map.resize(),60);};
   $('#btnFull').onclick=()=>{try{if(document.fullscreenElement)document.exitFullscreen();else document.documentElement.requestFullscreen();}catch(e){}};
   $('#simCtl').onclick=e=>{const b=e.target.closest('[data-sc]');if(b)simCtl(b.dataset.sc);};
-  $('#solobar').onclick=e=>{const b=e.target.closest('[data-so]');if(!b)return;const k=b.dataset.so;if(k==='pedir')soloPedir();else if(k==='mute'){settings.soloMute=!settings.soloMute;saveSettings();soloSig='';renderSoloBar();}else if(k==='fin')openSolo();else if(k==='rep')soloReport();};
+  $('#pautaBar').onclick=()=>openPauta();
+  $('#solobar').addEventListener('click',e=>{const b=e.target.closest('[data-sq]');if(!b)return;soloDecide(b.dataset.sq,b.dataset.op,false);skipLog=true;commit();soloSig='';renderSoloBar();});
+  $('#solobar').onclick=e=>{const b=e.target.closest('[data-so]');if(!b)return;const k=b.dataset.so;if(k==='pedir')soloPedir();else if(k==='fuego'){soloFuego(false);skipLog=true;commit();}else if(k==='mute'){settings.soloMute=!settings.soloMute;saveSettings();soloSig='';renderSoloBar();}else if(k==='fin')openSolo();else if(k==='rep')soloReport();};
   $('#stbar').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.sd)studyDispatch(b.dataset.sd);else if(b.dataset.st==='live'){studyPin=null;studyCache=null;render();tickClock();}else if(b.dataset.st)studySetView(b.dataset.st);};
   $('#phbar').onclick=e=>{const b=e.target.closest('[data-ph]');if(!b)return;const k=b.dataset.ph,i=phaseIdx();if(k==='list')openPhases();else if(k==='prev')phaseGo(Math.max(0,i-1));else phaseGo(i<0?0:Math.min(phases().length-1,i+1));};
   $('#elapsedBox').onclick=editStart;$('#clockBox').onclick=editStart;
@@ -4950,7 +5168,7 @@ function tickClock(){try{eraTick();}catch(e){}const sim=simOn(),rv=inStudy()&&st
     if(shared&&stateIsEmpty(state)){loadScenarioData(shared);shared=null;
       setTimeout(()=>toast('Escenario abierto: '+(state.title||'sin título')+'. Los cambios se guardan en este navegador.'),500);}
   }
-  bindUI();applySettings();render();if(shared)offerScenario(shared);tick();setInterval(tick,1000);setInterval(()=>loadWind(),5*60000);renderWind();
+  bindUI();applySettings();render();if(shared)offerScenario(shared);tick();setInterval(tick,1000);setInterval(()=>loadWind(),5*60000);capasLoad();renderWind();
   if(fork){$('#forkAt').textContent=hhmm(forkAt);if(!forkResumed)setTimeout(()=>toast('Copia de terreno creada: tus cambios quedan solo en este celular.'),600);}
   (LOCAL?refreshLocalInfo():Promise.resolve(null)).then(()=>{
     if(LOCAL){if(settings.base==='local'&&!(localInfo&&localInfo.mapa))settings.base='sat';if(!navigator.onLine&&localInfo&&localInfo.mapa)settings.base='local';
@@ -4960,6 +5178,7 @@ function tickClock(){try{eraTick();}catch(e){}const sim=simOn(),rv=inStudy()&&st
       applySettings();}
     return loadMapLib();}).then(initMap).catch(err=>showMapError('No se pudo cargar el mapa: '+err.message+'. Revisa la conexión a internet y recarga la página.'));
 })();
+window.__capas={importFile:f=>capaImport(f),get list(){return CAPAS;}};
 window.__solo={formImg:a=>sciMapImage(a),start:P=>soloStart(P),pedir:()=>soloPedir(),end:a=>soloEnd(a),report:()=>soloReport(),go:m=>{setSim(state.startedAt+m*60000,false,1);tick();},note:t=>logManual(t),get on(){return soloOn();}};
 window.__croquis={
   /* enganches para el lobby en vivo (lobby.js) */

@@ -8,8 +8,8 @@
  "hora": "19:52",
  "duracion": 35,
  "titulo": "10-0-1 · Casa de adobe subdividida · Barrio Yungay",
- "intro": "Viernes de invierno, 19:52. Llamado estructural en Maipú entre Catedral y Compañía de Jesús, en la Zona Típica del Barrio Yungay. Casas de adobe de fachada continua, con techumbres de madera y entretecho común. La dirección y los hechos son ficticios; el despacho y los tiempos de llegada son aproximados, basados en despachos reales del sector.",
- "rol": "Eres el oficial a cargo del <b>B-9</b>, primer carro en llegar. Hasta que llegue un oficial de mayor rango, el puesto de comando es tuyo.",
+ "intro": "Viernes de invierno, 19:52. Llamado estructural en Maipú entre Catedral y Compañía de Jesús, en la Zona Típica del Barrio Yungay. Casas de adobe de fachada continua, con techumbres de madera y entretecho común. La dirección y los hechos son ficticios. La composición del despacho sigue la pauta vigente del CBS (OD 165, 166 y 167/2026): 2B+1Q al llamado, se completa a 3B+2Q+1M+1Z al confirmar fuego, y cada alarma completa su total acumulado. Los carros son los que suelen acudir al sector y los tiempos de llegada son aproximados.",
+ "rol": "Eres el oficial a cargo del <b>B-9</b>, primer carro en llegar. Hasta que llegue un oficial de mayor rango, el puesto de comando es tuyo. Al llegar haz tu evaluación inicial: si confirmas fuego, infórmalo (botón 🔥 o marcando el foco) y la Central completa el despacho.",
  "estado": {
   "title": "10-0-1 · Maipú / Catedral",
   "address": "Maipú entre Catedral y Compañía de Jesús, Barrio Yungay, Santiago",
@@ -45,8 +45,9 @@
       -33.4405649
      ]
     ],
-    "label": "Casa incidente · adobe, 8 piezas",
-    "front": 0
+    "label": "Casa incidente · adobe, 1 piso + altillo, 8 piezas",
+    "front": 0,
+    "pisos": 2
    },
    {
     "id": "e2",
@@ -114,7 +115,8 @@
      -70.6765333,
      -33.4405785
     ],
-    "text": "Medidores con conexiones irregulares"
+    "text": "Medidores con conexiones irregulares",
+    "piso": "1"
    }
   ]
  },
@@ -140,71 +142,64 @@
     6
    ]
   ],
-  "1": [
-   [
-    "K-5",
-    5
-   ],
+  "F": [
    [
     "B-11",
-    4
+    4,
+    "Alimenta M-5"
    ],
    [
-    "B-2",
-    6
-   ],
-   [
-    "S-2",
-    6
+    "Q-6",
+    7
    ],
    [
     "M-5",
     7
    ],
    [
-    "RX-7",
-    7
+    "Z-22",
+    10
+   ]
+  ],
+  "1": [
+   [
+    "B-2",
+    6
    ],
    [
-    "Q-6",
+    "B-10",
     8
    ],
    [
-    "BT-3",
-    9
+    "S-2",
+    6
+   ],
+   [
+    "RX-7",
+    7,
+    "RIT"
+   ],
+   [
+    "K-3",
+    8
    ],
    [
     "H-4",
     9
    ],
    [
-    "X-2",
-    10
+    "BT-3",
+    9,
+    "PAS"
    ]
   ],
   "2": [
    [
-    "K-2",
-    8
-   ],
-   [
-    "BX-17",
-    8
-   ],
-   [
-    "B-10",
+    "B-5",
     9
    ],
    [
-    "QR-6",
-    9
-   ],
-   [
-    "RX-16",
-    10
-   ],
-   [
-    "BX-22",
+    "B-20",
     10
    ],
    [
@@ -212,17 +207,22 @@
     11
    ],
    [
-    "BT-18",
-    11
+    "BX-22",
+    10
    ],
    [
-    "X-3",
+    "Z-2",
     12
    ]
   ],
   "3": [
    [
-    "K-1",
+    "RX-16",
+    11,
+    "RIT"
+   ],
+   [
+    "BX-17",
     10
    ],
    [
@@ -230,15 +230,7 @@
     10
    ],
    [
-    "B-5",
-    11
-   ],
-   [
-    "Z-22",
-    12
-   ],
-   [
-    "Z-2",
+    "B-19",
     12
    ],
    [
@@ -246,15 +238,16 @@
     12
    ],
    [
-    "Z-21",
+    "MX-15",
     13
    ],
    [
-    "B-20",
-    13
+    "B-15",
+    13,
+    "Alimenta MX-15"
    ],
    [
-    "B-19",
+    "H-18",
     14
    ]
   ]
@@ -288,7 +281,8 @@
         -33.4405649
        ]
       ],
-      "label": "Humo en las piezas del fondo"
+      "label": "Humo en las piezas del fondo",
+      "piso": "azar"
      },
      {
       "id": "f1",
@@ -311,7 +305,8 @@
         -33.4405739
        ]
       ],
-      "label": "Pieza 6 (origen)"
+      "label": "Pieza 6 (origen)",
+      "piso": "1"
      }
     ]
    }
@@ -333,7 +328,24 @@
       ],
       "n": 1,
       "vstate": "confirmada",
-      "text": "Pieza 6 · adulto mayor (reportado)"
+      "text": "Pieza 6 · adulto mayor (reportado)",
+      "piso": "azar",
+      "rescate": {
+       "busca": 2,
+       "vivo": 11,
+       "fallece": 20,
+       "de": "Q-12",
+       "txt": {
+        "consciente": "Pieza 6 · rescatado consciente",
+        "inconsciente": "Pieza 6 · rescatado inconsciente",
+        "fallece": "Pieza 6 · sin signos vitales"
+       },
+       "msg": {
+        "consciente": "Encontramos al caballero de la pieza 6 en el suelo, consciente, con inhalación de humo. Lo sacamos al patio.",
+        "inconsciente": "Sacamos al caballero de la pieza 6: inconsciente, respira. Necesita ambulancia ya.",
+        "fallece": "Encontramos al adulto mayor de la pieza 6 sin signos vitales."
+       }
+      }
      }
     ]
    }
@@ -355,7 +367,8 @@
       ],
       "n": 2,
       "vstate": "confirmada",
-      "text": "Pieza 4 (altillo) · sin confirmar"
+      "text": "Pieza 4 (altillo) · sin confirmar",
+      "piso": "2"
      }
     ]
    }
@@ -389,7 +402,8 @@
         -33.4404748
        ]
       ],
-      "label": "Humo por el entretecho"
+      "label": "Humo por el entretecho",
+      "piso": "T"
      }
     ]
    }
@@ -437,7 +451,7 @@
    "id": "cables",
    "de": "Exterior",
    "c": "crit",
-   "msg": "En el patio interior hay cables eléctricos caídos que chispean.",
+   "msg": "Hay cables eléctricos que chispean: revisen dónde exactamente (ver el piso en el mapa).",
    "add": {
     "marks": [
      {
@@ -447,7 +461,12 @@
        -70.6763126,
        -33.440637
       ],
-      "text": "Cables caídos chispeando"
+      "text": "Cables chispeando",
+      "piso": [
+       "1",
+       "2",
+       "T"
+      ]
      }
     ]
    }
@@ -460,27 +479,6 @@
    "del": [
     "v2"
    ]
-  },
-  {
-   "t": 11,
-   "id": "rescate",
-   "si": {
-    "equipo": "byr"
-   },
-   "de": "ByR",
-   "msg": "Encontramos al caballero de la pieza 6 en el suelo, consciente, con inhalación de humo. Lo sacamos al patio.",
-   "set": [
-    {
-     "id": "v1",
-     "vstate": "rescatada",
-     "text": "Pieza 6 · rescatado consciente"
-    }
-   ],
-   "sino": {
-    "de": "Vecina",
-    "c": "crit",
-    "msg": "¡El caballero sigue adentro! ¿Nadie lo va a buscar?"
-   }
   },
   {
    "t": 13,
@@ -517,60 +515,19 @@
          -33.4404748
         ]
        ],
-       "label": "Entretecho lado B"
+       "label": "Entretecho lado B",
+       "piso": "T"
       }
      ]
     }
    }
   },
   {
-   "t": 14,
-   "id": "rescate2",
-   "si": {
-    "equipo": "byr",
-    "campo": {
-     "id": "v1",
-     "k": "vstate",
-     "v": "confirmada"
-    }
-   },
-   "de": "ByR",
-   "c": "crit",
-   "msg": "Sacamos al caballero de la pieza 6: inconsciente, respira. Necesita ambulancia ya.",
-   "set": [
-    {
-     "id": "v1",
-     "vstate": "rescatada",
-     "text": "Pieza 6 · rescatado inconsciente"
-    }
-   ]
-  },
-  {
-   "t": 20,
-   "id": "victima",
-   "si": {
-    "campo": {
-     "id": "v1",
-     "k": "vstate",
-     "v": "confirmada"
-    }
-   },
-   "de": "Q-12",
-   "c": "crit",
-   "msg": "Encontramos al adulto mayor de la pieza 6 sin signos vitales.",
-   "set": [
-    {
-     "id": "v1",
-     "text": "Pieza 6 · sin signos vitales"
-    }
-   ]
-  },
-  {
    "t": 15,
    "id": "gas",
    "de": "Interior",
    "c": "crit",
-   "msg": "En el patio hay 2 cilindros de gas de 45 kg expuestos al calor.",
+   "msg": "Hay 2 cilindros de gas de 45 kg expuestos al calor (ver el piso en el mapa).",
    "add": {
     "marks": [
      {
@@ -580,7 +537,8 @@
        -70.6762911,
        -33.4406461
       ],
-      "text": "2 cilindros de gas 45 kg"
+      "text": "2 cilindros de gas 45 kg",
+      "piso": "azar"
      }
     ]
    }
@@ -620,10 +578,18 @@
         -33.4406551
        ]
       ],
-      "label": "Taller lado D"
+      "label": "Taller lado D",
+      "piso": "1"
      }
     ]
    }
+  },
+  {
+   "t": 17.5,
+   "id": "crujidos",
+   "de": "Exterior",
+   "c": "crit",
+   "msg": "Se escuchan crujidos y cae material de la techumbre sobre las piezas del fondo."
   },
   {
    "t": 19,
@@ -654,92 +620,17 @@
         -33.4405649
        ]
       ],
-      "label": "Techumbre colapsada"
+      "label": "Techumbre colapsada",
+      "piso": "T"
      }
     ]
-   }
-  },
-  {
-   "t": 19.1,
-   "id": "mayday",
-   "si": {
-    "alguno": [
-     {
-      "eraDentro": true
-     },
-     {
-      "lineaEn": "e1"
-     }
-    ],
-    "no": {
-     "equipo": "rit"
-    }
    },
-   "de": "Radio",
-   "c": "crit",
-   "msg": "MAYDAY: un bombero que trabajaba al fondo quedó atrapado bajo la techumbre. No hay RIT establecida.",
-   "add": {
-    "marks": [
-     {
-      "id": "m1",
-      "kind": "mayday",
-      "pos": [
-       -70.676248,
-       -33.440628
-      ],
-      "mstate": "activo",
-      "text": "Atrapado bajo techumbre"
-     }
-    ]
+   "atrapa": {
+    "zona": "c1",
+    "id": "m1",
+    "text": "Atrapado bajo techumbre",
+    "libre": "Colapsa la techumbre del fondo; no había nadie debajo."
    }
-  },
-  {
-   "t": 19.2,
-   "id": "maydayRit",
-   "si": {
-    "alguno": [
-     {
-      "eraDentro": true
-     },
-     {
-      "lineaEn": "e1"
-     }
-    ],
-    "equipo": "rit"
-   },
-   "de": "Radio",
-   "c": "crit",
-   "msg": "MAYDAY: un bombero quedó atrapado bajo la techumbre. La RIT entra a buscarlo.",
-   "add": {
-    "marks": [
-     {
-      "id": "m1",
-      "kind": "mayday",
-      "pos": [
-       -70.676248,
-       -33.440628
-      ],
-      "mstate": "activo",
-      "text": "Atrapado bajo techumbre"
-     }
-    ]
-   }
-  },
-  {
-   "t": 21,
-   "id": "ritSale",
-   "si": {
-    "existe": "m1",
-    "equipo": "rit"
-   },
-   "de": "RIT",
-   "msg": "Sacamos al bombero: golpe en el hombro, sin quemaduras. MAYDAY resuelto.",
-   "set": [
-    {
-     "id": "m1",
-     "mstate": "resuelto"
-    }
-   ]
   },
   {
    "t": 22,
@@ -750,26 +641,6 @@
     "dir": 270,
     "kmh": 16
    }
-  },
-  {
-   "t": 24,
-   "id": "maydaySinRit",
-   "si": {
-    "campo": {
-     "id": "m1",
-     "k": "mstate",
-     "v": "activo"
-    }
-   },
-   "de": "Q-12",
-   "c": "crit",
-   "msg": "Sacamos al compañero después de 5 minutos bajo la techumbre. MAYDAY resuelto.",
-   "set": [
-    {
-     "id": "m1",
-     "mstate": "resuelto"
-    }
-   ]
   },
   {
    "t": 26,
@@ -870,7 +741,16 @@
  ],
  "evaluacion": [
   {
-   "txt": "Pediste Alarma de incendio antes del minuto 7",
+   "txt": "Informaste fuego confirmado en la evaluación inicial (antes del minuto 5)",
+   "si": {
+    "alarmaAntes": {
+     "F": 5
+    }
+   },
+   "por": "Con fuego confirmado la Central completa a 3B+2Q+1M+1Z; sin el aviso llegan solo 2B+1Q."
+  },
+  {
+   "txt": "Pediste 1ª Alarma de incendio antes del minuto 7",
    "si": {
     "alarmaAntes": {
      "1": 7
@@ -888,13 +768,13 @@
    "por": "Sin ataque temprano, el fuego toma todas las piezas del fondo."
   },
   {
-   "txt": "ByR buscando al adulto mayor antes del minuto 11",
+   "txt": "Adulto mayor de la pieza 6 rescatado consciente",
    "si": {
-    "antes": {
-     "byr": 11
+    "rama": {
+     "v1": "consciente"
     }
    },
-   "por": "La vecina lo informó al minuto 4: sacarlo inconsciente o no depende de eso."
+   "por": "La vecina lo informó al minuto 4: el ByR tiene que buscar en esa casa y en el piso correcto; en otro piso no lo encuentra."
   },
   {
    "txt": "Línea protegiendo la casa del lado B antes del minuto 13",
@@ -940,30 +820,37 @@
    }
   },
   {
-   "txt": "Ningún equipo superó el tiempo de ERA",
+   "txt": "Ningún equipo se quedó sin aire (23 min de ERA)",
    "si": {
     "no": {
-     "bitacora": "debe salir"
+     "bitacora": "sin aire|debe salir"
     }
    }
   },
   {
-   "txt": "Sin MAYDAY, o MAYDAY resuelto por la RIT",
+   "txt": "Nadie bajo la techumbre del fondo al colapsar (minuto 19)",
    "si": {
-    "alguno": [
-     {
-      "no": {
-       "existe": "m1"
-      }
-     },
-     {
-      "rama": {
-       "maydayRit": "si"
-      }
+    "no": {
+     "rama": {
+      "mayday": "si"
      }
-    ]
+    }
    },
-   "por": "Al colapsar la techumbre había personal dentro y no había RIT: el rescate demoró 5 minutos."
+   "por": "A los crujidos del minuto 17 había que sacar a los equipos de las piezas del fondo."
+  },
+  {
+   "txt": "Si hubo MAYDAY, lo resolvió la RIT",
+   "aplica": {
+    "rama": {
+     "mayday": "si"
+    }
+   },
+   "si": {
+    "rama": {
+     "maydayRit": "si"
+    }
+   },
+   "por": "Sin RIT, otra cuadrilla tardó 6 minutos en sacarlo."
   },
   {
    "txt": "2ª Alarma cuando el fuego pasó a la colindante (antes del minuto 16)",
@@ -977,7 +864,7 @@
      "2": 16
     }
    },
-   "por": "Con dos casas comprometidas y un taller de muebles al lado, se necesita más material."
+   "por": "Con dos casas comprometidas y un taller de muebles al lado, se necesita más material (la 2ª completa el SAAC)."
   },
   {
    "txt": "Fuego controlado al minuto 26 (3 líneas y Alarma de incendio)",

@@ -110,6 +110,15 @@ Siempre activo en **Jugar en solitario**; en un incidente real o en el modo estu
 
 Cada carro tiene su *Dotación* (inicio y final). Los equipos (líneas de ataque, ByR, RIT, escalas, ventilación, evacuación, remoción y especialidades) tienen un campo **Bomberos en el equipo** con un valor por defecto (2; RIT y especialidades 4) que se ajusta con − y +. Si el rótulo del equipo nombra un carro (`B-9`, `52 mm · B-2`), esos bomberos se descuentan de su dotación. En *Carros → En escena* aparece el resumen **👥 bomberos · en equipos · disponibles**, y el panel de cada carro muestra en qué equipos está su gente y cuántos le quedan (en rojo si asignaste más de los que tiene). Las ambulancias (S) y los carros X no suman al personal: hacen labores propias.
 
+#### Pauta de despacho
+
+En *Carros despachados* aparece una franja **Pauta** que compara los carros del croquis con lo que corresponde según la pauta de despacho del CBS (OD 165, 166 y 167/2026) para los llamados estructurales 10-0:
+
+- **Clave:** se toma del despacho pegado (`10-0-1`, `10-0-2-3`…) o del título; también se elige en el detalle.
+- **Fuego confirmado:** se da por confirmado con una alarma, un foco o un área de fuego en el croquis; se puede marcar o desmarcar a mano. Con fuego, el 10-0-1 se completa a 3B + 2Q + 1M + 1Z (el 10-0-2, además, 1R).
+- **Alarmas:** cada una exige su total acumulado (1ª: 5B + 2Q + 1M + 1H + 1R (RIT) + 1BT (PAS) + 1S + K-3; 2ª suma el SAAC = BT + BX + 2Z; y así hasta la 6ª).
+- La franja dice **✓ completa** o **falta …** (por ejemplo *falta 1 R (RIT), 1 K-3 (PCA)*); con un clic se ve la tabla por función con los carros que cumplen cada una. Los reemplazos equivalentes se cuentan solos (BX/BM por B, RX por Q o R, X-2 por K-3). No cuentan los retirados ni los que no pueden cumplir.
+
 ### 3.2 Estados
 
 | Estado | Cómo se ve | Equivale en la pizarra a |
@@ -198,14 +207,23 @@ Las herramientas de capacitación (fases, reloj de ejercicio, barra de estudio) 
 *Menú → Capacitación → Jugar en solitario…* abre una **plantilla de escenario** que corre sola con el reloj, sin instructor:
 
 - La Central despacha y cada carro **llega a su hora** (aparece en *Por ubicar*, con aviso); la barra naranja muestra los que vienen *en camino*.
-- **Pedir alarma** en esa barra despacha la siguiente (Alarma de incendio, 2ª, 3ª) con sus propios tiempos de llegada.
+- **Despacho según la pauta del CBS** (OD 165, 166 y 167/2026): el llamado 10-0-1 sale con 2B + 1Q. Al **confirmar fuego** (botón 🔥 de la barra o al marcar el foco en el mapa, como en la evaluación inicial) la Central completa a 3B + 2Q + 1M + 1Z, con la tercera B alimentando a la M. **Pedir alarma** completa el total acumulado de la 1ª, 2ª o 3ª Alarma de incendio (1ª: 5B + 2Q + 1M + 1H + 1R (RIT) + 1BT (PAS) + 1S + K-3; la 2ª completa el SAAC; la 3ª suma otra M con su B), contando lo que ya se despachó. Los carros llegan con su función de despacho (*Alimenta M-5*, *RIT*, *PAS*), cada uno a su hora.
+- **Apoyos por clave:** si anotas en la bitácora una clave de material solicitado (*Claves…* o escribiéndola: `2-7`, `2-0 · 2`), la Central despacha esa unidad y llega en 7 a 13 min: 2-0 bomba, 2-1 porta escalas, 2-2 rescate, 2-3 ambulancia, 2-4 cisterna, 2-5 y 2-12 Haz-Mat/cascada, 2-7 mecánica, 2-9 brazo articulado, 2-13 rescate pesado, 2-15 bomba tanker, 2-16 ventilación de gran caudal; también 1-6 (Comandante de Guardia), 1-9 (USAR), 1-10 (Haz-Mat) y 1-15 (SAAC: BT + BX + 2Z). Un número suelto en el detalle pide varias. **6-6** hace que lleguen más voluntarios. Los servicios externos (1-0 Carabineros, 1-1 apoyo aéreo, 1-2 SAMU, 1-3 emergencia comunal, 1-4 empresa —con su nombre: *1-4 Enel*—, 1-5 CONAF, 1-7 Capitán de Guardia, 1-8 investigación, 1-11 unidad canina, 1-16 GRIMP) se confirman por radio con su tiempo estimado, aparecen en *En camino* y avisan cuando llegan. Si no quedan unidades propias, llega una de otro Cuerpo (sufijo QN). Los códigos de las unidades de apoyo son ilustrativos.
 - **Dotación al azar:** cada carro llega con entre 1 y 8 bomberos (S y X no llevan conteo) (queda en *Dotación* del panel del carro). Desde que se da la Alarma de incendio siguen llegando voluntarios en particular, de 1 a 3 cada pocos minutos (más seguido con 2ª y 3ª alarma), que se suman a un carro en el lugar; queda anotado en la bitácora y la barra muestra el total 👥 en el lugar.
 - Lo que informan la Central, los vecinos o los oficiales llega por **radio 📻**: el último mensaje queda en la barra naranja (el más nuevo parpadea, los críticos con borde rojo), suena un aviso (🔔/🔇 para silenciarlo) y todo queda en la bitácora: humo, víctimas reportadas, propagación, colapsos, cambios de viento.
+- **Cada cosa que aparece va en un piso:** el escenario la deja en un piso fijo (los medidores en el 1, el humo del entretecho en el techo) o sorteado en cada partida (`"piso": "azar"` o una lista como `["1","2","T"]`), así que una víctima, unos cables chispeando o un MAYDAY pueden estar en otro piso cada vez; se ve en la columna de pisos y en el mapa.
+- **Decisiones por radio:** algunos escenarios preguntan (❓ en la barra) con opciones y un plazo; la respuesta cambia lo que pasa después y queda en la bitácora.
+- **Importa dónde pones los equipos:**
+  - **Víctimas:** el ByR tiene que estar en la estructura y en el piso de la víctima; desde que llega busca ~2 min (más si tiene menos de 2 bomberos) y de esa hora depende si sale consciente o inconsciente; en otro piso avisa *"revisamos el P1: no hay nadie"*; si nadie llega a tiempo, la encuentran sin signos vitales. Un equipo que pasó su tiempo de ERA deja de contar.
+  - **Colapso y MAYDAY:** antes del colapso hay aviso (*crujidos*). Solo hay MAYDAY si al colapsar queda alguien debajo: un equipo con ERA o un pitón dentro del área que cae; el MAYDAY aparece donde estaba ese equipo, en su piso.
+  - **RIT:** si estaba establecida antes del MAYDAY entra de inmediato y lo saca en ~2 min; armada después, ~4 min; con menos de 4 bomberos, +2 min; ubicada en la estructura y el piso del MAYDAY, −1 min. Sin RIT, otra cuadrilla lo saca a los 6 min.
 - **Algunos eventos dependen de lo que hagas**: sin una línea a tiempo el fuego crece, sin ByR la víctima no sale, sin línea en la colindante el fuego pasa por el entretecho, sin RIT un MAYDAY dura más.
 - El reloj se pausa o acelera con los controles junto a la hora.
 - Al terminar (o con *Terminar*) aparece una **evaluación** con los puntos clave cumplidos ✓ y no cumplidos ✗; las ✗ se pueden anotar como lecciones aprendidas. El croquis queda como terminó, y la grabación permite revisarlo.
 
-Plantilla incluida: **10-0-1 · Casa de adobe subdividida · Barrio Yungay** (ficticia, unos 35 min). Casa de un piso con altillo y 8 piezas arrendadas, entretecho común con las vecinas y un taller de muebles al lado. El despacho y los tiempos se aproximaron a despachos reales del sector. Las plantillas son archivos `.json` en `escenarios/` (o se abren desde archivo), con el estado inicial, el despacho por alarma, los eventos con su minuto y sus condiciones, y la evaluación.
+Plantilla incluida: **10-0-1 · Casa de adobe subdividida · Barrio Yungay** (ficticia, unos 35 min). Casa de un piso con altillo y 8 piezas arrendadas, entretecho común con las vecinas y un taller de muebles al lado. La composición del despacho sigue la pauta vigente; los carros son los que suelen acudir al sector y los tiempos son aproximados. Las plantillas son archivos `.json` en `escenarios/` (o se abren desde archivo), con el estado inicial, el despacho por alarma, los eventos con su minuto y sus condiciones, y la evaluación.
+
+Segunda plantilla: **10-0-3 · Hospital del Tórax · oxígeno y gas licuado** (Instituto Nacional del Tórax, José Manuel Infante 717, Providencia; unos 32 min). Basada en el simulacro anual del hospital, jugada como incendio real: amago en una sala del 3er piso alimentado por oxígeno de red, una TENS con quemaduras, un paciente con ventilación no invasiva que no salió (3° o 4° piso), y una matriz de GLP rota en el patio de servicio a unos 35 m del estanque de oxígeno líquido. El hospital tiene su propio SCI: su jefe de seguridad busca tu PC (comando unificado) y te pide **decisiones por radio**, que se responden con botones en la barra naranja antes de un plazo (si no respondes, decide el hospital): qué hacer con la válvula de oxígeno de la zona, si cortar el gas general y cómo seguir la evacuación (horizontal, vertical o total). Cada respuesta tiene consecuencias: oxígeno abierto propaga el fuego, cerrarlo de golpe descompensa pacientes, bajar a todos ocupa bomberos, y sin Haz-Mat ni zona de exclusión la nube de GLP se enciende. Los contornos de los edificios son los de OpenStreetMap; el interior y los hechos son ficticios.
 
 #### Edificios de altura (POE-EFEA)
 
@@ -330,6 +348,15 @@ Un grifo queda **en uso** solo cuando se le conecta una manguera, y vuelve a *si
 
 Las **opciones de mapa** están en el menú ⋯ (arriba a la derecha): satélite o calles, nombres de calles, grifos y *Atenuar*, que oscurece el mapa para que las piezas resalten.
 
+#### Capas de referencia (KMZ / KML)
+
+*Menú → Capas de referencia (KMZ / KML)…* abre archivos de Google Earth, Google My Maps, CONAF u otros (pre-planes, límites de sectores, perímetros, rutas de evacuación):
+
+- Puntos, líneas y polígonos se dibujan con los colores del archivo; las **imágenes superpuestas** que vienen dentro del KMZ (GroundOverlay) se ponen en su lugar, ya georreferenciadas.
+- Al pasar el mouse se ve el nombre, la descripción (solo el texto) y la carpeta. **Clic en un polígono** lo pasa al croquis como **estructura** o **zona especial**.
+- Cada capa se puede mostrar u ocultar, ajustar su opacidad, encuadrar (*Ver*) o quitar.
+- Se leen en el navegador sin bibliotecas externas (funciona también sin conexión) y quedan **solo en este aparato**, para todos sus incidentes: no se comparten por el lobby ni van en el croquis exportado (pueden ser información sensible). Las imágenes enlazadas a internet no se cargan, solo las que vienen dentro del archivo.
+
 #### Viento
 
 En la esquina inferior derecha del mapa hay una **rosa de los vientos**: la flecha azul muestra **hacia dónde va el viento** (y el humo), y al lado van la velocidad, de dónde viene y las ráfagas. Si hay un edificio de 8 pisos o más, se agrega el viento a la altura del edificio (80, 120 o 180 m), que suele ser bastante más fuerte. Es un pronóstico de modelos para el sector, no una medición en el lugar: entre edificios el viento cambia. Con clic se ve el detalle y se puede **anotar el viento observado** en el lugar, que pasa a mostrarse en vez del pronóstico (queda en la bitácora). Con viento observado, la rosa muestra **dos flechas**: naranja el observado y azul el pronóstico. Se puede ocultar en *Ajustes*. Al pasar el mouse por encima se agranda y muestra el viento en altura y, si se anotó el observado, también el pronóstico; con un clic se abre el detalle completo.
@@ -357,7 +384,7 @@ La pestaña **Bitácora** (junto a *Carros*, arriba de la columna izquierda) es 
 - **Lecciones aprendidas:** la estrella ☆ al pasar sobre una línea la marca como lección, durante el incidente o al revisarlo después. Queda resaltada en ámbar, tiene su propio filtro, va marcada con ★ en el `.txt` y el `.csv`, y el `.txt` agrega al final un resumen *Lecciones aprendidas*. Viaja en el respaldo `.json` y en el escenario.
 - **Exportar:** `.txt` para el parte o informe, o planilla `.csv`. La bitácora también va dentro del respaldo `.json`.
 - **Recordatorio de PAR** (opcional, en *Ajustes*): cada 10, 15, 20 o 30 min aparece un aviso; *PAR realizado* lo anota y reinicia el plazo.
-- **Tiempo con ERA por equipo:** cada equipo que entra lleva su propio tiempo, no el carro: pitones (línea de ataque), RIT, ByR, escalas, evacuación, remoción y especialidades. En el panel del equipo, *🫁 Ingresa con ERA* inicia un contador que se ve sobre el marcador o junto al rótulo del pitón (`🫁 12′30`). A los 2/3 del tiempo elegido en *Ajustes* (20 de 30 min, por defecto) se pone ámbar y anota *preparar relevo*; al cumplirlo se pone rojo, parpadea y anota *debe salir* como crítico. *Salió* lo detiene y anota cuánto estuvo dentro. Complementa el PAR: el PAR cuenta personas y el ERA cuenta aire.
+- **Tiempo con ERA por equipo:** cada equipo que entra lleva su propio tiempo, no el carro: pitones (línea de ataque), RIT, ByR, escalas, evacuación, remoción y especialidades. En el panel del equipo, *🫁 Ingresa con ERA* inicia un contador que se ve sobre el marcador o junto al rótulo del pitón (`🫁 12′30`). A los 13 min suena la **primera alarma (Vibralert)**: se pone ámbar y anota *salir o relevo*; a los 23 min se acaba el aire: se pone rojo, parpadea y anota *sin aire, debe estar fuera* como crítico. Los dos tiempos se cambian en *Ajustes*. *Salió* lo detiene y anota cuánto estuvo dentro. Complementa el PAR: el PAR cuenta personas y el ERA cuenta aire. **🔄 Relevo** (junto al contador): entran bomberos de refresco con aire nuevo y el contador parte de cero; la línea o el equipo no cambia en el mapa, y los que salen quedan *descansando* 15 min (no cuentan como libres) y después vuelven solos. Si no hay suficientes libres, el relevo no se puede hacer.
 
 ### 3.7 Formularios SCI
 
