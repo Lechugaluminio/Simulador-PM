@@ -92,7 +92,7 @@ Croquis PM propone que **el croquis sea un tablero vivo**:
 
 - **Carros de apoyo de otros cuerpos:** se aceptan con sufijo (`Z-3Ñ` = 3ª Cía. de Ñuñoa, `B-4QN` = Quinta Normal).
 - **Salida:** cada pieza indica si llegó en el **despacho inicial**, en la **1ª a 6ª alarma** o **sin alarma** (salida individual); se cambia con un clic en su etiqueta en la lista de carros.
-- **Panel del carro:** estado, una o varias funciones, quién está **a cargo** y la **dotación** al inicio y al final (bomberos en el carro). Estos datos alimentan los formularios SCI-211 y la Planilla A del DPOCI.
+- **Panel del carro:** estado, una o varias funciones, quién está **a cargo** y la **dotación** al inicio y al final (bomberos en el carro). Estos datos alimentan la Planilla A del DPOCI.
 - **Colores y funciones:** se editan en *Ajustes*.
 - **Funciones RAVES:** los carros de altura (Q, BM, M y MX) solo ofrecen las funciones del POE de posicionamiento del material mayor de altura, en su orden de prioridad: **R**escate, **A**cceso / escape, **V**entilación, **E**xtinción y **S**tand by, más *Iluminación* y *Corte de propagación*. La QR suma además las del rescate (RIT y ByR). Cualquier otra se puede escribir a mano en *Otra función*.
 
@@ -208,7 +208,7 @@ Las herramientas de capacitación (fases, reloj de ejercicio, barra de estudio) 
   - **Jugadores ven el real** (interruptor en el menú, solo durante el estudio): los jugadores dejan de ver la práctica y ven el incendio real en el minuto en que va el ejercicio, en modo solo lectura y con un aviso rojo; se actualiza cada 20 s. Al apagarlo vuelven a su práctica tal como la dejaron. El instructor sigue viendo lo suyo.
   - El real se arma con la grabación del escenario o, si no tiene, con sus fases.
   - **Solo instructor y jugadores.** En estudio no hay niveles: todos los jugadores tienen las facultades del nivel 3 sobre la práctica. El link del lobby lleva `&e=1` y el formulario de unión no pregunta nivel. Si alguien había entrado como nivel 1 o 2, sube solo a jugador.
-  - **Formularios SCI y planillas:** los jugadores los ven en blanco al inicio y se llenan con lo que van agregando a la práctica. Nunca ven los del real.
+  - **Planillas:** los jugadores los ven en blanco al inicio y se llenan con lo que van agregando a la práctica. Nunca ven los del real.
   - **Pasar host** queda desactivado mientras dura el estudio.
   - **Hablar como:** en el chat, el instructor puede escribir con otro nombre, como *Central*, *Oficial a cargo B-4* o el que escriba. Los jugadores ven el mensaje con ese nombre. Solo el instructor ve una marca 🎭 *tú* en esos mensajes.
 
@@ -223,6 +223,7 @@ Las herramientas de capacitación (fases, reloj de ejercicio, barra de estudio) 
 *Menú → Capacitación → Jugar en solitario…* abre una **plantilla de escenario** que corre sola con el reloj, sin instructor:
 
 - La Central despacha y cada carro **llega a su hora** (aparece en *Por ubicar*, con aviso); la barra naranja muestra los que vienen *en camino*.
+- **Parte en la llegada del primer carro:** al pulsar *Empezar*, el reloj salta al minuto en que llega el primer carro del despacho, para no esperar en blanco; los avisos anteriores (por ejemplo, lo que informa el propio recinto) aparecen de inmediato. Una plantilla puede partir desde el llamado con `"desdeLlegada": false`.
 - **Despacho según la pauta del CBS** (OD 165, 166 y 167/2026): el llamado 10-0-1 sale con 2B + 1Q. Al **confirmar fuego** (botón 🔥 de la barra o al marcar el foco en el mapa, como en la evaluación inicial) la Central completa a 3B + 2Q + 1M + 1Z, con la tercera B alimentando a la M. **Pedir alarma** completa el total acumulado de la 1ª, 2ª o 3ª Alarma de incendio (1ª: 5B + 2Q + 1M + 1H + 1R (RIT) + 1BT (PAS) + 1S + K-3; la 2ª completa el SAAC; la 3ª suma otra M con su B), contando lo que ya se despachó. Los carros llegan con su función de despacho (*Alimenta M-5*, *RIT*, *PAS*), cada uno a su hora.
 - **Apoyos por clave:** si anotas en la bitácora una clave de material solicitado (*Claves…* o escribiéndola: `2-7`, `2-0 · 2`), la Central despacha esa unidad y llega en 7 a 13 min: 2-0 bomba, 2-1 porta escalas, 2-2 rescate, 2-3 ambulancia, 2-4 cisterna, 2-5 y 2-12 Haz-Mat/cascada, 2-7 mecánica, 2-9 brazo articulado, 2-13 rescate pesado, 2-15 bomba tanker, 2-16 ventilación de gran caudal; también 1-6 (Comandante de Guardia), 1-9 (USAR), 1-10 (Haz-Mat) y 1-15 (SAAC: BT + BX + 2Z). Un número suelto en el detalle pide varias. **6-6** hace que lleguen más voluntarios. Los servicios externos (1-0 Carabineros, 1-1 apoyo aéreo, 1-2 SAMU, 1-3 emergencia comunal, 1-4 empresa —con su nombre: *1-4 Enel*—, 1-5 CONAF, 1-7 Capitán de Guardia, 1-8 investigación, 1-11 unidad canina, 1-16 GRIMP) se confirman por radio con su tiempo estimado, aparecen en *En camino* y avisan cuando llegan. Si no quedan unidades propias, llega una de otro Cuerpo (sufijo QN). Los códigos de las unidades de apoyo son ilustrativos.
 - **Dotación al azar:** cada carro llega con entre 1 y 8 bomberos (S, X y Z no llevan conteo) (queda en *Dotación* del panel del carro). Desde que se da la Alarma de incendio siguen llegando voluntarios en particular, de 1 a 3 cada pocos minutos (más seguido con 2ª y 3ª alarma), que se suman a un carro en el lugar; queda anotado en la bitácora y la barra muestra el total 👥 en el lugar.
@@ -288,7 +289,7 @@ La barra lateral va en tres secciones, de arriba abajo: **zonas, trazo, texto y 
 | Accesos | — | ambas (el botón está en Territorio) | Flecha cuyo cuerpo es una escala, con la punta verde, del carro (Q, M, BM) o de la base de la escala hasta donde llega: escala de mano a una ventana, escala telescópica al techo o brazo con ascensor para evacuar (se detalla en el rótulo si hace falta). Queda unida al carro (lo sigue si se mueve). Parte *Sin piso*; con piso asignado aparece en la columna de pisos y, en Estructura, se ve al seleccionar ese piso || Accesos | — | ambas (el botón está en Territorio) | Flecha cuyo cuerpo es una escala, con la punta verde, del carro (Q, M, BM) o de la base de la escala hasta donde llega: escala de mano a una ventana, escala telescópica al techo o brazo con ascensor para evacuar (se detalla en el rótulo si hace falta). Queda unida al carro (lo sigue si se mueve). Parte *Sin piso*; con piso asignado aparece en la columna de pisos y, en Estructura, se ve al seleccionar ese piso Una línea de ataque que parte desde la **punta verde** de la escala de un Q, QR, BM, M o MX queda conectada a ese carro: recibe el agua que le llega al carro (por ejemplo, un B que alimenta al Q), sigue a la punta si se mueve la escala y en los trenes cuenta como pitón del carro (*escala Q-8 → pitón*). |
 | Pitones (en Territorio) / Equipos → Pitones (en Estructura) | `L` | ambas | Del carro al pitón. La punta es el pitón: flecha llena (manual), doble (monitor) o hueca (espuma). Diámetro de 38, 45, 52 o 70 mm y color a elegir |
 | Foco | `1` | ambas | Llama en el punto de origen. Al marcarlo *extinto* queda como un ícono chico de mecha recién apagada |
-| Víctima | `X` | Estructura | Víctima confirmada con cantidad; al marcarla *rescatada* queda como un punto verde chico. Su panel registra para el SCI-207 nombre, sexo, edad, clasificación por color (rojo, amarillo, verde, negro), traslado y hora del traslado (automática), por cada víctima del marcador |
+| Víctima | `X` | Estructura | Víctima confirmada con cantidad; al marcarla *rescatada* queda como un punto verde chico. Su panel registra nombre, sexo, edad, clasificación por color (rojo, amarillo, verde, negro), traslado y hora del traslado (automática), por cada víctima del marcador |
 | MAYDAY | `5` | Estructura | Pastilla roja de MAYDAY en el lugar del bombero. Al marcarlo *resuelto* (bombero fuera) queda como una pastilla verde chica `✓ MAYDAY`, sin pulso |
 | Equipos → RIT | `6` | Estructura | Pastilla verde con la compañía a cargo (se escribe) y piso |
 | Equipos → Escalas | — | Estructura | Escala negra sobre fondo gris donde está apoyada; lleva compañía o carro y piso |
@@ -406,52 +407,15 @@ La pestaña **Bitácora** (junto a *Carros*, arriba de la columna izquierda) es 
 - **Recordatorio de PAR** (opcional, en *Ajustes*): cada 10, 15, 20 o 30 min aparece un aviso; *PAR realizado* lo anota y reinicia el plazo.
 - **Tiempo con ERA por equipo:** cada equipo que entra lleva su propio tiempo, no el carro: pitones (línea de ataque), RIT, ByR, escalas, evacuación, remoción y especialidades. En el panel del equipo, *🫁 Ingresa con ERA* inicia un contador que se ve sobre el marcador o junto al rótulo del pitón (`🫁 12′30`). A los 13 min suena la **primera alarma (Vibralert)**: se pone ámbar y anota *salir o relevo*; a los 23 min se acaba el aire: se pone rojo, parpadea y anota *sin aire, debe estar fuera* como crítico. Los dos tiempos se cambian en *Ajustes*. *Salió* lo detiene y anota cuánto estuvo dentro; si el equipo es un marcador (ByR, RIT, evacuación, escala, etc.) además **se quita del croquis**. Con *🔄 Relevo* el equipo sigue en el mapa. Una línea de ataque queda tendida: solo termina su tiempo de ERA. Complementa el PAR: el PAR cuenta personas y el ERA cuenta aire. **🔄 Relevo** (junto al contador): entran bomberos de refresco con aire nuevo y el contador parte de cero; la línea o el equipo no cambia en el mapa, y los que salen quedan *descansando* 15 min (no cuentan como libres) y después vuelven solos. Si no hay suficientes libres, el relevo no se puede hacer.
 
-### 3.7 Formularios SCI
+### 3.7 Planillas DPOCI
 
-La pestaña **SCI** del panel lateral reúne los formularios del **Sistema de Comando de Incidentes**, el estándar internacional de gestión de emergencias. Cada formulario se descarga en **PDF sobre la planilla oficial**, con lo que el croquis ya sabe escrito en azul; lo que la app no sabe queda en blanco para llenarlo a mano. El PDF se arma en el navegador con [pdf-lib](https://pdf-lib.js.org/), sin enviar datos a ningún servidor. Las planillas están en `forms/`.
+La pestaña **Planillas** del panel lateral genera las planillas del Departamento de Planificación de Operaciones contra Incendio del CBS en **PDF sobre la planilla oficial**, llenas con lo que tiene el croquis.
 
-**SCI-201 · Resumen del incidente** (4 páginas)
-
-| Bloque | Se llena con |
-|---|---|
-| 1–3. Nombre, fecha y lugar | Título, momento de la descarga, dirección y coordenadas |
-| 4. Amenazas | Fuego activo por piso, riesgo de colapso, muro en riesgo, dirección del humo, materiales peligrosos, MAYDAY activo |
-| 4. Áreas afectadas | Cada estructura con sus pisos, superficie y pisos con fuego |
-| 4. Aislamiento | ZRM, calles cortadas y zonas de colapso |
-| 7. Tácticas | Qué hace cada carro y en qué lado, agrupado por función |
-| 8–9. PC y área de espera | Dirección donde están los íconos del PC y de la zona de espera (ej: *Matucana 100*), más su detalle |
-| 15. Mapa situacional | Vista general de calles a escala territorial, centrada en la estructura, con norte y barra de escala (sin letreros de función ni zona de humo) |
-| 16–17. Resumen de acciones | La bitácora en orden (20 por hoja; si hay más, se agregan hojas) |
-
-En blanco: naturaleza del incidente, objetivos, estrategias, rutas, mensaje de seguridad, canales, organigrama (aún no está normado) y nombre y firma del CI. La dirección del PC y de la zona de espera se busca en OpenStreetMap (Nominatim) solo con la ubicación del ícono; sin conexión quedan las coordenadas.
-
-**SCI-207 · Registro de víctimas.** El panel de cada víctima tiene una sección *Registro de la víctima (SCI-207)*: nombre, sexo, edad, clasificación con pastillas de color (rojo, amarillo, verde, negro), lugar de traslado o atendido en el sitio y quién la trasladó. La fecha y hora del traslado se anotan solas al indicar el traslado (con un botón *Ahora* para corregirla). Si un marcador tiene varias víctimas, se elige cuál con los botones 1, 2, 3… El formulario lleva un renglón por víctima con esos datos, la casilla **ACV** marcada si está instalada y una columna extra **Notas** a la derecha (cuántas eran en ese marcador, la nota, el piso, el lado y si fue rescatada); para que quepa, la planilla se imprime al 90 %.
-
-**SCI-211 · Registro y control de recursos.** Un carro por renglón, en el orden en que se despacharon (15 por hoja):
-
-| Columna | Se llena con |
-|---|---|
-| Nombre del incidente | Título y dirección del incidente |
-| Fecha y hora de preparación | El momento de la descarga |
-| Lugar de registro | *Puesto de Comando* (editable en la pestaña) |
-| 2. Solicitud, fecha y hora | Hora en que el carro se agregó al despacho |
-| 3. Clase | Tipo de carro según su sigla: B, BX, RX, M, Q, Z… |
-| 5. Arribo, fecha y hora | Hora en que el carro se ubicó en el mapa |
-| 6. Institución | *CBS* (editable en la pestaña) |
-| 7. Matrícula | Código del carro (B-3, RX-6…) |
-| 8. Número de personas | Dotación de inicio del panel del carro |
-| 9. Disponible | Carro en escena *Sin función*, con su lado si lo tiene |
-| 10. No disponible | *No puede cumplir* o *Retirándose* |
-| 11. Asignado a | Sus funciones y su lado (ej: *Ataque · Lado A*) |
-| 13. Desmovilizado, fecha y hora | Hora en que el carro pasó a *Retirado* |
-
-Quedan en blanco: quién pidió el recurso (1), el **tipo** (4, aún no normado), quién autorizó la desmovilización (12) y la firma.
-
-**Planillas DPOCI** (Departamento de Planificación de Operaciones contra Incendio del CBS), al final de la pestaña. Se llenan con la misma lógica, en la planilla original apaisada para imprimir a doble cara:
+Se llenan en la planilla original apaisada para imprimir a doble cara:
 
 - **Planilla A · Labores por máquina:** un carro por renglón en orden de llegada, con máquina, quién está a cargo, personal (dotación de inicio y final si cambió), si está armado a grifo (*Sí* o *Seco*), función (o su estado si no está trabajando) y ubicación (lado y calle donde está el carro). Más de 26 carros agregan hojas.
 - **Planilla B · Trenes de abastecimiento:** cada tren como en la vista de trenes de la app. A la izquierda, en *Máquinas de ataque*, los carros más cerca del fuego con sus pitones y su grifo (ej: *2P/G*; una trifurcación que solo reparte a pitones se suma a su carro); hacia la derecha los que los alimentan, con conexiones, piscinas y diámetros, hasta el PAP y el PAS.
-- **Planilla C · Croquis del área de trabajo:** la misma vista de calles centrada en la estructura del SCI-201.
+- **Planilla C · Croquis del área de trabajo:** vista de calles centrada en la estructura.
 - **Imagen del croquis en las planillas:** se recorta a lo desplegado (estructuras, carros, equipos, líneas y grifos en uso a menos de ~260 m) con la proporción del recuadro de cada planilla, con piezas más chicas, sin rótulos negros y con las pastillas de lados A–D pequeñas, para que se lea bien impreso.
 
 Queda en blanco el nombre y código del oficial de Comandancia que completó el registro. La calle de cada carro se busca en OpenStreetMap (Photon) solo con su ubicación.
@@ -517,7 +481,7 @@ Funciones que necesitan un servidor propio y quedan anotadas para esa etapa:
 | Grifos | Aguas Andinas · [Ubicación de grifos](https://www.aguasandinas.cl/web/aguasandinas/ubicacion-de-grifos) | Mapa público de la empresa |
 | Viento | [Open-Meteo](https://open-meteo.com/) | Datos CC BY 4.0, API gratuita para uso no comercial |
 | PDF de los formularios | [pdf-lib](https://pdf-lib.js.org/) 1.17.1 | Licencia MIT |
-| Planillas de formularios | SCI-201, SCI-207 y SCI-211 del Sistema de Comando de Incidentes; planillas A, B y C del DPOCI (CBS) | Se rellenan sin modificar su diseño (el SCI-207 se imprime al 90 % para agregar la columna *Notas*) |
+| Planillas de formularios | Planillas A, B y C del DPOCI (CBS) | Se rellenan sin modificar su diseño |
 | Dirección del PC, zona de espera y carros en los formularios | © colaboradores de OpenStreetMap ([Nominatim](https://nominatim.org/), [Photon](https://photon.komoot.io/)) | Búsqueda inversa con la sola ubicación del ícono |
 | Íconos y símbolos (piezas, llama, PC, E, ACV, PAP, PAS, RIT, MAYDAY) | Dibujados con código (SVG y canvas) | Símbolos según el estándar SCI |
 
@@ -572,7 +536,7 @@ Al ser de código abierto y funcionar en el navegador, busca evitar barreras de 
 index.html   ← la aplicación completa (lo que publica GitHub Pages)
 lobby.js     ← lobby en vivo (conexión, chat y niveles); LOBBY.md lo explica
 local/       ← versión sin conexión para Windows (servidor local, mapa y buscador)
-forms/       ← planillas de los formularios SCI (201, 207, 211) y del DPOCI
+forms/       ← planilla del DPOCI (y las de los formularios SCI, que la versión principal ya no usa)
 escenarios/  ← plantillas para jugar en solitario
 docs/        ← capturas y video de este README
 .nojekyll    ← GitHub Pages sirve los archivos tal cual

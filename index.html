@@ -772,7 +772,7 @@ body.sun #wind{border:3px solid #000;box-shadow:none}
 
 <div id="main">
   <aside id="side">
-    <div id="sideTabs"><button data-st="carros" class="on">Carros</button><button data-st="log">Bitácora <span class="n" id="nLog">0</span></button><button data-st="sci" title="Formularios del Sistema de Comando de Incidentes (SCI)">SCI</button></div>
+    <div id="sideTabs"><button data-st="carros" class="on">Carros</button><button data-st="log">Bitácora <span class="n" id="nLog">0</span></button><button data-st="sci" title="Planillas del DPOCI">Planillas</button></div>
     <div id="sideCarros">
     <div class="sec">
       <h3>Carros despachados</h3>
@@ -3451,8 +3451,8 @@ function soloStart(P){
   addLog({c:'esc',x:`Central: ${P.clave||''} ${P.direccion||state.address||''} · despacho ${(P.despacho.D||[]).map(x=>x[0]).join(', ')}`.replace(/\s+/g,' ')});
   if(state.wind)state.wind.t=t0;skipLog=true;commit();renderWind();setView(P.modo||'terr',false);if(map&&P.vista)map.jumpTo(P.vista);
   openModal('🎯 '+esc(P.titulo||'Solitario'),`${P.intro?`<p style="margin-top:0">${P.intro}</p>`:''}${P.rol?`<p><b>Tu rol:</b> ${P.rol}</p>`:''}
-    <p class="help">El reloj corre solo (arriba puedes pausar o acelerar). Los carros aparecen en <b>Por ubicar</b> cuando llegan; arrástralos al mapa. Despliega equipos, líneas y zonas como en un incidente real. Para pedir más carros usa <b>Pedir alarma</b> en la barra naranja. Lo que informa la Central o los oficiales llega como aviso 📻 y queda en la bitácora.</p>`,
-    [{label:'Empezar',cls:'pri',fn:()=>{setSim(state.startedAt,false,1);skipLog=true;commit();renderSimCtl();}}]);
+    <p class="help">El reloj corre solo (arriba puedes pausar o acelerar). El ejercicio parte cuando llega el primer carro. Los demás aparecen en <b>Por ubicar</b> a medida que llegan; arrástralos al mapa. Despliega equipos, líneas y zonas como en un incidente real. Para pedir más carros usa <b>Pedir alarma</b> en la barra naranja. Lo que informa la Central o los oficiales llega como aviso 📻 y queda en la bitácora.</p>`,
+    [{label:'Empezar',cls:'pri',fn:()=>{const arr=P.desdeLlegada===false?0:Math.min(...(P.despacho.D||[[0,0]]).map(x=>+x[1]||0));setSim(state.startedAt+arr*60000,false,1);skipLog=true;commit();renderSimCtl();}}]);   // el ejercicio parte cuando llega el primer carro
   setSim(t0,true,1);skipLog=true;commit();renderSimCtl();}
 function soloEnd(auto){const S=state.solo;if(!S)return;if(!S.ended){S.ended=NOW();if(state.sim&&state.sim.p==null)state.sim.p=NOW();addLog({c:'esc',x:'Fin del ejercicio en solitario'+(auto?' (tiempo cumplido)':'')});skipLog=true;commit();}soloReport();}
 function soloEval(){const S=state.solo;S.seen=S.seen||{};return (S.tpl.evaluacion||[]).map(q=>{const ap=q.aplica?soloCond(q.aplica):true;return {txt:q.txt,ap,ok:ap&&soloCond(q.si),por:q.por||''};});}
@@ -3552,7 +3552,7 @@ const VIC_FIELDS={pvNom:'nombre',pvEdad:'edad',pvLugar:'lugar',pvPor:'por'};
 const TRIAGE=[['rojo','Rojo','#e00000','#fff'],['amarillo','Amarillo','#ffd60a','#111'],['verde','Verde','#16a34a','#fff'],['negro','Negro','#111','#fff']];
 function vicPac(m){const n=m.n||1;m.pac=m.pac||[];while(m.pac.length<n)m.pac.push({});const i=Math.min(vicIdx,n-1);return m.pac[i];}
 function vicPacHTML(m){const n=m.n||1;if(vicIdx>=n)vicIdx=0;const q=(m.pac&&m.pac[vicIdx])||{};
-  return `<div class="vicf"><div class="vich">Registro de la víctima <span>(SCI-207)</span></div>
+  return `<div class="vicf"><div class="vich">Registro de la víctima</div>
     ${n>1?`<div class="seg">${Array.from({length:n},(_,i)=>{const t=m.pac&&m.pac[i]&&m.pac[i].tri,c=TRIAGE.find(x=>x[0]===t);return `<button data-act="pvi" data-v="${i}" class="${i===vicIdx?'on':''}">${c?`<i class="tdot" style="background:${c[2]}"></i>`:''}${i+1}</button>`;}).join('')}</div>`:''}
     <label class="l">Nombre</label><input id="pvNom" type="text" value="${esc(q.nombre||'')}" placeholder="Nombres y apellidos" autocomplete="off">
     <div class="vic2"><div><label class="l">Sexo</label>${segBtns('pvsex',[['M','M'],['F','F']],q.sexo||'')}</div>
@@ -4455,17 +4455,7 @@ function sciRows211(){
     else r.disp=['X',L||'en escena'].join(' · ');
     return r;});
 }
-const SCI_FORMS=[
-  {id:'201',name:'SCI-201',title:'Resumen del incidente',file:'forms/SCI-201.pdf',
-   fills:['Nombre, fecha y lugar del incidente','Evaluación inicial: amenazas, áreas afectadas y aislamiento (fuego por piso, colapso, humo, ZRM, calles cortadas)','Tácticas: qué hace cada carro y en qué lado','Ubicación del PC y de la zona de espera','Imagen del croquis (mapa situacional)','Resumen de acciones desde la bitácora','Organigrama por funciones'],
-   blank:'Naturaleza, objetivos, estrategias, rutas, mensaje de seguridad, canales y firma del CI'},
-  {id:'207',name:'SCI-207',title:'Registro de víctimas',file:'forms/SCI-207.pdf',
-   fills:['Nombre del incidente y ACV marcada si está instalada','Un renglón por víctima: nombre, sexo, edad, clasificación, traslado y hora (del panel de cada víctima)','Columna Notas: cuántas son, nota, piso, lado y si fue rescatada'],
-   blank:'Lo que no se anotó en el panel de la víctima y la firma'},
-  {id:'211',name:'SCI-211',title:'Registro y control de recursos',file:'forms/SCI-211.pdf',
-   fills:['Nombre del incidente y hora de preparación','Por carro: hora de despacho y de llegada, clase (B, RX, M…), matrícula y dotación inicial','Estado: disponible (con su lado), no disponible o asignado (función y lado)','Hora de retiro como desmovilización'],
-   blank:'Quién lo pidió, tipo, quién autorizó la desmovilización y firma',
-   inputs:[['sciLugar','Lugar de registro','ej: Puesto de Comando'],['sciInst','Institución de los carros','ej: CBS']]},
+const SCI_FORMS=[   // solo las planillas del departamento (los formularios SCI-201, 207 y 211 se quitaron de la versión principal)
   {id:'dpoci',name:'Planillas DPOCI',file_name:'DPOCI',title:'Departamento de Planificación de Operaciones contra Incendio (CBS)',file:'forms/DPOCI.pdf',
    fills:['A · Labores por máquina: máquina, a cargo, personal, grifo, función y ubicación (lado y calle)','B · Trenes de abastecimiento: a la izquierda las máquinas de ataque con sus pitones (ej: 2P/G) y hacia la derecha las que las alimentan, hasta el PAP y el PAS','C · Croquis del área de trabajo: vista de calles centrada en la estructura','Fecha y lugar en cada planilla'],
    blank:'Nombre y código del oficial de Comandancia que completó el registro'}];
